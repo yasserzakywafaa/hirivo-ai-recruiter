@@ -1,0 +1,26 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1120"/>
+      <stop offset="1" stop-color="#0F2A2E"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D9488"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="700" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="120" r="260" fill="#0D9488" opacity="0.16"/>
+  <circle cx="180" cy="560" r="220" fill="#22D3EE" opacity="0.12"/>
+  <g transform="translate(430, 210)">
+    <rect width="180" height="180" rx="48" fill="url(#mark)"/>
+    <path d="M64 49v82M116 49v82M64 90h52" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="90" cy="90" r="13" fill="#FFFFFF"/>
+  </g>
+  <text x="600" y="470" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-2" fill="url(#word)">Hirivo</text>
+  <text x="600" y="530" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="500" letter-spacing="1" fill="#94A3B8">AI Recruiter · Screen &amp; interview 20x faster</text>
+</svg>

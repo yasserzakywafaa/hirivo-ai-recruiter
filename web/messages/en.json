@@ -1,0 +1,1702 @@
+{
+  "COMPANY_NAME": "Hirivo",
+  "APP_NAME": "Hirivo",
+  "META_DATA": {
+    "TITLE": "AI Recruiter - Smart Video Interview Platform & AI Screening Tool",
+    "DESCRIPTION": "AI Recruiter delivers a smart video interview platform and AI screening tool to streamline candidate evaluation, reduce bias, and hire top talent faster.",
+    "KEYWORDS": "Hirivo, AI Recruiter, Applicant Screening, AI-Recruiter, Recruiting Tool"
+  },
+  "COMMON": {
+    "YES": "Yes",
+    "NO": "No"
+  },
+  "LANGUAGES": {
+    "LANGUAGE": "Language",
+    "EN": {
+      "CODE": "EN",
+      "NAME": "English"
+    },
+    "DE": {
+      "CODE": "DE",
+      "NAME": "Deutsch"
+    },
+    "AR": {
+      "CODE": "AR",
+      "NAME": "العربية"
+    }
+  },
+  "APP_BAR": {
+    "BOOK_DISCOVERY_CALL": "Book a Discovery Call",
+    "MY_DASHBOARD": "My Dashboard",
+    "REGISTER": "REGISTER",
+    "START_FOR_FREE": "Start for free",
+    "LOGIN": "Login",
+    "LOGOUT": "Logout",
+    "PRICING": "Pricing",
+    "PRODUCT": "Product",
+    "COMPANY": "Company",
+    "BLOGS": "Blogs",
+    "USER_ACCOUNT_MENU": {
+      "PROFILE": "Profile",
+      "DASHBOARD": "Dashboard",
+      "LOGOUT": "Logout"
+    }
+  },
+  "AUTH": {
+    "LOGIN_META_DATA": {
+      "TITLE": "Login | Hirivo",
+      "DESCRIPTION": "Login to your account to access your dashboard and start using AI Recruiter.",
+      "KEYWORDS": "Login, Account, Hirivo, AI Recruiter"
+    },
+    "REGISTER_META_DATA": {
+      "TITLE": "Register | Hirivo",
+      "DESCRIPTION": "Register to create an account and start using AI Recruiter.",
+      "KEYWORDS": "Register, Account, Hirivo, AI Recruiter"
+    },
+    "LOGIN_FORM": {
+      "HEADER": "Login",
+      "EMAIL_LABEL": "Email",
+      "EMAIL_PLACEHOLDER": "your@email.com",
+      "EMAIL_ERROR": "Please enter a valid email address.",
+      "PASSWORD_LABEL": "Password",
+      "PASSWORD_PLACEHOLDER": "••••••",
+      "PASSWORD_ERROR": "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.",
+      "REMEMBER_ME": "Remember me",
+      "LOGIN_BUTTON": "Login",
+      "FORGOT_PASSWORD": "Forgot your password?",
+      "NO_ACCOUNT": "Don't have an account?",
+      "REGISTER_LINK": "Register",
+      "USER_BLOCKED_ERROR": "Your account has been blocked. Please contact support for assistance.",
+      "INVALID_EMAIL_OR_PASSWORD": "Invalid email or password."
+    },
+    "REGISTER_FORM": {
+      "HEADER": "Register",
+      "FIRST_NAME_LABEL": "First Name",
+      "FIRST_NAME_PLACEHOLDER": "John",
+      "FIRST_NAME_ERROR": "First name is required.",
+      "LAST_NAME_LABEL": "Last Name",
+      "LAST_NAME_PLACEHOLDER": "Snow",
+      "LAST_NAME_ERROR": "Last name is required.",
+      "EMAIL_LABEL": "Email",
+      "EMAIL_PLACEHOLDER": "your@email.com",
+      "EMAIL_ERROR": "Please enter a valid email address.",
+      "PASSWORD_LABEL": "Password",
+      "PASSWORD_PLACEHOLDER": "••••••",
+      "PASSWORD_ERROR": "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.",
+      "CONFIRM_PASSWORD_LABEL": "Confirm Password",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "••••••",
+      "CONFIRM_PASSWORD_ERROR": "Passwords do not match.",
+      "INVITATION_CODE_LABEL": "Invitation Code",
+      "INVITATION_CODE_PLACEHOLDER": "Have an invitation code?",
+      "INVITATION_CODE_ERROR": "Invalid invitation code!",
+      "INVITATION_CODE_VALID": "Valid invitation code!",
+      "REGISTER_BUTTON": "Register",
+      "ALREADY_HAVE_ACCOUNT": "Already have an account?",
+      "LOGIN_LINK": "Login"
+    },
+    "FORGOT_PASSWORD": {
+      "TITLE": "Reset Password",
+      "ENTER_EMAIL_DESCRIPTION": "Enter your account's email address, and we'll send you a link to reset your password.",
+      "ENTER_NEW_PASSWORD_DESCRIPTION": "Enter your new password below.",
+      "EMAIL_LABEL": "Email address",
+      "EMAIL_PLACEHOLDER": "Enter your email",
+      "PASSWORD_LABEL": "New Password",
+      "PASSWORD_PLACEHOLDER": "Enter your new password",
+      "CONFIRM_PASSWORD_LABEL": "Confirm Password",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "Confirm your new password",
+      "CONTINUE": "Continue",
+      "RESET_PASSWORD": "Reset Password",
+      "CANCEL": "Cancel",
+      "EMAIL_REQUIRED": "Email is required",
+      "INVALID_EMAIL": "Please enter a valid email address",
+      "PASSWORD_REQUIRED": "Password is required",
+      "PASSWORD_TOO_SHORT": "Password must be at least 6 characters long",
+      "CONFIRM_PASSWORD_REQUIRED": "Confirm password is required",
+      "PASSWORDS_DONT_MATCH": "Passwords do not match",
+      "USER_NOT_FOUND": "User not found",
+      "GENERAL_ERROR": "An error occurred. Please try again.",
+      "PASSWORD_CHANGED_SUCCESS": "Password changed successfully",
+      "PASSWORD_CHANGED_FAILED": "Failed to change password"
+    }
+  },
+  "COOKIES_BANNER": {
+    "TEXT": "We use cookies to enhance browsing experience, serve personalized content, and analyze our traffic.",
+    "ACCEPT": "Accept",
+    "REJECT": "Reject"
+  },
+  "HERO": {
+    "HEADER": "Screen and interview candidates",
+    "HEADER_HIGHLIGHT": "20x faster",
+    "SUBHEADER": "Hirivo's AI recruiter pre-screens, interviews, and ranks every applicant automatically — so your team spends time only on the people worth meeting.",
+    "CTA_DEMO": "Try the Demo",
+    "CTA_SECONDARY": "See how it works",
+    "NO_VIDEO_SUPPORT": "Your browser does not support the video tag.",
+    "AVATAR_IS_CALLING": "Olivia is calling",
+    "CTA_START_VIDEO": "Start video interview"
+  },
+  "CTA_BAND": {
+    "TITLE": "Ready to meet your next great hire?",
+    "SUBTITLE": "See the AI recruiter in action — no setup, no credit card. Run a full pre-screening interview in minutes.",
+    "BUTTON": "Try the live demo"
+  },
+  "DESCRIPTION": {
+    "HEADER": "A live AI interviewer that sees, hears, and understands candidates",
+    "SUBHEADER": "Go beyond static résumé filters. Hirivo talks with candidates over video in real time, evaluating skills, communication, and experience the moment they apply."
+  },
+  "FAQ": {
+    "SECTION_TITLE": "Frequently asked questions",
+    "Q1": {
+      "QUESTION": "What is the AI Recruiter, and how does it work?",
+      "ANSWER": "The AI Recruiter is an advanced platform that uses artificial intelligence to streamline and enhance your hiring process. It automates tasks like candidate sourcing, screening, and initial assessments, helping you find the best talent faster."
+    },
+    "Q2": {
+      "QUESTION": "How does it accelerate my hiring process?",
+      "ANSWER": "By automating repetitive tasks, providing intelligent candidate matching, and enabling quicker shortlisting, the AI Recruiter significantly reduces the time-to-hire. It allows your recruitment team to focus on engaging with top candidates."
+    },
+    "Q3": {
+      "QUESTION": "Will the AI recruiter replace my recruiter?",
+      "ANSWER": "Not at all! The AI Recruiter is designed to augment and empower your human recruiters, not replace them. It handles the time-consuming, data-intensive parts of recruitment, freeing up your team to focus on strategic tasks and building relationships."
+    },
+    "Q4": {
+      "QUESTION": "What kind of roles AI can screen for?",
+      "ANSWER": "Our AI Recruiter is versatile and can be configured to screen for a wide range of roles across various industries, from technical and engineering positions to sales, marketing, and customer service roles. It adapts to the specific skills and qualifications required for each position."
+    },
+    "Q5": {
+      "QUESTION": "Can AI Recruiter integrate with our existing hiring processes?",
+      "ANSWER": "Yes, we understand the importance of seamless integration. Our AI Recruiter offers flexible integration options with popular Applicant Tracking Systems (ATS) and other HR software to fit smoothly into your current workflows."
+    },
+    "Q6": {
+      "QUESTION": "Can I white-label the whole AI recruiter to embed it in my system?",
+      "ANSWER": "We offer white-labeling solutions for enterprise clients. This allows you to customize the AI Recruiter with your branding and integrate it deeply into your own platform, providing a consistent experience for your users. Please contact our sales team for more details."
+    },
+    "Q7": {
+      "QUESTION": "How do I get started?",
+      "ANSWER": "Getting started is easy! You can request a demo through our website or contact our sales team. We'll guide you through the setup process and help you configure the AI Recruiter to meet your specific needs."
+    }
+  },
+  "FEATURES": {
+    "SECTION_TITLE": "Powerful solution to automate candidate shortlisting",
+    "SECTION_DESCRIPTION": "Explore our product suite, designed to enhance the screening & shortlisting stage of your recruitment process.",
+    "ITEMS": {
+      "ITEM_1": {
+        "TITLE": "AI-Powered Interview Screening",
+        "DESCRIPTION": "The AI recruiter conducts 24/7 video interviews with human-like interaction, boosting efficiency and accelerating the hiring process."
+      },
+      "ITEM_2": {
+        "TITLE": "Automated CV Matching",
+        "DESCRIPTION": "Quickly match candidates to roles using AI that analyzes resumes against job requirements for fast, accurate screening."
+      },
+      "ITEM_3": {
+        "TITLE": "Talent Analytics & Automated Shortlisting",
+        "DESCRIPTION": "Leverage data-driven insights to assess candidate fit and automatically shortlist top talent based on skills and culture match."
+      }
+    }
+  },
+  "FEATURE_SHOWCASE": {
+    "SECTION_TITLE": "Everything you need to hire with confidence",
+    "SECTION_SUBTITLE": "A complete pre-screening toolkit that automates the busywork and surfaces your best candidates faster.",
+    "ITEMS": {
+      "ITEM_1": {
+        "TITLE": "Auto CV Matching",
+        "DESCRIPTION": "Automate hiring with AI-powered resume screening and intelligent competency matching to reduce manual effort and boost recruitment efficiency."
+      },
+      "ITEM_2": {
+        "TITLE": "AI Video Interviewer",
+        "DESCRIPTION": "An interactive AI Agent that conducts video interviews with human-like engagement. This advanced tool goes far beyond outdated chatbots to deliver a smarter interview experience."
+      },
+      "ITEM_3": {
+        "TITLE": "Predictive Talent Analytics",
+        "DESCRIPTION": "Use smart, fact-based insights to evaluate candidate skills, cultural fit and career stability, ensuring long-term hiring success."
+      },
+      "ITEM_4": {
+        "TITLE": "ATS Integration",
+        "DESCRIPTION": "Seamlessly connect Hirivo with your existing hiring system, no disruptions and no complications. Keep your workflow smooth while unlocking intelligent, streamlined recruitment with zero headaches."
+      },
+      "ITEM_5": {
+        "TITLE": "Smart Scheduling",
+        "DESCRIPTION": "The AI recruiter is available 24/7 to conduct interviews, ensuring maximum efficiency and faster engagement with top talent to accelerate the hiring process."
+      },
+      "ITEM_6": {
+        "TITLE": "Diversity & Bias Reduction",
+        "DESCRIPTION": "Promote fair, unbiased hiring using AI-driven recruitment tools that help build diverse and truly inclusive workplaces. Empower your team with decisions rooted in data, not assumptions."
+      }
+    }
+  },
+  "IMPACT_STATS": {
+    "SECTION_TITLE": "Faster, smarter, and more affordable hiring",
+    "SECTION_SUBTITLE": "Put AI to work on the repetitive parts of recruiting and watch the numbers move.",
+    "ITEMS": {
+      "ITEM_1": {
+        "TITLE": "Faster Interviews",
+        "STAT": "20X",
+        "DESCRIPTION": "Pre screening interviews up to 20 times faster with AI-driven automation and smart scheduling."
+      },
+      "ITEM_2": {
+        "TITLE": "Faster Shortlisting",
+        "STAT": "15X",
+        "DESCRIPTION": "Automatically identify top candidates quicker with intelligent CV matching and AI screening."
+      },
+      "ITEM_3": {
+        "TITLE": "Cost Saving",
+        "STAT": "Up 70%",
+        "DESCRIPTION": "Reduce recruitment costs by up to 70% through automation, efficiency, and smarter hiring decisions."
+      }
+    }
+  },
+  "TESTIMONIALS": {
+    "TITLE": "What they say about us",
+    "DESCRIPTION": "See what our customers love about our products. Discover how we excel in efficiency, durability, and satisfaction. Join us for quality, innovation, and reliable support."
+  },
+  "FOOTER": {
+    "DESCRIPTION": "The AI Recruiter pre-screens and interviews candidates, helping you shortlist talent 20x faster and more efficiently.",
+    "PRODUCT": "Product",
+    "AI_RECRUITER": "AI Recruiter",
+    "TRY_THE_DEMO": "Try the Demo",
+    "PRICING": "Pricing",
+    "FAQS": "FAQs",
+    "CONTACT": "Contact",
+    "COMPANY": "Company",
+    "BOOK_DISCOVERY_CALL": "Book a Discovery Call",
+    "BLOGS": "Blogs",
+    "LEGAL": "Legal",
+    "IMPRINT": "Imprint",
+    "PRIVACY_POLICY": "Privacy Policy",
+    "TERMS_AND_CONDITIONS": "Terms and Conditions",
+    "ALL_RIGHTS_RESERVED": "All rights reserved",
+    "LANDING_PAGES": {
+      "TITLE": "Pages",
+      "AI_AND_RECRUITING": "AI and Recruiting",
+      "AI_RECRUITER": "AI Recruiter",
+      "AI_RECRUITMENT": "AI Recruitment",
+      "ARTIFICIAL_INTELLIGENCE_AND_RECRUITING": "Artificial Intelligence and Recruiting",
+      "RECRUITER_AI": "Recruiter AI"
+    },
+    "TAGLINE": "The AI recruiter that pre-screens and interviews candidates for you — so hiring teams move faster and hire better."
+  },
+  "BOOK_DISCOVERY_CALL": {
+    "TITLE": "Book a Discovery Call",
+    "META_DATA": {
+      "TITLE": "Book a Discovery Call | Hirivo",
+      "DESCRIPTION": "Book a discovery call with our team of experts to learn more about our product and how it can help your business.",
+      "KEYWORDS": "Book a Discovery Call, AI Recruiter, Hirivo"
+    },
+    "SUB_TITLE": "Our team of experts will provide a personalized product tour, help identify the best plan for your business, and share detailed pricing information.",
+    "FEATURES": {
+      "ITEMS": {
+        "ITEM_1": {
+          "TITLE": "Customizable Workflows",
+          "DESCRIPTION": "Tailor every step to fit your unique business needs"
+        },
+        "ITEM_2": {
+          "TITLE": "White labeled APIs",
+          "DESCRIPTION": "Seamlessly integrate and brand as your own"
+        },
+        "ITEM_3": {
+          "TITLE": "Ultra-Realistic AI Models",
+          "DESCRIPTION": "Powered by advanced, cutting-edge technology for lifelike performance"
+        }
+      }
+    },
+    "FORM": {
+      "FIELDS": {
+        "FIELD_NAME": {
+          "LABEL": "Full Name",
+          "PLACEHOLDER": "John Doe"
+        },
+        "FIELD_EMAIL": {
+          "LABEL": "Work Email",
+          "PLACEHOLDER": "john@company.com"
+        },
+        "FIELD_COMPANY_NAME": {
+          "LABEL": "Company Name",
+          "PLACEHOLDER": "Company Name"
+        },
+        "FIELD_PHONE": {
+          "LABEL": "Phone Number",
+          "PLACEHOLDER": "+1 (555) 555-5555"
+        }
+      },
+      "SUBMIT": "Submit"
+    }
+  },
+  "BLOGS": {
+    "TITLE": "Blogs"
+  },
+  "COMPONENTS": {
+    "FILE_UPLOADER": {
+      "MAIN_TEXT": "Drag & drop file here",
+      "SECONDARY_TEXT": "or click to select a file",
+      "FILE_TYPE_TEXT": "(PDF or DOCX only)",
+      "ERRORS": {
+        "INVALID_FILE_TYPE": "Invalid file type. Accepted types:",
+        "INVALID_FILE_EXT": "Invalid file extension. Accepted extensions:",
+        "FILE_TOO_LARGE": "File is too large. Maximum size: {maxFileSize} MB"
+      }
+    },
+    "PRICING": {
+      "CLOSE": "Close",
+      "MONTH": "month",
+      "YEAR": "year",
+      "CUSTOM": "Custom",
+      "PLANS": "Plans",
+      "PRICING_TABLE": {
+        "TITLE": "Pricing",
+        "DESCRIPTION": "We have a wide range of packages for you to choose from"
+      },
+      "PACKAGES": {
+        "BASIC": {
+          "TITLE": "Basic",
+          "DESCRIPTION": "For hiring one or two talents every now and then.",
+          "BUTTON_TEXT": "Buy"
+        },
+        "STANDARD": {
+          "TITLE": "Standard",
+          "DESCRIPTION": "For busy managers making a few hires every now and then.",
+          "BUTTON_TEXT": "Buy"
+        },
+        "GROWTH": {
+          "TITLE": "Growth",
+          "DESCRIPTION": "For recruiting teams who hire every month.",
+          "BUTTON_TEXT": "Buy"
+        },
+        "ENTERPRISE": {
+          "TITLE": "Enterprise",
+          "DESCRIPTION": "For scaling businesses, and enterprises.",
+          "BUTTON_TEXT": "Buy"
+        }
+      },
+      "TOPUP_OPTIONS": {
+        "20_MINUTES": {
+          "LABEL": "20 Minutes",
+          "DESCRIPTION": "Perfect for a quick boost",
+          "BUTTON_TEXT": "Buy"
+        },
+        "50_MINUTES": {
+          "LABEL": "50 Minutes",
+          "DESCRIPTION": "For busy weeks and a few hires",
+          "BUTTON_TEXT": "Buy"
+        },
+        "100_MINUTES": {
+          "LABEL": "100 Minutes",
+          "DESCRIPTION": "For power users and hunters",
+          "BUTTON_TEXT": "Buy"
+        }
+      }
+    },
+    "GOOGLE_AUTH": {
+      "CONNECT_BUTTON": "Connect with Google",
+      "DISCONNECT_BUTTON": "Disconnect Google Account"
+    },
+    "GOOGLE_AUTH_TYPE": {
+      "LOGIN": "Login with Google",
+      "REGISTER": "Register with Google"
+    },
+    "MICROSOFT_AUTH": {
+      "CONNECT_BUTTON": "Connect with Microsoft",
+      "DISCONNECT_BUTTON": "Disconnect Microsoft Account"
+    },
+    "MICROSOFT_AUTH_TYPE": {
+      "LOGIN": "Login with Microsoft",
+      "REGISTER": "Register with Microsoft"
+    },
+    "USERS_STATUS": {
+      "ACTIVE": "Active",
+      "BLOCKED": "Blocked"
+    }
+  },
+  "DEMO": {
+    "TITLE": "AI Recruiter Demo",
+    "META_DATA": {
+      "TITLE": "AI Recruiter Demo | Hirivo",
+      "DESCRIPTION": "Demo - Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with AI Recruiter.",
+      "KEYWORDS": "AI Recruiter Demo, AI Recruiter, Hirivo"
+    },
+    "STEPS": {
+      "JOB_DETAILS": {
+        "LABEL": "Job Details",
+        "DESCRIPTION": "(as a recruiter)"
+      },
+      "CANDIDATE_DETAILS": {
+        "LABEL": "Candidate Details",
+        "DESCRIPTION": "(as a candidate)"
+      },
+      "CANDIDATE_RELEVANCY": {
+        "LABEL": "Candidate Relevancy",
+        "DESCRIPTION": "(as a recruiter)"
+      },
+      "AI_INTERVIEW": {
+        "LABEL": "AI Interview",
+        "DESCRIPTION": "(as a candidate)"
+      },
+      "ASSESSMENT_REPORT": {
+        "LABEL": "Assessment Report",
+        "DESCRIPTION": "(as a recruiter)"
+      }
+    },
+    "COMPONENTS": {
+      "JOB_DETAILS": {
+        "TITLE": "Job Details",
+        "FORM": {
+          "FIELD_JOB_TITLE": {
+            "LABEL": "Job Title",
+            "PLACEHOLDER": "Senior Frontend Developer"
+          },
+          "FIELD_JOB_DESCRIPTION": {
+            "LABEL": "Job Description",
+            "PLACEHOLDER": "Has 7 years in React, Typescript, Node.js...."
+          },
+          "NEXT": "Next"
+        }
+      },
+      "CANDIDATE_DETAILS": {
+        "TITLE": "Candidate Details",
+        "FORM": {
+          "FIELD_FIRST_NAME": {
+            "LABEL": "First Name",
+            "PLACEHOLDER": "John"
+          },
+          "FIELD_LAST_NAME": {
+            "LABEL": "Last Name",
+            "PLACEHOLDER": "Snow"
+          },
+          "ALERT_SAVE_RESUME": "We have prepared a sample CV for you, if case you don't have one",
+          "BACK": "Back",
+          "NEXT": "Next"
+        }
+      },
+      "CANDIDATE_RELEVANCY": {
+        "TITLE": "Candidate Relevancy Assessment",
+        "DESCRIPTION": "Resume analysis will determine relevancy.",
+        "SUBTITLE": "(Please go back to the previous steps to handle resume evaluation.)",
+        "RELEVANCY": {
+          "ALERT_TITLE": "AI Assessment: Potential Match!",
+          "FORM": {
+            "FIELD_NOTICE_PERIOD": {
+              "LABEL": "Notice Period"
+            },
+            "FIELD_EXPECTED_SALARY": {
+              "LABEL": "Expected Salary"
+            },
+            "FIELD_TIME_ZONE": {
+              "LABEL": "Time Zone"
+            },
+            "FIELD_WORK_MODE": {
+              "LABEL": "Preferred Work Mode",
+              "PLACEHOLDER": "Remote, Hybrid, On-site"
+            },
+            "BACK": "Back",
+            "NEXT": "Next"
+          },
+          "NOT_RELEVANT": {
+            "ALERT_TITLE": "AI Assessment: Potential Mismatch!",
+            "DESCRIPTION": "It appears this candidate's resume does not closely match the requirements outlined in the job description.",
+            "SUBTITLE": "If you wish to provide additional details or override, please go back to the previous step",
+            "BACK_TO_DETAILS": "Back to Candidate Details"
+          }
+        }
+      },
+      "VIDEO_INTERVIEW": {
+        "TITLE": "Video Interview",
+        "PROCESSING": "Processing Interview Conversation",
+        "INTERVIEW_ENDED_MESSAGE": "The interview has ended. Thank you for your time, {firstName}.",
+        "EVALUATION_SHORTLY": "The evaluation will be available shortly.",
+        "GO_TO_ASSESSMENT_REPORT": "Go to Assessment Report",
+        "VIDEO_INTERVIEW_DIALOG": {
+          "THANK_YOU_MESSAGE": "Thank you, {firstName}!",
+          "NEXT_STEPS_MESSAGE": "You will be notified soon with the next steps.",
+          "ACTIONS": {
+            "CLOSE": "Close",
+            "END_CONVERSATION": "End Conversation"
+          }
+        }
+      },
+      "ASSESSMENT_REPORT": {
+        "TITLE": "Assessment Report",
+        "LOADING_TEXT": "Evaluating Interview",
+        "GO_TO_ASSESSMENT_REPORT": "Go to Assessment Report"
+      }
+    },
+    "CHECK_PREVIOUS_INTERVIEWS": "Check previous interviews",
+    "INTERVIEWS": {
+      "TITLE": "Interviews",
+      "NO_INTERVIEWS_FOUND": "No interviews found.",
+      "INTERVIEW_NOT_FOUND": "Interview not found.",
+      "TRY_DEMO": "Try the demo",
+      "GRID": {
+        "VIEW_DETAILS": "View Details"
+      },
+      "INTERVIEW_DETAILS": {
+        "TABS": {
+          "CANDIDATE": "Candidate",
+          "TRANSCRIPT": "Transcript",
+          "EVALUATION": "Evaluation",
+          "SCREENSHOTS": "Screenshots"
+        },
+        "EVALUATION": {
+          "OVERALL_SCORE": "Overall Score",
+          "GENERAL_NOTES": "General Notes",
+          "APPEARANCE": "Appearance",
+          "BEHAVIOR_AND_ACTION": "Behavior & Action",
+          "SCREEN_ACTIVITY": "Screen Activity",
+          "EMOTIONAL_STATE": "Emotional State",
+          "EVALUATION_DATE": "Evaluation Date: { date }",
+          "EVALUATION_AVAILABLE_SHORTLY": "The evaluation will be available shortly."
+        },
+        "TRANSCRIPT": {
+          "INTERVIEWER": "Interviewer",
+          "NO_MESSAGES": "No messages in this transcript",
+          "TRANSCRIPT_NOT_AVAILABLE": "Transcript not available for this conversation."
+        }
+      }
+    }
+  },
+  "DASHBOARD": {
+    "TITLE": "Dashboard",
+    "MENU": {
+      "MENU_CONTENT": {
+        "ADMIN": {
+          "TITLE": "Admin",
+          "USERS": "Users",
+          "COMPANIES": "Companies",
+          "JOBS": "Jobs",
+          "INTERVIEWS": "Interviews",
+          "CANDIDATES": "Candidates",
+          "STATISTICS": "Statistics"
+        },
+        "OVERVIEW": "Overview",
+        "JOBS": "Jobs",
+        "JOBS_DESCRIPTION": "Manage your job postings and applications",
+        "INTERVIEWS": "Interviews",
+        "INTERVIEWS_DESCRIPTION": "Manage your interviews and evaluations",
+        "CANDIDATES": "Candidates",
+        "CANDIDATES_DESCRIPTION": "Manage your candidates and their evaluations",
+        "BILLING": "Billing",
+        "BILLING_DESCRIPTION": "Manage your billing and subscription",
+        "INTEGRATIONS": "Integrations",
+        "INTEGRATIONS_DESCRIPTION": "Manage your integrations",
+        "OPTIONS_MENU": {
+          "PROFILE": "Profile",
+          "LOGOUT": "Logout"
+        }
+      }
+    },
+    "COPYRIGHT": "Copyright",
+    "PAGES": {
+      "INTERVIEWS": {
+        "TITLE": "Interviews",
+        "GRID": {
+          "DATE": "Date",
+          "CANDIDATE_NAME": "Candidate Name",
+          "JOB_TITLE": "Job Title",
+          "INTERVIEW_NAME": "Interview Name",
+          "START_TIME": "Start Time",
+          "END_TIME": "End Time",
+          "ACTION": "Action",
+          "VIEW_DETAILS": "View Details",
+          "DURATION": "Duration (min)",
+          "OVERALL_SCORE": "Overall Score"
+        }
+      },
+      "INTERVIEW_DETAILS": {
+        "TITLE": "Candidates",
+        "INTERVIEW_WITH_JOB_TITLE": "Interview with {firstName} for ",
+        "NOT_FOUND": "Interview not found",
+        "TAB_CONFIG": {
+          "CANDIDATE": "Candidate",
+          "EVALUATION": "Evaluation",
+          "TRANSCRIPT": "Transcript",
+          "JOB_APPLICATION": "Job Application",
+          "SCREENSHOTS": "Screenshots"
+        },
+        "CANDIDATE_INFO": {
+          "RESUME_SUMMARY": "Resume Summary",
+          "NO_RESUME_AVAILABLE": "No resume summary available",
+          "INFO_NOT_AVAILABLE": "Candidate info not available for this interview."
+        },
+        "EVALUATION": {
+          "OVERALL_SCORE": "Overall Score",
+          "GENERAL_NOTES": "General Notes",
+          "APPEARANCE": "Appearance",
+          "BEHAVIOR_AND_ACTION": "Behavior & Action",
+          "SCREEN_ACTIVITY": "Screen Activity",
+          "EMOTIONAL_STATE": "Emotional State",
+          "EVALUATION_DATE": "Evaluation Date: {date}",
+          "EVALUATION_AVAILABLE_SHORTLY": "The evaluation will be available shortly."
+        },
+        "TRANSCRIPT": {
+          "INTERVIEWER": "Interviewer",
+          "NO_MESSAGES_IN_TRANSCRIPT": "No messages in this transcript.",
+          "TRANSCRIPT_NOT_AVAILABLE": "Transcript not available for this interview."
+        },
+        "JOB_APPLICATION": {
+          "NOT_AVAILABLE": "Job application not available for this interview.",
+          "EMAIL": "Email",
+          "PHONE": "Phone",
+          "LOCATION": "Location",
+          "EXPECTED_SALARY": "Expected Salary",
+          "AVAILABLE_START_DATE": "Available Start Date",
+          "WILLING_TO_RELOCATE": "Willing to Relocate",
+          "COVER_LETTER": "Cover Letter",
+          "RESUME": "Resume",
+          "PORTFOLIO": "Portfolio",
+          "APPLICATION_INFO": "Application Information",
+          "APPLIED_AT": "Applied At",
+          "LANGUAGE": "Language",
+          "LINKEDIN": "LinkedIn"
+        },
+        "SCREENSHOTS": {
+          "NOT_AVAILABLE": "Screenshots not available for this interview."
+        }
+      },
+      "CANDIDATES": {
+        "TITLE": "Candidates",
+        "GRID": {
+          "FULL_NAME": "Full Name",
+          "STATUS": "Status",
+          "PHONE": "Phone",
+          "EMAIL": "Email",
+          "LATEST_APPLICATION": "Latest Application",
+          "LATEST_RESUME_SCORE": "Latest Resume Score",
+          "LATEST_OVERALL_SCORE": "Latest Overall Score",
+          "CREATED_AT": "Created At",
+          "ACTIONS": "Actions",
+          "ACTIONS_MENU": {
+            "VIEW": "View Candidate",
+            "DELETE": "Delete"
+          }
+        },
+        "STATUS": {
+          "PENDING_INTERVIEW": "Pending Interview",
+          "NOT_MATCHED": "Not Matched",
+          "INTERVIEWED": "Interviewed",
+          "REJECTED": "Rejected",
+          "SHORTLISTED": "Shortlisted"
+        },
+        "NOTIFICATIONS": {
+          "CANDIDATE_DELETED": "Candidate deleted successfully",
+          "STATUS_UPDATED": "Candidate status updated successfully",
+          "STATUS_UPDATE_FAILED": "Failed to update candidate status"
+        },
+        "CANDIDATE_INFO": {
+          "LATEST_RESUME_SUMMARY": "Latest Resume Summary",
+          "NO_RESUME_AVAILABLE": "No resume summary available",
+          "INFO_NOT_AVAILABLE": "Candidate info not available",
+          "ORIGINAL_FILE": "Original file",
+          "JOB_APPLICATIONS": "Job Applications",
+          "TIMELINE": "Timeline",
+          "LATEST_RESUME_SCORE": "Latest Resume Score",
+          "LATEST_OVERALL_SCORE": "Latest Overall Score",
+          "DOWNLOAD_RESUME": "Download Resume",
+          "NO_RESUME_AVAILABLE_DESCRIPTION": "No resume summary available",
+          "RELEVANCY": {
+            "TITLE": "Relevancy",
+            "DESCRIPTION": "Relevancy check result",
+            "RELEVANT": "Relevant",
+            "NOT_RELEVANT": "Not Relevant",
+            "AI_ANALYSIS": "AI Analysis",
+            "RECOMMENDATION": "Recommendation",
+            "REVIEW_SUGGESTION": "Review Suggestion",
+            "MANUAL_REVIEW": "Manual Review",
+            "REJECT_CANDIDATE": "Reject Candidate"
+          }
+        }
+      },
+      "JOBS": {
+        "TITLE": "Jobs",
+        "ADD_JOB": "Add Job",
+        "JOB": {
+          "STATUS": {
+            "PAUSED": "Paused",
+            "ACTIVE": "Active",
+            "ARCHIVED": "Archived"
+          }
+        },
+        "MINUTES_LIMIT_ALERT": {
+          "TITLE": "Minutes Limit Reached",
+          "MESSAGE": "You have consumed all your available minutes. Please upgrade your subscription or add more minutes to continue posting jobs.",
+          "UPGRADE_BUTTON": "Upgrade Subscription",
+          "MANAGE_BILLING_BUTTON": "Manage Billing"
+        },
+        "GRID": {
+          "TITLE": "Title",
+          "APPLICATIONS": "Applications",
+          "STATUS": "Status",
+          "CREATED_AT": "Created At",
+          "CREATED_BY": "Created By",
+          "UPDATED_BY": "Updated By",
+          "ACTIONS": "Actions",
+          "VIEW_DETAILS": "View Details",
+          "ACTIONS_MENU": {
+            "JOB_LINK": "Job Link",
+            "APPLICATIONS": "Applications",
+            "EDIT": "Edit",
+            "DELETE": "Delete"
+          }
+        },
+        "CREATE_JOB": {
+          "TITLE": "Create Job",
+          "FORM": {
+            "JOB_DETAILS": {
+              "TITLE": "Job Details",
+              "SUBTITLE": "Please fill in the details of the job you are posting.",
+              "CHECKBOXES_SUBTITLE": "Check the boxes to include fields in your job posting. Unchecked fields will be excluded"
+            },
+            "TITLE": {
+              "LABEL": "Job Title",
+              "PLACEHOLDER": "Project Manager"
+            },
+            "URGENCY": {
+              "LABEL": "Urgency",
+              "OPTIONS": {
+                "ASAP": "ASAP",
+                "WITHIN_A_WEEK": "Within A Week",
+                "WITHIN_A_MONTH": "Within A Month"
+              }
+            },
+            "JOB_TYPE": {
+              "LABEL": "Job Type",
+              "OPTIONS": {
+                "FULL_TIME": "Full Time",
+                "PART_TIME": "Part Time",
+                "CONTRACT": "Contract",
+                "FREELANCE": "Freelance"
+              }
+            },
+            "SENIORITY": {
+              "LABEL": "Seniority Level",
+              "OPTIONS": {
+                "ENTRY": "Entry",
+                "MID": "Mid",
+                "SENIOR": "Senior",
+                "LEAD": "Lead"
+              }
+            },
+            "BUDGET": {
+              "LABEL": "Budget"
+            },
+            "CURRENCY": {
+              "LABEL": "Currency",
+              "OPTIONS": {
+                "USD": "USD",
+                "EUR": "EUR",
+                "GBP": "GBP"
+              }
+            },
+            "TECHNOLOGIES": {
+              "LABEL": "Technologies"
+            },
+            "LOCATION": {
+              "LABEL": "Location",
+              "PLACEHOLDER": "Berlin, Germany"
+            },
+            "TIMEZONE": {
+              "LABEL": "Timezone",
+              "OPTIONS": {
+                "EUROPE_BERLIN": "Europe/Berlin",
+                "EUROPE_LONDON": "Europe/London",
+                "AMERICA_NEW_YORK": "America/New_York",
+                "ASIA_DUBAI": "Asia/Dubai",
+                "ASIA_KOLKATA": "Asia/Kolkata"
+              }
+            },
+            "DESCRIPTION": {
+              "LABEL": "Job Description",
+              "PLACEHOLDER": "We are looking for a Project Manager with 5 years of experience in project management and 3 years of experience in remote work."
+            },
+            "INTERVIEW_PROCESS": {
+              "TITLE": "Interview Process",
+              "INTERVIEW_LANGUAGE": {
+                "LABEL": "Interview Language",
+                "ALERT_HEADER": "IMPORTANT",
+                "ALERT_TITLE": "The Video Interview will be held in the selected language.",
+                "ALERT_TEXT": "Make sure the \"Job Description\" and \"Interview Questions\" are available in the selected language. You can always edit them later in the job details.",
+                "OPTIONS": {
+                  "EN": "English",
+                  "DE": "German",
+                  "AR": "Arabic"
+                }
+              },
+              "QUESTIONS": {
+                "TITLE": "Interview Questions",
+                "SUBTITLE": "Please add the questions that you want to ask the candidate.",
+                "QUESTION": {
+                  "LABEL": "Question",
+                  "PLACEHOLDER": "What is your experience with project management?"
+                },
+                "ADD_QUESTION": "Add Question",
+                "QUESTIONS_PLACEHOLDER": "What is your experience with project management?",
+                "QUESTIONS_LABEL": "Questions",
+                "QUESTIONS_ERROR": "Please add at least one question",
+                "QUESTIONS_ERROR_MIN": "Please add at least {min} questions"
+              },
+              "TRANSCRIPT": {
+                "LABEL": "Interview Transcript (optional)",
+                "SUBTITLE": "Please add the transcript of the interview.",
+                "PLACEHOLDER": {
+                  "INTERVIEWER": "Interviewer: Tell me about your experience with project management?",
+                  "CANDIDATE": "Candidate: I have 5 years of experience in project management and 3 years of experience in remote work."
+                }
+              }
+            },
+            "SUBMIT": {
+              "POST_NEW_JOB": "Post New Job",
+              "UPDATE_JOB": "Update Job"
+            },
+            "NOTIFICATIONS": {
+              "JOB_CREATED": "Job created successfully",
+              "JOB_UPDATED": "Job updated successfully",
+              "JOB_DELETED": "Job deleted successfully",
+              "JOB_STATUS_UPDATED": "Job status updated successfully",
+              "JOB_STATUS_UPDATE_FAILED": "Failed to update job status"
+            }
+          }
+        },
+        "JOB_APPLICATIONS": {
+          "TITLE": "Job Applications",
+          "GRID": {
+            "FULL_NAME": "Full Name",
+            "RESUME_SCORE": "Resume Score",
+            "INTERVIEW_SCORE": "Interview Score",
+            "STATUS": "Status",
+            "PHONE": "Phone",
+            "EMAIL": "Email",
+            "LOCATION": "Location",
+            "EXPECTED_SALARY": "Expected Salary",
+            "SOURCE": "Source",
+            "APPLIED_AT": "Applied At",
+            "ACTIONS": "Actions",
+            "ACTIONS_MENU": {
+              "VIEW_APPLICATION": "View Application",
+              "VIEW_CANDIDATE": "View Candidate",
+              "INTERVIEW_LINK": "Interview Link",
+              "CONFIGURE_EMAIL_INTEGRATION": "Configure Email Integration",
+              "EMAIL_INTERVIEW_LINK": "Email Interview Link",
+              "DELETE": "Delete"
+            },
+            "EMAIL_MODAL": {
+              "TITLE": "Email Interview Link ",
+              "DESCRIPTION": "Select an email provider to send the interview link:",
+              "GMAIL": {
+                "TITLE": "Google Gmail",
+                "DESCRIPTION": "Email will be sent using"
+              },
+              "SEND_BUTTON": "Send Interview Link",
+              "NO_PROVIDERS": {
+                "TITLE": "No Email Providers Connected",
+                "DESCRIPTION": "Please connect at least one email provider in the Integrations page."
+              }
+            }
+          },
+          "NOTIFICATIONS": {
+            "JOB_APPLICATION_DELETED": "Job application deleted successfully"
+          },
+          "JOB_APPLICATION": {
+            "TITLE": "Job Application",
+            "RESUME_SCORE": "Resume Score",
+            "INTERVIEW_SCORE": "Interview Score",
+            "DOWNLOAD_RESUME": "Download Resume",
+            "INTERVIEW_DETAILS": "Interview Details",
+            "TABS": {
+              "APPLICATION_DETAILS": "Application Details",
+              "JOB_DETAILS": "Job Details",
+              "CANDIDATE_DETAILS": "Candidate Details"
+            },
+            "STATUS": {
+              "PENDING_INTERVIEW": "Pending Interview",
+              "NOT_MATCHED": "Not Matched",
+              "INTERVIEWED": "Interviewed",
+              "REJECTED": "Rejected",
+              "SHORTLISTED": "Shortlisted"
+            },
+            "APPLICATION_DETAILS": {
+              "APPLIED_AT": "Applied At",
+              "EMAIL": "Email",
+              "PHONE": "Phone",
+              "LOCATION": "Location",
+              "EXPECTED_SALARY": "Expected Salary",
+              "LINKEDIN": "LinkedIn",
+              "PORTFOLIO": "Portfolio",
+              "WILLING_TO_RELOCATE": "Willing to Relocate",
+              "AVAILABLE_START_DATE": "Available Start Date"
+            },
+            "JOB_DETAILS": {
+              "CREATED_AT": "Created At",
+              "TITLE": "Title",
+              "LOCATION": "Location",
+              "EXPECTED_SALARY": "Expected Salary",
+              "JOB_DESCRIPTION": "Job Description",
+              "INTERVIEW_QUESTIONS": "Interview Questions"
+            },
+            "NOTIFICATIONS": {
+              "STATUS_UPDATED": "Job application status updated successfully",
+              "STATUS_UPDATE_FAILED": "Failed to update job application status"
+            }
+          },
+          "FILTERS": {
+            "ALL": "All",
+            "TOP_CANDIDATES_INTERVIEW": "Top Candidates: by Interview Score",
+            "TOP_CANDIDATES_RESUME": "Top Candidates: by Resume Score",
+            "STATUS_PENDING_INTERVIEW": "Status: Pending Interview",
+            "STATUS_NOT_MATCHED": "Status: Not Matched",
+            "STATUS_INTERVIEWED": "Status: Interviewed",
+            "STATUS_REJECTED": "Status: Rejected",
+            "STATUS_SHORTLISTED": "Status: Shortlisted"
+          }
+        }
+      },
+      "BILLING": {
+        "TITLE": "Billing",
+        "SUBSCRIPTION": {
+          "FREE_PLAN": "Free Plan",
+          "PER_MONTH": "/month",
+          "TITLE": "Subscription",
+          "TYPE": "Type",
+          "UPGRADE_PLAN": "Upgrade Plan",
+          "NEXT_BILLING_DATE": "Next Billing Date",
+          "NO_UPCOMING_BILLING": "No upcoming billing. Enjoy your free plan!"
+        },
+        "USAGE": {
+          "TITLE": "Usage",
+          "MINUTES_USED": "Minutes Used",
+          "USED": "Used",
+          "TOPUP_MINUTES": "Topup Minutes",
+          "MINUTES_BREAKDOWN": {
+            "TITLE": "Minutes Breakdown",
+            "SUBSCRIPTION": "Subscription",
+            "TOPUPS": "Topups",
+            "TOTAL_AVAILABLE": "Total Available",
+            "MINUTES": "minutes"
+          }
+        },
+        "BILLING_HISTORY": {
+          "TITLE": "Billing History",
+          "VIEW_BILLING_HISTORY": "View Billing History"
+        },
+        "PAYMENT_METHOD": {
+          "TITLE": "Payment Method",
+          "ENDING_IN": "Ending in",
+          "EXPIRES": "Expires",
+          "UPDATE_PAYMENT_METHOD": "Update Payment Method"
+        },
+        "NO_BILLING_PERMISSION": "You don't have permission to view/make changes to the billing",
+        "TOPUP": {
+          "TITLE": "Topup",
+          "SUBTITLE": "Add more minutes to your account",
+          "PAYMENT_METHOD_INFO_TEXT": "The payment method you have selected will be used for all topups."
+        }
+      },
+      "INTEGRATIONS": {
+        "TITLE": "Integrations",
+        "EMAIL_INTEGRATION": {
+          "TITLE": "Email Integration",
+          "DESCRIPTION": "Connect your email account to your account to send emails to candidates.",
+          "SECURITY_NOTICE": {
+            "TITLE": "Security & Privacy",
+            "DESCRIPTION": "Your connection is secure and encrypted. We only request the minimum permissions needed to send emails on your behalf. You can disconnect your account at any time."
+          },
+          "GOOGLE": {
+            "TITLE": "Google",
+            "CONNECT_BUTTON": "Connect",
+            "DISCONNECT_BUTTON": "Disconnect",
+            "ALERT": {
+              "TITLE": "Important for First-Time Users:",
+              "DESCRIPTION": "To enable email sending functionality, please make sure to heck the box for",
+              "SECONDARY_DESCRIPTION": "Check the box for \"Send email on your behalf\"",
+              "FOLLOW_UP_DESCRIPTION": "If you don't see this checkbox, it means you've already granted this permission in a previous connection. You can proceed normally!"
+            },
+            "CONNECTED_LIST": {
+              "ITEM_1": "You are now connected to your Google account.",
+              "ITEM_2": "If you disconnect your account, you will no longer be able to send emails to candidates."
+            },
+            "DISCONNECTED_LIST": {
+              "ITEM_1": "Log in to your Google account.",
+              "ITEM_2": "You will be able to send emails to candidates."
+            }
+          },
+          "CONNECTION_STATUS": {
+            "CONNECTED_SUCCESS": "Connected successfully!",
+            "CONNECTED_ERROR": "Failed to connect. Please try again.",
+            "CONNECTED_ERROR_GMAIL_SCOPE_NOT_GRANTED": "Failed to connect. Gmail scope not granted by user. Please grant the scope and try again.",
+            "DISCONNECTED_SUCCESS": "Disconnected successfully!",
+            "DISCONNECTED_ERROR": "Failed to disconnect. Please try again."
+          }
+        }
+      },
+      "COMPANY_PROFILE": {
+        "TITLE": "Company Profile",
+        "EDIT": "Edit Company",
+        "CANCEL": "Cancel",
+        "SAVE_CHANGES": "Save Changes",
+        "COMPANY_LOGO": "Company Logo",
+        "CHANGE_LOGO": "Change Logo",
+        "UPLOAD_LOGO": "Upload Logo",
+        "MAIN_COLOR": "Main Color",
+        "COMPANY_DETAILS": "Company Details",
+        "NAME": "Name",
+        "SLUG": "Slug",
+        "WEBSITE": "Website",
+        "DESCRIPTION": "Description",
+        "DESCRIPTION_PLACEHOLDER": "Tell us about your company...",
+        "COMPANY_MEMBERS": "Company Members"
+      },
+      "PROFILE": {
+        "TITLE": "Profile",
+        "EDIT": "Edit Profile",
+        "CANCEL": "Cancel",
+        "SAVE_CHANGES": "Save Changes",
+        "LOADING": "Loading your profile...",
+        "UNABLE_TO_LOAD": "Unable to load profile data",
+        "EMAIL_ADDRESS": "Email Address",
+        "LOCATION": "Location",
+        "TIMEZONE": "Timezone",
+        "ACCOUNT_STATUS": "Account Status",
+        "ACCOUNT_PLAN": "Account Plan",
+        "ACCOUNT_ROLE": "Account Role",
+        "COMPANY_ADMIN": "Company Admin",
+        "MEMBER_SINCE": "Member Since",
+        "LAST_LOGIN": "Last Login",
+        "EDIT_PROFILE": {
+          "FORM": {
+            "TITLE": "Edit Profile Details",
+            "PERSONAL_INFORMATION": "Personal Information",
+            "FIRST_NAME": "First Name",
+            "LAST_NAME": "Last Name",
+            "EMAIL": "Email",
+            "LOCATION": "Location",
+            "TIMEZONE": "Timezone",
+            "CHANGE_PASSWORD": "Change Password",
+            "NEW_PASSWORD": "New Password",
+            "CONFIRM_PASSWORD": "Confirm Password",
+            "PASSWORD_MISMATCH": "Passwords do not match",
+            "PASSWORD_CHANGED_SUCCESS": "Password changed successfully",
+            "PASSWORD_CHANGE_FAILED": "Failed to change password",
+            "ACCOUNT_INFORMATION": "Account Information",
+            "USER_ID": "User ID",
+            "ACCOUNT_STATUS": "Account Status",
+            "CANCEL": "Cancel",
+            "SAVE": "Save"
+          },
+          "PROFILE_PICTURE_UPLOAD": {
+            "TITLE": "Update Profile Picture",
+            "MAIN_TEXT": "Drag and drop your profile picture here",
+            "SECONDARY_TEXT": "or click to browse",
+            "FILE_TYPE_RESTRICTIONS_TEXT": "Supported formats: JPG, PNG, WebP (max 5MB)",
+            "UPLOAD": "Upload",
+            "CANCEL": "Cancel"
+          }
+        },
+        "NOTIFICATIONS": {
+          "PROFILE_UPDATED": "Profile updated successfully",
+          "PROFILE_UPDATE_FAILED": "Failed to update profile",
+          "PROFILE_PICTURE_UPDATED": "Profile picture updated successfully",
+          "PROFILE_PICTURE_UPDATE_FAILED": "Failed to update profile picture",
+          "FIRST_NAME_REQUIRED": "First name is required",
+          "LAST_NAME_REQUIRED": "Last name is required",
+          "EMAIL_REQUIRED": "Email is required",
+          "INVALID_EMAIL_ADDRESS": "Please enter a valid email address",
+          "PASSWORD_CHANGED_SUCCESS": "Password changed successfully",
+          "PASSWORD_CHANGE_FAILED": "Failed to change password",
+          "PASSWORD_MISMATCH": "Passwords do not match"
+        }
+      },
+      "ADMIN": {
+        "USERS": {
+          "TITLE": "Users",
+          "GRID": {
+            "FULL_NAME": "Full Name",
+            "STATUS": "Status",
+            "EMAIL": "Email",
+            "CREATED_AT": "Created At",
+            "COMPANY_NAME": "Company Name",
+            "COMPANY_JOBS": "Company Jobs",
+            "INVITATION_CODE": "Invitation Code",
+            "ACTIONS": "Actions",
+            "ACTIONS_MENU": {
+              "BLOCK_USER": "Block User",
+              "UNBLOCK_USER": "Unblock User",
+              "DELETE_USER": "Delete User"
+            }
+          },
+          "NOTIFICATIONS": {
+            "USER_BLOCKED_SUCCESS": "User blocked successfully",
+            "USER_BLOCKED_FAILED": "Failed to block user",
+            "USER_UNBLOCKED_SUCCESS": "User unblocked successfully",
+            "USER_UNBLOCKED_FAILED": "Failed to unblock user",
+            "USER_DELETED_SUCCESS": "User deleted successfully",
+            "USER_DELETED_FAILED": "Failed to delete user"
+          }
+        },
+        "JOBS": {
+          "TITLE": "Jobs",
+          "GRID": {},
+          "NOTIFICATIONS": {
+            "JOB_DELETED_SUCCESS": "Job deleted successfully",
+            "JOB_DELETED_FAILED": "Failed to delete job"
+          }
+        },
+        "INTERVIEWS": {
+          "TITLE": "Interviews",
+          "GRID": {
+            "STATUS": "Status",
+            "ORIGIN": "Origin",
+            "DATE": "Date",
+            "CANDIDATE_NAME": "Candidate Name",
+            "JOB_TITLE": "Job Title",
+            "INTERVIEW_NAME": "Interview Name",
+            "START_TIME": "Start Time",
+            "END_TIME": "End Time",
+            "ACTION": "Action",
+            "VIEW_DETAILS": "View Details",
+            "DURATION": "Duration (min)",
+            "OVERALL_SCORE": "Overall Score",
+            "SUB_TEXT": {
+              "ACTIVE": "Active",
+              "ENDED": "Ended",
+              "DEMO": "Demo",
+              "JOB": "Job"
+            }
+          }
+        }
+      }
+    },
+    "CREATE_COMPANY": {
+      "WELCOME_TITLE": "Welcome to your Jobs Dashboard!",
+      "WELCOME_DESCRIPTION": "To get started with managing jobs, you need to create a company first.",
+      "FORM": {
+        "TITLE": "Create Company",
+        "DESCRIPTION": "Enter your company details. If the company already exists, you'll be added to it automatically.",
+        "NAME": "Name",
+        "NAME_HELPER_TEXT": "Enter your company name",
+        "SLUG": "Slug",
+        "SLUG_HELPER_TEXT": "This will be used in your company URL",
+        "LOGO": "Logo",
+        "LOGO_HELPER_TEXT": "Upload a company logo (placeholder for now)",
+        "MAIN_COLOR": "Main Color",
+        "CREATE_BUTTON": "Create",
+        "CANCEL_BUTTON": "Cancel",
+        "VALIDATION": {
+          "NAME": "Company name must be at least 2 characters long",
+          "SLUG": "Slug can only contain lowercase letters, numbers, and hyphens",
+          "LOGO": "Must be a valid image file",
+          "LOGO_SIZE": "Must be less than 5MB",
+          "FAILED_TO_CREATE_COMPANY": "Failed to create company",
+          "COMPANY_ALREADY_EXISTS": "Company already exists"
+        },
+        "ERRORS": {
+          "NAME": "Please enter a valid company name",
+          "SLUG": "Please enter a valid company slug",
+          "LOGO": "Please upload a company logo (placeholder for now)"
+        }
+      },
+      "MESSAGES": {
+        "CREATED_AS_ADMIN": "You are now the company admin of -{companyName}- company.",
+        "JOINED_AS_ADMIN": "You are now the company admin of -{companyName}- company.",
+        "JOINED_AS_MEMBER": "You are now a member of -{companyName}- company."
+      }
+    }
+  },
+  "PAGES": {
+    "JOBS": {
+      "TITLE": "Jobs"
+    },
+    "COMPANY_JOBS": {
+      "TITLE": "Jobs at",
+      "APPLY": "Apply",
+      "NO_JOBS_FOUND": "No jobs found",
+      "JOB_DETAILS": {
+        "TITLE": "Job Details",
+        "APPLY": "Apply now",
+        "ABOUT_COMPANY": "About {companyName}",
+        "ABOUT_ROLE": "About the role",
+        "REQUIREMENTS": "Requirements",
+        "BENEFITS": "Benefits",
+        "PAUSED_STATUS_MESSAGE": "This job is not accepting applications at the moment.",
+        "JOB_SUMMARY": {
+          "TITLE": "Job Summary",
+          "POSITION": "Position",
+          "LOCATION": "Location",
+          "JOB_TYPE": "Job Type",
+          "EXPERIENCE_LEVEL": "Experience Level",
+          "SALARY": "Salary",
+          "INDUSTRY": "Industry"
+        }
+      },
+      "APPLY_FOR_JOB": {
+        "TITLE": "Apply for this position",
+        "SUBTITLE": "Please fill out all required fields to submit your application.",
+        "SUBMIT_SUCCESS_MESSAGE": "Application submitted successfully! We'll be in touch soon.",
+        "PAUSED_STATUS_MESSAGE": "This job is not accepting applications at the moment.",
+        "INTERVIEW_LANGUAGE": "Interview Language",
+        "FORM": {
+          "PAUSED_STATUS_MESSAGE": "Job is not receiving applications at the moment",
+          "GENERAL_INFORMATION": {
+            "TITLE": "General Information",
+            "SUBTITLE": "Please fill out all required fields to submit your application.",
+            "FIRST_NAME": {
+              "LABEL": "First Name",
+              "PLACEHOLDER": "John"
+            },
+            "LAST_NAME": {
+              "LABEL": "Last Name",
+              "PLACEHOLDER": "Doe"
+            },
+            "EMAIL": {
+              "LABEL": "Email",
+              "PLACEHOLDER": "john.doe@example.com"
+            },
+            "PHONE": {
+              "LABEL": "Phone",
+              "PLACEHOLDER": "+1234567890"
+            },
+            "EXPECTED_SALARY": {
+              "LABEL": "Expected Salary",
+              "PLACEHOLDER": "100000",
+              "END_ADORNMENT": "/month"
+            },
+            "LOCATION": {
+              "LABEL": "Location",
+              "PLACEHOLDER": "Berlin, Germany"
+            }
+          },
+          "RESUME_UPLOAD": "Resume & Documents",
+          "COVER_LETTER": {
+            "TITLE": "Cover Letter",
+            "PLACEHOLDER": "Tell us why you're interested in this role and what makes you a great fit..."
+          },
+          "ADDITIONAL_INFORMATION": {
+            "TITLE": "Additional Information",
+            "LINKEDIN_URL": {
+              "LABEL": "LinkedIn URL",
+              "PLACEHOLDER": "https://linkedin.com/in/yourprofile"
+            },
+            "PORTFOLIO_URL": {
+              "LABEL": "Portfolio/Website",
+              "PLACEHOLDER": "https://yourportfolio.com"
+            },
+            "AVAILABLE_START_DATE": "Available Start Date",
+            "WILLING_TO_RELOCATE": "I am willing to relocate for this position"
+          },
+          "TERMS_AND_CONDITIONS": {
+            "I_AGREE": "I agree to the",
+            "TERMS_AND_CONDITIONS": "Terms and Conditions",
+            "AND": "and",
+            "PRIVACY_POLICY": "Privacy Policy"
+          },
+          "SUBMIT": "Submit Application",
+          "CANCEL": "Cancel",
+          "SUBMIT_SUCCESS_MESSAGE": "Application submitted successfully! We'll be in touch soon.",
+          "SUBMIT_ERROR_MESSAGE": "Application not relevant to the job requirements."
+        }
+      },
+      "NOT_RELEVANT_PAGE": {
+        "TITLE": "Application Not Suitable",
+        "DESCRIPTION": "Thank you for your interest, {firstName} {lastName}. Unfortunately, your application doesn't match our current requirements.",
+        "AI_ANALYSIS_RESULTS": "AI Analysis Results",
+        "SUGGESTIONS_FOR_FUTURE_APPLICATIONS": "Suggestions for Future Applications",
+        "SUGGESTIONS_ITEM_1": "• Review the job requirements carefully and ensure your experience aligns",
+        "SUGGESTIONS_ITEM_2": "• Consider gaining relevant experience in the required areas",
+        "SUGGESTIONS_ITEM_3": "• Update your resume to highlight transferable skills",
+        "SUGGESTIONS_ITEM_4": "• Look for positions that better match your current skill set",
+        "FOOTER": {
+          "TITLE": "We appreciate your interest!",
+          "DESCRIPTION": "While this specific role wasn't a match, we encourage you to explore other opportunities with us. Our AI matching system helps ensure the best fit for both candidates and positions."
+        }
+      },
+      "INTERVIEW_FOR_JOB": {
+        "SUBTITLE": "You're just one click away from starting your AI-powered video interview",
+        "JOB_CARD": {
+          "AT": "at",
+          "COMPANY_NAME": "Company Name",
+          "AI_INTERVIEW": "AI Interview",
+          "APPLICATION_SUBMITTED": "Application Submitted"
+        },
+        "INSTRUCTIONS": {
+          "TITLE": "Interview Instructions",
+          "SUBTITLE": "Please follow the instructions below to complete your interview.",
+          "STEP_1": "Ensure you have a stable internet connection",
+          "STEP_2": "Find a quiet, well-lit space for the interview",
+          "STEP_3": "Allow camera and microphone access when prompted",
+          "STEP_4": "Speak clearly and be yourself!"
+        },
+        "START_INTERVIEW": "Start Video Interview",
+        "INTERVIEW_LATER": "Interview Later",
+        "NOT_READY_FOR_INTERVIEW": "Not ready for interview?",
+        "RECEIVE_VIA_EMAIL": "Receive via Email",
+        "SEND_INTERVIEW_LINK_TO_EMAIL": "Send Interview Link to your email to do it anytime later",
+        "NOT_MATCHED": {
+          "TITLE": "Application Status: Not Matched",
+          "SUBTITLE": "We appreciate your interest in this position",
+          "STATUS_DESCRIPTION": "After careful review of your application and resume, we have determined that your profile does not match the current requirements for this position.",
+          "IMPORTANT_NOTICE": {
+            "TITLE": "Important Information",
+            "DESCRIPTION": "This decision is final and cannot be appealed. However, we encourage you to apply for other positions that better match your qualifications and experience."
+          },
+          "ENCOURAGEMENT": {
+            "TITLE": "Keep Moving Forward",
+            "MESSAGE": "Every application is a learning opportunity. We encourage you to continue developing your skills and applying for positions that align with your career goals."
+          },
+          "FOOTER_QUOTE": "Success is not final, failure is not fatal: it is the courage to continue that counts. We wish you the best in your future endeavors."
+        },
+        "POST_INTERVIEW": {
+          "THANK_YOU": "Thank You!",
+          "THANK_YOU_MESSAGE_1": "Your interview has been completed successfully",
+          "THANK_YOU_MESSAGE_2": "We appreciate the time you took to participate in this AI-powered interview. Your responses have been recorded and our team will review them carefully.",
+          "INTERVIEW_COMPLETED": "Interview Completed",
+          "EVALUATION_IN_PROGRESS": "Evaluation in Progress",
+          "NEXT_CARD": {
+            "WHAT_HAPPENS_NEXT": "What happens next?",
+            "OUR_TEAM_WILL_ANALYZE": "Our team will analyze your interview responses",
+            "IF_SUCCESSFUL": "If successful, {companyName} will contact you for next steps",
+            "EXPECTED_EVALUATION_TIME": "Expected evaluation time: 24-48 hours"
+          },
+          "FOOTER_QUOTE": "Great things happen to those who prepare and perform well. We're excited to see what the future holds for you!"
+        },
+        "ALREADY_INTERVIEWED": {
+          "TITLE": "Interview Status: Completed",
+          "SUBTITLE": "Thank you for your participation in this interview process",
+          "STATUS_DESCRIPTION": "Your interview for this position has been successfully completed and is currently being evaluated by our team.",
+          "IMPORTANT_NOTICE": {
+            "TITLE": "Important Notice",
+            "DESCRIPTION": "Each candidate can only complete one interview per job application. This policy ensures fair evaluation and prevents system abuse. If you have any questions about your application status, please contact the hiring team directly."
+          },
+          "FOOTER_QUOTE": "Thank you for taking the time to participate in our interview process. We value your interest in joining our team and look forward to reviewing your application."
+        }
+      }
+    },
+    "PRICING": {
+      "TITLE": "Pricing",
+      "SUBTITLE": "Simple and Transparent Pricing",
+      "META_DATA": {
+        "TITLE": "AI Hiring Platform Pricing & Subscription Plans | AI Recruiter",
+        "DESCRIPTION": "Explore subscription plans for AI Recruiter's hiring platform—access automated video interviews, resume screening, candidate analytics, and scalable AI hiring tools",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      }
+    },
+    "PRODUCT": {
+      "TITLE": "An AI agent that is human-like",
+      "SUBTITLE": "A human-like AI recruiter designed to interact naturally and intelligently.",
+      "META_DATA": {
+        "TITLE": "AI-Powered Hiring Tools & Video Interview Platform | AI Recruiter",
+        "DESCRIPTION": "ExUnlock your hiring potential with AI Recruiter's smart screening tools, resume filtering, and virtual video interviews—all integrated with your existing ATS.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      },
+      "START_A_FREE_TRIAL": "Start a Free Trial",
+      "BOOK_DISCOVERY_CALL": "Book a Discovery Call",
+      "SECTIONS": {
+        "INTELLIGENT_EVOLUTION": {
+          "TITLE": "The Intelligent Evolution of Hiring",
+          "SUBTITLE": "Artificial Intelligence is reshaping the landscape of talent acquisition. Explore how AI-driven innovations are creating more efficient, insightful, and fair recruitment processes for businesses globally.",
+          "FEATURES": {
+            "AUTOMATION": {
+              "TITLE": "Intelligent Automation",
+              "DESCRIPTION": "Streamline your hiring process with AI-powered automation for resume screening, candidate matching, and interview scheduling."
+            },
+            "EFFICIENCY": {
+              "TITLE": "Enhanced Efficiency",
+              "DESCRIPTION": "Reduce time-to-hire and improve productivity with automated workflows and smart candidate assessment tools."
+            },
+            "DIVERSITY": {
+              "TITLE": "Bias Reduction",
+              "DESCRIPTION": "Promote fair hiring practices with AI tools designed to minimize unconscious bias and enhance diversity in recruitment."
+            },
+            "ANALYTICS": {
+              "TITLE": "Data-Driven Insights",
+              "DESCRIPTION": "Make informed hiring decisions with comprehensive analytics and predictive modeling for candidate success."
+            }
+          }
+        },
+        "HOW_IT_WORKS": {
+          "SUBTITLE": "4 simple steps",
+          "TITLE": "How it works",
+          "STEPS": {
+            "STEP_1": {
+              "TITLE": "Post your job",
+              "DESCRIPTION": "Signup and post your job description about the role you're hiring for.",
+              "CTA": "Start a free trial"
+            },
+            "STEP_2": {
+              "TITLE": "Share the job Link",
+              "DESCRIPTION": "Share the job link with candidates or embed the link directly on your website."
+            },
+            "STEP_3": {
+              "TITLE": "Let AI Recruiter Interview",
+              "DESCRIPTION": "AI recruiter automatically pre-screens candidates, matches resumes, and runs 24/7."
+            },
+            "STEP_4": {
+              "TITLE": "Get assessment and score",
+              "DESCRIPTION": "Receive detailed interview insights, including behavioral, emotional, and screen analysis."
+            }
+          }
+        },
+        "ASSESSMENT": {
+          "SUBTITLE": "— The Future of AI in Recruitment",
+          "TITLE": "Assessment report for critical work",
+          "DESCRIPTION": "In addition to interview scripts and CV matching analysis, the recruiter receives comprehensive insights into the candidate’s behavior, screen activity, appearance, and emotional state. These factors are deeply analyzed to provide indicators of the candidate's interactions, which are then validated in a detailed cognitive report.",
+          "CTA": "Download a sample assessment report"
+        }
+      }
+    },
+    "BLOGS": {
+      "TITLE": "Blogs",
+      "META_DATA": {
+        "TITLE": "AI Hiring Insights & Recruitment Automation Blog | AI Recruiter",
+        "DESCRIPTION": "Explore AI Recruiter's blog for expert articles on AI in recruitment, video interviews, predictive hiring, and HR tech innovations shaping the future of talent acquisition.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      }
+    },
+    "PRIVACY_POLICY": {
+      "TITLE": "Privacy Policy",
+      "SUBTITLE": "Privacy Policy",
+      "META_DATA": {
+        "TITLE": "Your Privacy Rights & Data Use | AI Recruiter",
+        "DESCRIPTION": "Our privacy statement explains our careful handling of your data, from collection to protection, ensuring trust, clarity, and strong safeguards for all users.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      }
+    },
+    "TERMS_AND_CONDITIONS": {
+      "TITLE": "Terms and Conditions",
+      "SUBTITLE": "Terms and Conditions",
+      "META_DATA": {
+        "TITLE": "Terms and Conditions | Hirivo",
+        "DESCRIPTION": "Explore our terms and conditions and see how we protect your data.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      }
+    },
+    "IMPRINT": {
+      "TITLE": "Imprint",
+      "META_DATA": {
+        "TITLE": "Imprint | Hirivo",
+        "DESCRIPTION": "Explore our imprint and see how we protect your data.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      },
+      "INFORMATION": {
+        "TITLE": "Information according to § 5 TMG"
+      },
+      "REPRESENTED_BY": "Represented by:",
+      "CONTACT": {
+        "TITLE": "Contact:",
+        "EMAIL": "Email:"
+      },
+      "REGISTER": {
+        "TITLE": "Register entry:",
+        "ENTRY_IN": "Entry in",
+        "THE_COMMERCIAL": "the commercial",
+        "REGISTER_COURT": "register Register court: Amtsgericht Potsdam Register number: HRB 33085:"
+      },
+      "VAT": {
+        "TITLE": "VAT ID:",
+        "DESCRIPTION": "Sales tax identification number according to §27 a sales tax law:"
+      },
+      "RESPONSIBLE": {
+        "TITLE": "Responsible for content according to § 55 para. 2 RStV",
+        "COMPANY_NAME": "Hirivo",
+        "ADDRESS_1": "Heinrich-Mann-Allee 3 b,",
+        "ADDRESS_2": "D-14473 Potsdam"
+      }
+    }
+  },
+  "LANDING_PAGES": {
+    "AI_AND_RECRUITING": {
+      "META_DATA": {
+        "TITLE": "AI and Recruiting: Transforming the Future of Talent Acquisition",
+        "DESCRIPTION": "Discover how artificial intelligence is revolutionizing the recruiting process, from candidate screening to interview automation. Learn about the latest AI recruiting tools and strategies.",
+        "KEYWORDS": "AI recruiting, artificial intelligence in recruitment, AI hiring tools, automated recruitment, talent acquisition AI"
+      },
+      "HERO": {
+        "TITLE": "AI and Recruiting: The Future of Talent Acquisition",
+        "TITLE_HIGHLIGHT": "AI and Recruiting",
+        "SUBTITLE": "Discover how artificial intelligence is revolutionizing the recruitment industry, offering unprecedented efficiency and accuracy in talent acquisition."
+      },
+      "DESCRIPTION": {
+        "TITLE": "The Intelligent Evolution of Hiring",
+        "SUBTITLE": "Artificial Intelligence is reshaping the landscape of talent acquisition. Explore how AI-driven innovations are creating more efficient, insightful, and fair recruitment processes for businesses globally."
+      },
+      "FEATURES": {
+        "AUTOMATION": {
+          "TITLE": "Intelligent Automation",
+          "DESCRIPTION": "Streamline your hiring process with AI-powered automation for resume screening, candidate matching, and interview scheduling."
+        },
+        "EFFICIENCY": {
+          "TITLE": "Enhanced Efficiency",
+          "DESCRIPTION": "Reduce time-to-hire and improve productivity with automated workflows and smart candidate assessment tools."
+        },
+        "DIVERSITY": {
+          "TITLE": "Bias Reduction",
+          "DESCRIPTION": "Promote fair hiring practices with AI tools designed to minimize unconscious bias and enhance diversity in recruitment."
+        },
+        "ANALYTICS": {
+          "TITLE": "Data-Driven Insights",
+          "DESCRIPTION": "Make informed hiring decisions with comprehensive analytics and predictive modeling for candidate success."
+        }
+      },
+      "TRANSFORMATION": {
+        "TITLE": "How AI is Transforming Recruitment",
+        "DESCRIPTION": "Artificial Intelligence has revolutionized the recruitment industry, offering unprecedented efficiency and accuracy in talent acquisition. From automated resume screening to predictive analytics, AI tools are helping recruiters make better hiring decisions while saving valuable time."
+      },
+      "BENEFITS": {
+        "TITLE": "Key Benefits of AI in Recruiting",
+        "ITEM_1": "Automated candidate screening and matching",
+        "ITEM_2": "Reduced time-to-hire through intelligent automation",
+        "ITEM_3": "Improved candidate experience with AI-powered chatbots",
+        "ITEM_4": "Data-driven decision making in talent acquisition",
+        "ITEM_5": "Enhanced diversity and bias reduction in hiring"
+      },
+      "FUTURE": {
+        "TITLE": "The Future of AI in Recruitment",
+        "DESCRIPTION": "As AI technology continues to evolve, we can expect even more sophisticated recruitment solutions. From predictive analytics that forecast candidate success to advanced natural language processing for better candidate engagement, the future of AI in recruiting is bright and promising."
+      }
+    },
+    "AI_RECRUITER": {
+      "META_DATA": {
+        "TITLE": "AI Recruiter: The Next Generation of Talent Acquisition",
+        "DESCRIPTION": "Explore how AI Recruiter technology is automating and optimizing the hiring process. Learn about AI-powered recruitment tools that are changing the way companies find and hire talent.",
+        "KEYWORDS": "AI Recruiter, automated recruiter, AI hiring assistant, intelligent recruitment, smart hiring tools"
+      },
+      "HERO": {
+        "TITLE": "AI Recruiter: Revolutionizing Talent Acquisition",
+        "TITLE_HIGHLIGHT": "AI Recruiter",
+        "SUBTITLE": "Experience the future of recruitment with our AI-powered platform that streamlines hiring, enhances candidate matching, and delivers exceptional results."
+      },
+      "DESCRIPTION": {
+        "TITLE": "Elevate Your Recruitment Strategy with AI Recruiter",
+        "SUBTITLE": "AI Recruiter is more than just automation; it's an intelligent co-pilot for your hiring team. Our platform provides deep insights, enhances candidate engagement, and empowers you to build high-performing teams with confidence."
+      },
+      "FEATURES": {
+        "INTELLIGENCE": {
+          "TITLE": "Advanced AI Intelligence",
+          "DESCRIPTION": "Leverage cutting-edge AI algorithms to analyze candidate profiles, skills, and experience with unprecedented accuracy."
+        },
+        "AUTOMATION": {
+          "TITLE": "Smart Automation",
+          "DESCRIPTION": "Automate repetitive tasks, schedule interviews, and manage candidate communications efficiently."
+        },
+        "ANALYTICS": {
+          "TITLE": "Data-Driven Insights",
+          "DESCRIPTION": "Make informed decisions with comprehensive analytics and performance metrics."
+        },
+        "ENGAGEMENT": {
+          "TITLE": "Enhanced Engagement",
+          "DESCRIPTION": "Provide a seamless candidate experience with AI-powered chatbots and personalized interactions."
+        }
+      },
+      "CAPABILITIES": {
+        "TITLE": "Key Capabilities",
+        "ITEM_1": "Automated resume parsing and candidate screening",
+        "ITEM_2": "Intelligent candidate matching and ranking",
+        "ITEM_3": "Automated interview scheduling and coordination",
+        "ITEM_4": "Real-time candidate engagement through chatbots",
+        "ITEM_5": "Advanced analytics and reporting capabilities"
+      }
+    },
+    "AI_RECRUITMENT": {
+      "META_DATA": {
+        "TITLE": "AI Recruitment: Transforming the Hiring Process with Artificial Intelligence",
+        "DESCRIPTION": "Learn how AI recruitment solutions are revolutionizing the hiring process. Discover the benefits of AI-powered recruitment tools and how they're changing the way companies find and hire talent.",
+        "KEYWORDS": "AI recruitment, artificial intelligence recruitment, automated hiring, smart recruitment, AI hiring process"
+      },
+      "HERO": {
+        "TITLE": "AI Recruitment: The Smart Way to Hire",
+        "TITLE_HIGHLIGHT": "AI Recruitment",
+        "SUBTITLE": "Transform your hiring process with cutting-edge AI technology. Experience faster, more efficient, and bias-free recruitment that delivers exceptional results."
+      },
+      "DESCRIPTION": {
+        "TITLE": "The Evolution of Recruitment with AI",
+        "SUBTITLE": "AI recruitment represents a paradigm shift in how organizations approach talent acquisition. By leveraging artificial intelligence, companies can now automate repetitive tasks, make data-driven decisions, and create more efficient and effective hiring processes."
+      },
+      "FEATURES": {
+        "SOURCING": {
+          "TITLE": "Intelligent Sourcing",
+          "DESCRIPTION": "Leverage AI to identify and attract top talent from diverse sources, ensuring a wider and more qualified candidate pool."
+        },
+        "MATCHING": {
+          "TITLE": "Smart Matching",
+          "DESCRIPTION": "Advanced algorithms analyze candidate profiles and job requirements to find the perfect match for your organization."
+        },
+        "ANALYTICS": {
+          "TITLE": "Predictive Analytics",
+          "DESCRIPTION": "Make data-driven decisions with AI-powered insights that predict candidate success and cultural fit."
+        },
+        "AUTOMATION": {
+          "TITLE": "Process Automation",
+          "DESCRIPTION": "Streamline your recruitment workflow with automated scheduling, screening, and candidate communication."
+        }
+      },
+      "CAPABILITIES": {
+        "TITLE": "Core Components",
+        "ITEM_1": "Intelligent candidate sourcing and screening",
+        "ITEM_2": "Automated job matching and ranking",
+        "ITEM_3": "Predictive analytics for candidate success",
+        "ITEM_4": "Automated interview scheduling and assessment",
+        "ITEM_5": "Real-time recruitment analytics and insights"
+      }
+    },
+    "ARTIFICIAL_INTELLIGENCE_AND_RECRUITING": {
+      "META_DATA": {
+        "TITLE": "Artificial Intelligence and Recruiting: The Future of Talent Acquisition",
+        "DESCRIPTION": "Discover how artificial intelligence is transforming the recruiting industry. Learn about AI-powered recruitment tools, automated hiring processes, and the future of talent acquisition.",
+        "KEYWORDS": "artificial intelligence recruiting, AI in recruitment, automated hiring, smart recruitment, AI talent acquisition"
+      },
+      "HERO": {
+        "TITLE": "AI and Recruiting: A Perfect Match",
+        "TITLE_HIGHLIGHT": "AI Recruiter",
+        "SUBTITLE": "Discover how artificial intelligence is transforming talent acquisition, making recruitment smarter, faster, and more efficient than ever before."
+      },
+      "DESCRIPTION": {
+        "TITLE": "The Intersection of AI and Recruiting",
+        "SUBTITLE": "The integration of artificial intelligence into recruitment processes has created a powerful synergy that is reshaping the talent acquisition landscape. By combining advanced algorithms with human expertise, organizations can now make more informed hiring decisions while streamlining recruitment workflows."
+      },
+      "FEATURES": {
+        "SOURCING": {
+          "TITLE": "Smart Sourcing",
+          "DESCRIPTION": "AI-powered tools identify and attract top talent from diverse sources, ensuring a larger and more qualified candidate pool."
+        },
+        "ANALYSIS": {
+          "TITLE": "Intelligent Analysis",
+          "DESCRIPTION": "Advanced algorithms analyze resumes, extract key information, and match candidates with job requirements."
+        },
+        "PREDICTION": {
+          "TITLE": "Predictive Insights",
+          "DESCRIPTION": "Leverage data-driven predictions to assess candidate success and cultural fit before making hiring decisions."
+        },
+        "AUTOMATION": {
+          "TITLE": "Smart Automation",
+          "DESCRIPTION": "Streamline interview scheduling, candidate assessment, and communication with AI-powered automation."
+        }
+      }
+    },
+    "RECRUITER_AI": {
+      "META_DATA": {
+        "TITLE": "Recruiter AI: The Future of Talent Acquisition",
+        "DESCRIPTION": "Discover how Recruiter AI is transforming the hiring process. Learn about AI-powered recruitment tools that automate tasks, improve candidate matching, and enhance the overall recruitment experience.",
+        "KEYWORDS": "Recruiter AI, AI recruitment assistant, automated recruiter, intelligent hiring, smart recruitment tools"
+      },
+      "HERO": {
+        "TITLE": "Recruiter AI: The Future of Talent Acquisition",
+        "TITLE_HIGHLIGHT": "Recruiter AI",
+        "SUBTITLE": "Experience the power of AI-driven recruitment. Transform your hiring process with intelligent automation, better candidate matches, and data-driven insights."
+      },
+      "FEATURES": {
+        "AUTOMATION": {
+          "TITLE": "Smart Automation",
+          "DESCRIPTION": "Automate routine tasks such as applicant screening, interview scheduling, and communication to save time and improve efficiency."
+        },
+        "EFFICIENCY": {
+          "TITLE": "Enhanced Efficiency",
+          "DESCRIPTION": "Simplify the hiring process using AI-powered tools that operate 24/7 to find and interact with the best applicants."
+        },
+        "INTELLIGENCE": {
+          "TITLE": "Intelligent Matching",
+          "DESCRIPTION": "Leverage advanced algorithms to match applicants with job requirements based on skills, experience, and cultural fit."
+        },
+        "ANALYTICS": {
+          "TITLE": "Data-Driven Insights",
+          "DESCRIPTION": "Make informed decisions with comprehensive analytics and performance metrics throughout the hiring process."
+        }
+      },
+      "BENEFITS": {
+        "TITLE": "Benefits for Your Organization",
+        "DESCRIPTION": "Enjoy reduced hiring time, improved applicant quality, enhanced diversity, and significant cost savings with an AI-powered recruitment solution."
+      }
+    }
+  }
+}

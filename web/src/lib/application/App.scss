@@ -1,0 +1,76 @@
+html,
+body,
+#root,
+#root > .MuiContainer-root {
+  min-height: 100%;
+  height: 100%;
+}
+
+:root {
+  --primary-color: #0d9488;
+  --primary-color-rgb: 13, 148, 136;
+  --accent-color: #22d3ee;
+  --accent-color-rgb: 34, 211, 238;
+  --secondary-color: #e6fbf7;
+  --secondary-color-rgb: 230, 251, 247;
+  --white-color: #ffffff;
+  --white-color-rgb: 255, 255, 255;
+  --black-color: #000000;
+  --black-color-rgb: 0, 0, 0;
+  --gray-color: #696969;
+  --gray-color-rgb: 105, 105, 105;
+  --border-radius: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+$font-family-base: var(--local-primary-font), sans-serif;
+$font-family-secondary: var(--local-secondary-font), sans-serif;
+
+body {
+  font-family: $font-family-base;
+  scroll-behavior: smooth;
+  .ellipsis {
+    white-space: nowrap; /* Prevents text from wrapping */
+    overflow: hidden; /* Hides the overflow text */
+    text-overflow: ellipsis; /* Adds ellipsis at the end of the text */
+  }
+
+  .overlay {
+    background-color: rgba(18, 18, 18, 0.25);
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  img {
+    pointer-events: none;
+  }
+
+  hr {
+    margin: 2rem 0;
+  }
+}
+
+.direction-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] * {
+  text-align: right;
+}
+
+.bold {
+  font-weight: 600;
+}
+
+.italic {
+  font-style: italic;
+}

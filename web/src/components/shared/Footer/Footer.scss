@@ -1,0 +1,54 @@
+.footer {
+  color: #fff;
+
+  .footer-col-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 4px;
+  }
+
+  .email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+  }
+
+  a:not(.MuiButtonBase-root) {
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 14px;
+    font-weight: 400;
+    transition: color 200ms ease;
+    text-decoration: none !important;
+    &:visited {
+      color: rgba(255, 255, 255, 0.66);
+    }
+    &:hover {
+      color: #ffffff;
+    }
+  }
+
+  .footer-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.8);
+    transition:
+      color 200ms ease,
+      border-color 200ms ease,
+      background 200ms ease;
+    &:hover {
+      color: #ffffff;
+      border-color: rgba(13, 148, 136, 0.7);
+      background: rgba(13, 148, 136, 0.14);
+    }
+  }
+}

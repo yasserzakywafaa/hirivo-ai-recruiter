@@ -1,0 +1,58 @@
+{
+  "name": "@hirivo/client",
+  "version": "0.1.0",
+  "description": "",
+  "private": true,
+  "author": "Yasser Zaky",
+  "homepage": "/",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yasserzakywafaa/rp-recruiter"
+  },
+  "scripts": {
+    "dev": "PORT=1603 next dev --turbopack",
+    "dev:windows": "set PORT=1603 && next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@daily-co/daily-js": "^0.80.0",
+    "@emotion/react": "latest",
+    "@emotion/styled": "latest",
+    "@mui/icons-material": "latest",
+    "@mui/material": "latest",
+    "@mui/material-nextjs": "latest",
+    "@mui/styles": "^6.4.8",
+    "@mui/x-charts": "^8.4.0",
+    "@mui/x-data-grid": "^8.4.0",
+    "@react-oauth/google": "^0.12.1",
+    "@stripe/react-stripe-js": "^2.8.0",
+    "@stripe/stripe-js": "^4.5.0",
+    "axios": "1.6.8",
+    "classnames": "2.5.1",
+    "html-loader-react-scripts": "1.2.1",
+    "html2canvas": "^1.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "next": "15.3.8",
+    "next-intl": "^4.1.0",
+    "react": "^19.0.0",
+    "react-colorful": "^5.6.1",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "react-toastify": "10.0.5",
+    "swiper": "^11.2.6"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "latest",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "latest",
+    "eslint-config-next": "^15.0.0",
+    "sass": "^1.87.0",
+    "typescript": "latest"
+  }
+}
+

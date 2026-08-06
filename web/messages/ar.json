@@ -1,0 +1,1707 @@
+{
+  "COMPANY_NAME": "Hirivo",
+  "APP_NAME": "المُوظِّف الذكي | Hirivo",
+  "META_DATA": {
+    "TITLE": "AI Recruiter - منصة ذكية لمقابلات الفيديو وأداة فحص الذكاء الاصطناعي",
+    "DESCRIPTION": "المُوظِّف الذكي هو منصة متقدمة تستخدم الذكاء الاصطناعي لتبسيط وتحسين عملية التوظيف. يقوم بأتمتة مهام مثل البحث عن المرشحين، والفرز، والتقييمات الأولية، لمساعدتك في العثور على أفضل المواهب بسرعة.",
+    "KEYWORDS": "Hirivo, المُوظِّف الذكي, فرز المتقدمين, ذكاء اصطناعي, أداة التوظيف"
+  },
+  "COMMON": {
+    "YES": "نعم",
+    "NO": "لا"
+  },
+  "LANGUAGES": {
+    "LANGUAGE": "اللغة",
+    "EN": {
+      "CODE": "EN",
+      "NAME": "English"
+    },
+    "DE": {
+      "CODE": "DE",
+      "NAME": "Deutsch"
+    },
+    "AR": {
+      "CODE": "AR",
+      "NAME": "العربية"
+    }
+  },
+  "APP_BAR": {
+    "BOOK_DISCOVERY_CALL": "احجز مكالمة استكشافية",
+    "MY_DASHBOARD": "لوحة تحكم",
+    "START_FOR_FREE": "ابدأ مجانا",
+    "REGISTER": "تسجيل",
+    "LOGIN": "تسجيل الدخول",
+    "LOGOUT": "تسجيل الخروج",
+    "PRICING": "الأسعار",
+    "PRODUCT": "المنتج",
+    "COMPANY": "الشركة",
+    "BLOGS": "المدونات",
+    "USER_ACCOUNT_MENU": {
+      "PROFILE": "الملف الشخصي",
+      "DASHBOARD": "لوحة التحكم",
+      "LOGOUT": "تسجيل الخروج"
+    }
+  },
+  "AUTH": {
+    "LOGIN_META_DATA": {
+      "TITLE": "تسجيل الدخول | المُوظِّف الذكي | Hirivo",
+      "DESCRIPTION": "تسجيل الدخول للوصول إلى لوحة التحكم وبدء استخدام المُوظِّف الذكي.",
+      "KEYWORDS": "تسجيل الدخول, حساب, Hirivo, المُوظِّف الذكي"
+    },
+    "REGISTER_META_DATA": {
+      "TITLE": "تسجيل | المُوظِّف الذكي | Hirivo",
+      "DESCRIPTION": "تسجيل, لإنشاء حساب وبدء استخدام المُوظِّف الذكي.",
+      "KEYWORDS": "تسجيل, حساب, Hirivo, المُوظِّف الذكي"
+    },
+    "LOGIN_FORM": {
+      "HEADER": "تسجيل الدخول",
+      "EMAIL_LABEL": "البريد الإلكتروني",
+      "EMAIL_PLACEHOLDER": "your@email.com",
+      "EMAIL_ERROR": "يرجى إدخال بريد إلكتروني صالح.",
+      "PASSWORD_LABEL": "كلمة المرور",
+      "PASSWORD_PLACEHOLDER": "••••••",
+      "PASSWORD_ERROR": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
+      "REMEMBER_ME": "تذكرني",
+      "LOGIN_BUTTON": "تسجيل الدخول",
+      "FORGOT_PASSWORD": "هل نسيت كلمة المرور؟",
+      "NO_ACCOUNT": "ليس لديك حساب؟",
+      "REGISTER_LINK": "سجّل الآن",
+      "USER_BLOCKED_ERROR": "تم حظر حسابك. يرجى التواصل مع الدعم للحصول على المساعدة.",
+      "INVALID_EMAIL_OR_PASSWORD": "البريد الإلكتروني أو كلمة المرور غير صالحة."
+    },
+    "REGISTER_FORM": {
+      "HEADER": "تسجيل",
+      "FIRST_NAME_LABEL": "الاسم الأول",
+      "FIRST_NAME_PLACEHOLDER": "محمد",
+      "FIRST_NAME_ERROR": "يجب أن يكون لديك اسم أول.",
+      "LAST_NAME_LABEL": "الاسم الأخير",
+      "LAST_NAME_PLACEHOLDER": "أحمد",
+      "LAST_NAME_ERROR": "يجب أن يكون لديك اسم أخير.",
+      "EMAIL_LABEL": "البريد الإلكتروني",
+      "EMAIL_PLACEHOLDER": "your@email.com",
+      "EMAIL_ERROR": "يرجى إدخال بريد إلكتروني صالح.",
+      "PASSWORD_LABEL": "كلمة المرور",
+      "PASSWORD_PLACEHOLDER": "••••••",
+      "PASSWORD_ERROR": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
+      "CONFIRM_PASSWORD_LABEL": "تأكيد كلمة المرور",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "••••••",
+      "CONFIRM_PASSWORD_ERROR": "كلمات المرور غير متطابقة.",
+      "INVITATION_CODE_LABEL": "رمز الدعوة",
+      "INVITATION_CODE_PLACEHOLDER": "لديك رمز دعوة؟",
+      "INVITATION_CODE_ERROR": "رمز الدعوة غير صالح!",
+      "INVITATION_CODE_VALID": "رمز دعوة صالح!",
+      "REGISTER_BUTTON": "تسجيل",
+      "ALREADY_HAVE_ACCOUNT": "لديك حساب؟",
+      "LOGIN_LINK": "تسجيل الدخول"
+    },
+    "FORGOT_PASSWORD": {
+      "TITLE": "إعادة تعيين كلمة المرور",
+      "ENTER_EMAIL_DESCRIPTION": "أدخل عنوان البريد الإلكتروني لحسابك، وسنرسل لك رابطاً لإعادة تعيين كلمة المرور.",
+      "ENTER_NEW_PASSWORD_DESCRIPTION": "أدخل كلمة المرور الجديدة أدناه.",
+      "EMAIL_LABEL": "عنوان البريد الإلكتروني",
+      "EMAIL_PLACEHOLDER": "أدخل بريدك الإلكتروني",
+      "PASSWORD_LABEL": "كلمة المرور الجديدة",
+      "PASSWORD_PLACEHOLDER": "أدخل كلمة المرور الجديدة",
+      "CONFIRM_PASSWORD_LABEL": "تأكيد كلمة المرور",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "تأكيد كلمة المرور الجديدة",
+      "CONTINUE": "متابعة",
+      "RESET_PASSWORD": "إعادة تعيين كلمة المرور",
+      "CANCEL": "إلغاء",
+      "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
+      "INVALID_EMAIL": "يرجى إدخال عنوان بريد إلكتروني صالح",
+      "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+      "PASSWORD_TOO_SHORT": "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
+      "CONFIRM_PASSWORD_REQUIRED": "تأكيد كلمة المرور مطلوب",
+      "PASSWORDS_DONT_MATCH": "كلمات المرور غير متطابقة",
+      "USER_NOT_FOUND": "المستخدم غير موجود",
+      "GENERAL_ERROR": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+      "PASSWORD_CHANGED_SUCCESS": "تم تغيير كلمة المرور بنجاح",
+      "PASSWORD_CHANGED_FAILED": "فشل تغيير كلمة المرور"
+    }
+  },
+  "COOKIES_BANNER": {
+    "TEXT": "نستخدم ملفات تعريف الارتباط لتحسين تجربة التصفح، وتقديم محتوى مخصص، وتحليل حركة المرور لدينا.",
+    "ACCEPT": "قبول",
+    "REJECT": "رفض"
+  },
+  "HERO": {
+    "HEADER": "افرز وقابل المرشحين",
+    "HEADER_HIGHLIGHT": "أسرع 20 مرة",
+    "SUBHEADER": "يقوم المُوظِّف الذكي من Hirivo بفرز ومقابلة وترتيب كل متقدم تلقائيًا، حتى يركّز فريقك على المرشحين الجديرين بالمقابلة فقط.",
+    "CTA_DEMO": "جرّب العرض التوضيحي",
+    "CTA_SECONDARY": "شاهد كيف يعمل",
+    "NO_VIDEO_SUPPORT": "متصفحك لا يدعم عنصر الفيديو.",
+    "AVATAR_IS_CALLING": "أوليفيا تتصل",
+    "CTA_START_VIDEO": "ابدأ مقابلة الفيديو"
+  },
+  "CTA_BAND": {
+    "TITLE": "جاهز لمقابلة موظفك التالي المتميز؟",
+    "SUBTITLE": "شاهد المُوظِّف الذكي أثناء العمل — بدون إعداد وبدون بطاقة ائتمان. أجرِ مقابلة فرز كاملة في دقائق.",
+    "BUTTON": "جرّب العرض المباشر"
+  },
+  "DESCRIPTION": {
+    "HEADER": "مُقابِل ذكي يرى ويسمع ويفهم المرشحين",
+    "SUBHEADER": "أكثر من مجرد فرز للسير الذاتية: يتحدث المُوظِّف الذكي مع المرشحين عبر الفيديو في الوقت الفعلي، ويقيّم المهارات والتواصل والخبرة لحظة تقديمهم."
+  },
+  "FAQ": {
+    "SECTION_TITLE": "الأسئلة الشائعة",
+    "Q1": {
+      "QUESTION": "ما هو المُوظِّف الذكي وكيف يعمل؟",
+      "ANSWER": "المُوظِّف الذكي هو منصة متقدمة تستخدم الذكاء الاصطناعي لتبسيط وتحسين عملية التوظيف. يقوم بأتمتة مهام مثل البحث عن المرشحين، والفرز، والتقييمات الأولية، لمساعدتك في العثور على أفضل المواهب بسرعة."
+    },
+    "Q2": {
+      "QUESTION": "كيف يسرّع عملية التوظيف لدي؟",
+      "ANSWER": "من خلال أتمتة المهام المتكررة، وتقديم مطابقة ذكية للمرشحين، وتمكين الاختيار السريع، يقلل المُوظِّف الذكي بشكل كبير من وقت التوظيف. يسمح لفريق التوظيف بالتركيز على التواصل مع أفضل المرشحين."
+    },
+    "Q3": {
+      "QUESTION": "هل سيستبدل المُوظِّف الذكي موظفي التوظيف لدي؟",
+      "ANSWER": "أبداً! تم تصميم المُوظِّف الذكي لدعم وتعزيز عمل موظفي التوظيف البشريين وليس لاستبدالهم. يتولى المهام التي تستهلك الوقت وتعتمد على البيانات، مما يتيح لفريقك التركيز على المهام الاستراتيجية وبناء العلاقات."
+    },
+    "Q4": {
+      "QUESTION": "ما أنواع الوظائف التي يمكن للذكاء الاصطناعي فرزها؟",
+      "ANSWER": "المُوظِّف الذكي متعدد الاستخدامات ويمكن تهيئته لفرز مجموعة واسعة من الوظائف في مختلف الصناعات، من الوظائف التقنية والهندسية إلى المبيعات والتسويق وخدمة العملاء. يتكيف مع المهارات والمؤهلات المطلوبة لكل وظيفة."
+    },
+    "Q5": {
+      "QUESTION": "هل يمكن دمج المُوظِّف الذكي مع عمليات التوظيف الحالية لدينا؟",
+      "ANSWER": "نعم، نحن ندرك أهمية التكامل السلس. يوفر المُوظِّف الذكي خيارات تكامل مرنة مع أنظمة تتبع المتقدمين (ATS) وبرامج الموارد البشرية الأخرى ليتناسب بسلاسة مع سير العمل الحالي لديك."
+    },
+    "Q6": {
+      "QUESTION": "هل يمكنني تخصيص المُوظِّف الذكي بالكامل ليعمل ضمن نظامي؟",
+      "ANSWER": "نقدم حلول العلامة البيضاء لعملاء المؤسسات. يتيح لك ذلك تخصيص المُوظِّف الذكي بعلامتك التجارية ودمجه بعمق في منصتك الخاصة، لتوفير تجربة متسقة لمستخدميك. يرجى التواصل مع فريق المبيعات لدينا لمزيد من التفاصيل."
+    },
+    "Q7": {
+      "QUESTION": "كيف أبدأ؟",
+      "ANSWER": "البدء سهل! يمكنك طلب عرض توضيحي عبر موقعنا الإلكتروني أو التواصل مع فريق المبيعات. سنرشدك خلال عملية الإعداد ونساعدك في تهيئة المُوظِّف الذكي وفقًا لاحتياجاتك."
+    }
+  },
+  "FEATURES": {
+    "SECTION_TITLE": "حل قوي لأتمتة اختيار المرشحين",
+    "SECTION_DESCRIPTION": "استكشف مجموعة منتجاتنا المصممة لتعزيز مرحلة الفرز والاختيار في عملية التوظيف.",
+    "ITEMS": {
+      "ITEM_1": {
+        "TITLE": "فرز المقابلات مدعوم بالذكاء الاصطناعي",
+        "DESCRIPTION": "يجري المُوظِّف الذكي مقابلات فيديو على مدار الساعة بتفاعل شبيه بالبشر، مما يعزز الكفاءة ويسرّع عملية التوظيف."
+      },
+      "ITEM_2": {
+        "TITLE": "مطابقة السير الذاتية تلقائياً",
+        "DESCRIPTION": "طابق المرشحين بسرعة مع الوظائف باستخدام الذكاء الاصطناعي الذي يحلل السير الذاتية مقابل متطلبات الوظيفة لفرز سريع ودقيق."
+      },
+      "ITEM_3": {
+        "TITLE": "تحليلات المواهب والاختيار التلقائي",
+        "DESCRIPTION": "استفد من الرؤى المستندة إلى البيانات لتقييم ملاءمة المرشحين واختيار أفضل المواهب تلقائيًا بناءً على المهارات والملاءمة الثقافية."
+      }
+    }
+  },
+  "FEATURE_SHOWCASE": {
+    "SECTION_TITLE": "كل ما تحتاجه للتوظيف بثقة",
+    "SECTION_SUBTITLE": "مجموعة متكاملة للفرز المسبق تُؤتمت المهام الروتينية وتُبرز أفضل المرشحين بسرعة.",
+    "ITEMS": {
+      "ITEM_1": {
+        "TITLE": "مطابقة السير الذاتية تلقائياً",
+        "DESCRIPTION": "قم بأتمتة التوظيف مع فرز السير الذاتية المدعوم بالذكاء الاصطناعي ومطابقة الكفاءات الذكية لتقليل الجهد اليدوي وزيادة كفاءة التوظيف."
+      },
+      "ITEM_2": {
+        "TITLE": "مقابلات فيديو ذكية",
+        "DESCRIPTION": "وكيل ذكاء اصطناعي تفاعلي يجري مقابلات فيديو بتفاعل شبيه بالبشر. هذه الأداة المتقدمة تتجاوز الدردشة التقليدية لتقديم تجربة مقابلة أذكى."
+      },
+      "ITEM_3": {
+        "TITLE": "تحليلات المواهب التنبؤية",
+        "DESCRIPTION": "استخدم رؤى ذكية وواقعية لتقييم مهارات المرشحين وملاءمتهم الثقافية واستقرارهم المهني لضمان نجاح التوظيف على المدى الطويل."
+      },
+      "ITEM_4": {
+        "TITLE": "تكامل مع أنظمة التوظيف",
+        "DESCRIPTION": "اربط Hirivo بسلاسة مع نظام التوظيف الحالي لديك دون انقطاع أو تعقيدات. حافظ على سير عملك واستفد من التوظيف الذكي والسلس."
+      },
+      "ITEM_5": {
+        "TITLE": "جدولة ذكية",
+        "DESCRIPTION": "المُوظِّف الذكي متاح على مدار الساعة لإجراء المقابلات، مما يضمن أقصى كفاءة وسرعة في التواصل مع أفضل المواهب."
+      },
+      "ITEM_6": {
+        "TITLE": "التنوع وتقليل التحيز",
+        "DESCRIPTION": "عزز التوظيف العادل وغير المتحيز باستخدام أدوات التوظيف المدعومة بالذكاء الاصطناعي لبناء فرق متنوعة وشاملة حقًا. اتخذ قرارات مبنية على البيانات وليس الافتراضات."
+      }
+    }
+  },
+  "IMPACT_STATS": {
+    "SECTION_TITLE": "توظيف أسرع وأذكى وأقل تكلفة",
+    "SECTION_SUBTITLE": "دع الذكاء الاصطناعي يتولى المهام المتكررة في التوظيف، وشاهد الأرقام تتحسّن.",
+    "ITEMS": {
+      "ITEM_1": {
+        "TITLE": "مقابلات أسرع",
+        "STAT": "20X",
+        "DESCRIPTION": "إجراء مقابلات أولية أسرع حتى 20 مرة بفضل الأتمتة الذكية والجدولة الذكية."
+      },
+      "ITEM_2": {
+        "TITLE": "اختيار أسرع",
+        "STAT": "15X",
+        "DESCRIPTION": "تحديد أفضل المرشحين تلقائيًا وبسرعة من خلال مطابقة السير الذاتية الذكية والفرز بالذكاء الاصطناعي."
+      },
+      "ITEM_3": {
+        "TITLE": "توفير في التكاليف",
+        "STAT": "حتى 70%",
+        "DESCRIPTION": "قلل تكاليف التوظيف حتى 70% من خلال الأتمتة والكفاءة واتخاذ قرارات توظيف أذكى."
+      }
+    }
+  },
+  "TESTIMONIALS": {
+    "TITLE": "ماذا يقول عنا عملاؤنا",
+    "DESCRIPTION": "اطلع على آراء عملائنا حول منتجاتنا. اكتشف كيف نتميز بالكفاءة والموثوقية والرضا. انضم إلينا للجودة والابتكار والدعم الموثوق."
+  },
+  "FOOTER": {
+    "DESCRIPTION": "يقوم برنامج AI Recruiter بتقديم المرشحين وإجراء المقابلات للعثور على المواهب بشكل أسرع وأكثر كفاءة بنسبة 20 مرة.",
+    "PRODUCT": "المنتج",
+    "AI_RECRUITER": "المُوظِّف الذكي",
+    "TRY_THE_DEMO": "تجربة التطبيق",
+    "PRICING": "الأسعار",
+    "FAQS": "الأسئلة الشائعة",
+    "CONTACT": "اتصل بنا",
+    "COMPANY": "الشركة",
+    "BOOK_DISCOVERY_CALL": "احجز مكالمة استكشافية",
+    "BLOGS": "المدونات",
+    "LEGAL": "قانوني",
+    "IMPRINT": "البيانات القانونية",
+    "PRIVACY_POLICY": "سياسة الخصوصية",
+    "TERMS_AND_CONDITIONS": "الشروط والأحكام",
+    "ALL_RIGHTS_RESERVED": "جميع الحقوق محفوظة",
+    "LANDING_PAGES": {
+      "TITLE": "الصفحات",
+      "AI_AND_RECRUITING": "الذكاء الاصطناعي والتوظيف",
+      "AI_RECRUITER": "المُوظِّف الذكي",
+      "AI_RECRUITMENT": "التوظيف الذكي",
+      "ARTIFICIAL_INTELLIGENCE_AND_RECRUITING": "الذكاء الاصطناعي والتوظيف",
+      "RECRUITER_AI": "المُوظِّف الذكي"
+    },
+    "TAGLINE": "المُوظِّف الذكي الذي يفرز ويقابل المرشحين نيابةً عنك — ليعمل فريق التوظيف بسرعة أكبر ويوظّف بشكل أفضل."
+  },
+  "BOOK_DISCOVERY_CALL": {
+    "TITLE": "احجز مكالمة استكشافية",
+    "META_DATA": {
+      "TITLE": "احجز مكالمة استكشافية | Hirivo",
+      "DESCRIPTION": "احجز مكالمة استكشافية مع فريق الخبراء لدينا لمعرفة المزيد عن المنتج وكيف يمكنه مساعدتك.",
+      "KEYWORDS": "احجز مكالمة استكشافية, AI Recruiter, Hirivo"
+    },
+    "SUB_TITLE": "سيقدم لك فريق الخبراء لدينا جولة تعريفية مخصصة للمنتج، ويساعدك في اختيار الخطة الأنسب لعملك، ويشاركك تفاصيل الأسعار.",
+    "FEATURES": {
+      "ITEMS": {
+        "ITEM_1": {
+          "TITLE": "سير عمل قابل للتخصيص",
+          "DESCRIPTION": "خصص كل خطوة لتناسب احتياجات عملك الفريدة"
+        },
+        "ITEM_2": {
+          "TITLE": "واجهات برمجة تطبيقات بعلامتك التجارية",
+          "DESCRIPTION": "تكامل سلس وامكانية وضع علامتك التجارية"
+        },
+        "ITEM_3": {
+          "TITLE": "نماذج ذكاء اصطناعي واقعية للغاية",
+          "DESCRIPTION": "مدعوم بأحدث التقنيات المتقدمة لأداء واقعي"
+        }
+      }
+    },
+    "FORM": {
+      "FIELDS": {
+        "FIELD_NAME": {
+          "LABEL": "الاسم الكامل",
+          "PLACEHOLDER": "محمد أحمد"
+        },
+        "FIELD_EMAIL": {
+          "LABEL": "البريد الإلكتروني للعمل",
+          "PLACEHOLDER": "mohamed@company.com"
+        },
+        "FIELD_COMPANY_NAME": {
+          "LABEL": "اسم الشركة",
+          "PLACEHOLDER": "اسم الشركة"
+        },
+        "FIELD_PHONE": {
+          "LABEL": "رقم الهاتف",
+          "PLACEHOLDER": "+966 555 555 555"
+        }
+      },
+      "SUBMIT": "إرسال"
+    }
+  },
+  "BLOGS": {
+    "TITLE": "المدونات"
+  },
+  "COMPONENTS": {
+    "FILE_UPLOADER": {
+      "MAIN_TEXT": "اسحب وأسقط الملف هنا",
+      "SECONDARY_TEXT": "أو انقر لاختيار ملف",
+      "FILE_TYPE_TEXT": "(PDF أو DOCX فقط)",
+      "ERRORS": {
+        "INVALID_FILE_TYPE": "نوع الملف غير صالح. الأنواع المقبولة:",
+        "INVALID_FILE_EXT": "امتداد الملف غير صالح. الامتدادات المقبولة:",
+        "FILE_TOO_LARGE": "الملف كبير جدًا. الحد الأقصى للحجم: {maxFileSize} ميجابايت"
+      }
+    },
+    "PRICING": {
+      "CLOSE": "إغلاق",
+      "MONTH": "شهر",
+      "YEAR": "سنة",
+      "CUSTOM": "مخصص",
+      "PLANS": "الحزم",
+      "PRICING_TABLE": {
+        "TITLE": "الأسعار",
+        "DESCRIPTION": "لدينا مجموعة واسعة من الحزم لك للاختيار من بينها."
+      },
+      "PACKAGES": {
+        "BASIC": {
+          "TITLE": "الأساسي",
+          "DESCRIPTION": "لتوظيف واحد أو اثنين من المواهب شهريا.",
+          "BUTTON_TEXT": "شراء"
+        },
+        "STANDARD": {
+          "TITLE": "المعياري",
+          "DESCRIPTION": "للمديرين المشغولين الذين يوظفون شهريا.",
+          "BUTTON_TEXT": "شراء"
+        },
+        "GROWTH": {
+          "TITLE": "النمو",
+          "DESCRIPTION": "لفرق التوظيف التي توظف  كثيرا شهريا.",
+          "BUTTON_TEXT": "شراء"
+        },
+        "ENTERPRISE": {
+          "TITLE": "المؤسسة",
+          "DESCRIPTION": "للشركات المتطورة والمؤسسات.",
+          "BUTTON_TEXT": "شراء"
+        }
+      },
+      "TOPUP_OPTIONS": {
+        "20_MINUTES": {
+          "LABEL": "20 دقيقة",
+          "DESCRIPTION": "مثالي لتعزيز الأداء",
+          "BUTTON_TEXT": "شراء"
+        },
+        "50_MINUTES": {
+          "LABEL": "50 دقيقة",
+          "DESCRIPTION": "مثالي للأسابيع المشغولة والتوظيف المتكرر",
+          "BUTTON_TEXT": "شراء"
+        },
+        "100_MINUTES": {
+          "LABEL": "100 دقيقة",
+          "DESCRIPTION": "مثالي للمستخدمين القويين والمستخدمين المحترفين",
+          "BUTTON_TEXT": "شراء"
+        }
+      }
+    },
+    "GOOGLE_AUTH": {
+      "CONNECT_BUTTON": "توصيل بGoogle",
+      "DISCONNECT_BUTTON": "تقطيع Google"
+    },
+    "GOOGLE_AUTH_TYPE": {
+      "LOGIN": "تسجيل الدخول بواسطة Google",
+      "REGISTER": "تسجيل  حساب جديد بواسطة Google"
+    },
+    "MICROSOFT_AUTH": {
+      "CONNECT_BUTTON": "توصيل بـ Microsoft",
+      "DISCONNECT_BUTTON": "قطع Microsoft"
+    },
+    "MICROSOFT_AUTH_TYPE": {
+      "LOGIN": "تسجيل الدخول بواسطة Microsoft",
+      "REGISTER": "تسجيل  حساب جديد بواسطة Microsoft"
+    },
+    "USERS_STATUS": {
+      "ACTIVE": "نشط",
+      "BLOCKED": "محظور"
+    }
+  },
+  "DEMO": {
+    "TITLE": "عرض المُوظِّف الذكي",
+    "META_DATA": {
+      "TITLE": "عرض المُوظِّف الذكي | Hirivo",
+      "DESCRIPTION": "عرض المُوظِّف الذكي للتجربة والتقييم.",
+      "KEYWORDS": "عرض المُوظِّف الذكي, AI Recruiter, Hirivo"
+    },
+    "STEPS": {
+      "JOB_DETAILS": {
+        "LABEL": "تفاصيل الوظيفة",
+        "DESCRIPTION": "(كمسؤول توظيف)"
+      },
+      "CANDIDATE_DETAILS": {
+        "LABEL": "تفاصيل المرشح",
+        "DESCRIPTION": "(كمرشح)"
+      },
+      "CANDIDATE_RELEVANCY": {
+        "LABEL": "مدى ملاءمة المرشح",
+        "DESCRIPTION": "(كمسؤول توظيف)"
+      },
+      "AI_INTERVIEW": {
+        "LABEL": "مقابلة الذكاء الاصطناعي",
+        "DESCRIPTION": "(كمرشح)"
+      },
+      "ASSESSMENT_REPORT": {
+        "LABEL": "تقرير التقييم",
+        "DESCRIPTION": "(كمسؤول توظيف)"
+      }
+    },
+    "COMPONENTS": {
+      "JOB_DETAILS": {
+        "TITLE": "تفاصيل الوظيفة",
+        "FORM": {
+          "FIELD_JOB_TITLE": {
+            "LABEL": "المسمى الوظيفي",
+            "PLACEHOLDER": "مطور واجهات أمامية أول"
+          },
+          "FIELD_JOB_DESCRIPTION": {
+            "LABEL": "وصف الوظيفة",
+            "PLACEHOLDER": "لديه 7 سنوات خبرة في React, Typescript, Node.js...."
+          },
+          "NEXT": "التالي"
+        }
+      },
+      "CANDIDATE_DETAILS": {
+        "TITLE": "تفاصيل المرشح",
+        "FORM": {
+          "FIELD_FIRST_NAME": {
+            "LABEL": "الاسم الأول",
+            "PLACEHOLDER": "محمد"
+          },
+          "FIELD_LAST_NAME": {
+            "LABEL": "اسم العائلة",
+            "PLACEHOLDER": "أحمد"
+          },
+          "ALERT_SAVE_RESUME": "لقد أعددنا لك سيرة ذاتية نموذجية في حال لم يكن لديك واحدة",
+          "BACK": "السابق",
+          "NEXT": "التالي"
+        }
+      },
+      "CANDIDATE_RELEVANCY": {
+        "TITLE": "تقييم مدى ملاءمة المرشح",
+        "DESCRIPTION": "سيحدد تحليل السيرة الذاتية مدى الملاءمة.",
+        "SUBTITLE": "(يرجى العودة للخطوات السابقة لإجراء تقييم السيرة الذاتية.)",
+        "RELEVANCY": {
+          "ALERT_TITLE": "تقييم الذكاء الاصطناعي: تطابق محتمل!",
+          "FORM": {
+            "FIELD_NOTICE_PERIOD": {
+              "LABEL": "فترة الإشعار"
+            },
+            "FIELD_EXPECTED_SALARY": {
+              "LABEL": "الراتب المتوقع"
+            },
+            "FIELD_TIME_ZONE": {
+              "LABEL": "المنطقة الزمنية"
+            },
+            "FIELD_WORK_MODE": {
+              "LABEL": "نمط العمل المفضل",
+              "PLACEHOLDER": "عن بُعد، هجين، في المكتب"
+            },
+            "BACK": "السابق",
+            "NEXT": "التالي"
+          },
+          "NOT_RELEVANT": {
+            "ALERT_TITLE": "تقييم الذكاء الاصطناعي: عدم تطابق محتمل!",
+            "DESCRIPTION": "يبدو أن سيرة هذا المرشح لا تتطابق مع متطلبات الوظيفة.",
+            "SUBTITLE": "إذا كنت ترغب في تقديم تفاصيل إضافية أو تجاوز التقييم، يرجى العودة للخطوة السابقة",
+            "BACK_TO_DETAILS": "العودة لتفاصيل المرشح"
+          }
+        }
+      },
+      "VIDEO_INTERVIEW": {
+        "TITLE": "مقابلة فيديو",
+        "PROCESSING": "جاري معالجة محادثة المقابلة",
+        "INTERVIEW_ENDED_MESSAGE": "انتهت المقابلة. شكرًا لوقتك، {firstName}.",
+        "EVALUATION_SHORTLY": "سيكون التقييم متاحًا قريبًا.",
+        "GO_TO_ASSESSMENT_REPORT": "اذهب إلى تقرير التقييم",
+        "VIDEO_INTERVIEW_DIALOG": {
+          "THANK_YOU_MESSAGE": "شكرًا لك، {firstName}!",
+          "NEXT_STEPS_MESSAGE": "سيتم إعلامك قريبًا بالخطوات التالية.",
+          "ACTIONS": {
+            "CLOSE": "إغلاق",
+            "END_CONVERSATION": "إنهاء المحادثة"
+          }
+        }
+      },
+      "ASSESSMENT_REPORT": {
+        "TITLE": "تقرير التقييم",
+        "LOADING_TEXT": "جاري تقييم المقابلة",
+        "GO_TO_ASSESSMENT_REPORT": "اذهب إلى تقرير التقييم"
+      }
+    },
+    "CHECK_PREVIOUS_INTERVIEWS": "عرض المقابلات السابقة",
+    "INTERVIEWS": {
+      "TITLE": "المقابلات",
+      "NO_INTERVIEWS_FOUND": "لم يتم العثور على مقابلات.",
+      "INTERVIEW_NOT_FOUND": "المقابلة غير موجودة.",
+      "TRY_DEMO": "جرّب العرض التوضيحي",
+      "GRID": {
+        "VIEW_DETAILS": "عرض التفاصيل"
+      },
+      "INTERVIEW_DETAILS": {
+        "TABS": {
+          "CANDIDATE": "المرشح",
+          "TRANSCRIPT": "النص",
+          "EVALUATION": "التقييم",
+          "SCREENSHOTS": "لقطات الشاشة"
+        },
+        "EVALUATION": {
+          "OVERALL_SCORE": "التقييم العام",
+          "GENERAL_NOTES": "ملاحظات عامة",
+          "APPEARANCE": "المظهر",
+          "BEHAVIOR_AND_ACTION": "السلوك والتصرفات",
+          "SCREEN_ACTIVITY": "نشاط الشاشة",
+          "EMOTIONAL_STATE": "الحالة العاطفية",
+          "EVALUATION_DATE": "تاريخ التقييم: {date}",
+          "EVALUATION_AVAILABLE_SHORTLY": "التقييم سيكون متاحا قريبا"
+        },
+        "TRANSCRIPT": {
+          "INTERVIEWER": "المُحاوِر",
+          "NO_MESSAGES": "لا توجد رسائل في هذا النص.",
+          "TRANSCRIPT_NOT_AVAILABLE": "النص غير متاح لهذه المحادثة."
+        }
+      }
+    }
+  },
+  "DASHBOARD": {
+    "TITLE": "لوحة التحكم",
+    "MENU": {
+      "MENU_CONTENT": {
+        "ADMIN": {
+          "TITLE": "المدير",
+          "USERS": "المستخدمين",
+          "COMPANIES": "الشركات",
+          "JOBS": "الوظائف",
+          "INTERVIEWS": "المقابلات",
+          "CANDIDATES": "المرشحون",
+          "STATISTICS": "الإحصائيات"
+        },
+        "OVERVIEW": "نظرة عامة",
+        "JOBS": "الوظائف",
+        "JOBS_DESCRIPTION": "منشورات الوظائف والمتقدمين",
+        "INTERVIEWS": "المقابلات",
+        "INTERVIEWS_DESCRIPTION": "المقابلات والتقييمات",
+        "CANDIDATES": "المرشحون",
+        "CANDIDATES_DESCRIPTION": "المرشحين والتقييمات",
+        "BILLING": "الفواتير",
+        "BILLING_DESCRIPTION": "الفواتير والدفع",
+        "INTEGRATIONS": "التكاملات",
+        "INTEGRATIONS_DESCRIPTION": "التكاملات",
+        "OPTIONS_MENU": {
+          "PROFILE": "الملف الشخصي",
+          "LOGOUT": "تسجيل الخروج"
+        }
+      }
+    },
+    "COPYRIGHT": "حقوق النشر",
+    "PAGES": {
+      "INTERVIEWS": {
+        "TITLE": "المقابلات",
+        "GRID": {
+          "DATE": "التاريخ",
+          "CANDIDATE_NAME": "اسم المرشح",
+          "JOB_TITLE": "المسمى الوظيفي",
+          "INTERVIEW_NAME": "اسم المقابلة",
+          "START_TIME": "وقت البدء",
+          "END_TIME": "وقت النهاية",
+          "ACTION": "إجراء",
+          "VIEW_DETAILS": "عرض التفاصيل",
+          "DURATION": "المدة (دقيقة)",
+          "OVERALL_SCORE": "التقييم العام"
+        }
+      },
+      "INTERVIEW_DETAILS": {
+        "TITLE": "المرشحون",
+        "INTERVIEW_WITH_JOB_TITLE": "مقابلة {firstName} ل ",
+        "NOT_FOUND": "المقابلة غير موجودة",
+        "TAB_CONFIG": {
+          "CANDIDATE": "المرشح",
+          "EVALUATION": "التقييم",
+          "TRANSCRIPT": "النص",
+          "JOB_APPLICATION": "تطبيق الوظيفة",
+          "SCREENSHOTS": "لقطات الشاشة"
+        },
+        "CANDIDATE_INFO": {
+          "RESUME_SUMMARY": "ملخص السيرة الذاتية",
+          "NO_RESUME_AVAILABLE": "لا يوجد ملخص للسيرة الذاتية متاح",
+          "INFO_NOT_AVAILABLE": "معلومات المرشح غير متاحة لهذه المقابلة."
+        },
+        "EVALUATION": {
+          "OVERALL_SCORE": "التقييم العام",
+          "GENERAL_NOTES": "ملاحظات عامة",
+          "APPEARANCE": "المظهر",
+          "BEHAVIOR_AND_ACTION": "السلوك والتصرفات",
+          "SCREEN_ACTIVITY": "نشاط الشاشة",
+          "EMOTIONAL_STATE": "الحالة العاطفية",
+          "EVALUATION_DATE": "تاريخ التقييم: {date}",
+          "EVALUATION_AVAILABLE_SHORTLY": "التقييم سيكون متاحا قريبا"
+        },
+        "TRANSCRIPT": {
+          "INTERVIEWER": "المُحاوِر",
+          "NO_MESSAGES_IN_TRANSCRIPT": "لا توجد رسائل في هذا النص.",
+          "TRANSCRIPT_NOT_AVAILABLE": "النص غير متاح لهذه المقابلة."
+        },
+        "JOB_APPLICATION": {
+          "NOT_AVAILABLE": "طلب التوظيف غير متاح لهذه المقابلة.",
+          "EMAIL": "البريد الإلكتروني",
+          "PHONE": "الهاتف",
+          "LOCATION": "الموقع",
+          "EXPECTED_SALARY": "الراتب المتوقع",
+          "AVAILABLE_START_DATE": "تاريخ البدء المتاح",
+          "WILLING_TO_RELOCATE": "مستعد للانتقال",
+          "COVER_LETTER": "رسالة تغطية",
+          "RESUME": "السيرة الذاتية",
+          "PORTFOLIO": "المحفظة",
+          "APPLICATION_INFO": "معلومات الطلب",
+          "APPLIED_AT": "تاريخ التقديم",
+          "LANGUAGE": "اللغة",
+          "LINKEDIN": "LinkedIn"
+        },
+        "SCREENSHOTS": {
+          "NOT_AVAILABLE": "لقطات الشاشة غير متاحة لهذه المقابلة."
+        }
+      },
+      "CANDIDATES": {
+        "TITLE": "المرشحون",
+        "GRID": {
+          "FULL_NAME": "الاسم الكامل",
+          "STATUS": "الحالة",
+          "PHONE": "الهاتف",
+          "EMAIL": "البريد الإلكتروني",
+          "LATEST_APPLICATION": "طلب التوظيف الأخير",
+          "LATEST_RESUME_SCORE": "نقاط السيرة الذاتية الأخيرة",
+          "LATEST_OVERALL_SCORE": "التقييم العام الأخير",
+          "CREATED_AT": "تاريخ الإنشاء",
+          "ACTIONS": "الإجراءات",
+          "ACTIONS_MENU": {
+            "VIEW": "عرض المرشح",
+            "DELETE": "حذف"
+          }
+        },
+        "STATUS": {
+          "PENDING_INTERVIEW": "قيد المقابلة",
+          "NOT_MATCHED": "غير متطابق",
+          "INTERVIEWED": "تمت المقابلة",
+          "REJECTED": "مرفوض",
+          "SHORTLISTED": "في القائمة المختصرة"
+        },
+        "NOTIFICATIONS": {
+          "CANDIDATE_DELETED": "تم حذف المرشح بنجاح",
+          "STATUS_UPDATED": "تم تحديث حالة المرشح بنجاح",
+          "STATUS_UPDATE_FAILED": "فشل في تحديث حالة المرشح"
+        },
+        "CANDIDATE_INFO": {
+          "LATEST_RESUME_SUMMARY": "ملخص السيرة الذاتية الأخير",
+          "NO_RESUME_AVAILABLE": "لا يوجد ملخص للسيرة الذاتية متاح",
+          "INFO_NOT_AVAILABLE": "معلومات المرشح غير متاحة لهذه المقابلة.",
+          "ORIGINAL_FILE": "الملف الأصلي",
+          "JOB_APPLICATIONS": "طلبات التوظيف",
+          "TIMELINE": "الجدول الزمني",
+          "LATEST_RESUME_SCORE": "نقاط السيرة الذاتية الأخيرة",
+          "LATEST_OVERALL_SCORE": "التقييم العام الأخير",
+          "DOWNLOAD_RESUME": "تحميل السيرة الذاتية",
+          "NO_RESUME_AVAILABLE_DESCRIPTION": "لا يوجد ملخص للسيرة الذاتية متاح",
+          "RELEVANCY": {
+            "TITLE": "الملاءمة",
+            "DESCRIPTION": "نتيجة التقييم الملاءمة",
+            "RELEVANT": "ملاءمة",
+            "NOT_RELEVANT": "غير ملاءم",
+            "AI_ANALYSIS": "تحليل الذكاء الاصطناعي",
+            "RECOMMENDATION": "توصية",
+            "REVIEW_SUGGESTION": "توصية",
+            "MANUAL_REVIEW": "مراجعة دونية",
+            "REJECT_CANDIDATE": "رفض المرشح"
+          }
+        }
+      },
+      "JOBS": {
+        "TITLE": "الوظائف",
+        "ADD_JOB": "إضافة وظيفة",
+        "JOB": {
+          "STATUS": {
+            "PAUSED": "تعليق",
+            "ACTIVE": "تنشيط",
+            "ARCHIVED": "محظور"
+          }
+        },
+        "MINUTES_LIMIT_ALERT": {
+          "TITLE": "تم استنفاد الحد الأقصى للدقائق",
+          "MESSAGE": "لقد استنفدت جميع الدقائق المتاحة. يرجى ترقية اشتراكك أو إضافة المزيد من الدقائق للمتابعة في نشر الوظائف.",
+          "UPGRADE_BUTTON": "ترقية الاشتراك",
+          "MANAGE_BILLING_BUTTON": "إدارة الفواتير"
+        },
+        "GRID": {
+          "TITLE": "العنوان",
+          "APPLICATIONS": "المتقدمين",
+          "STATUS": "الحالة",
+          "CREATED_AT": "تاريخ الإنشاء",
+          "VIEW_DETAILS": "عرض التفاصيل",
+          "CREATED_BY": "المنشئ",
+          "UPDATED_BY": "المعدل",
+          "ACTIONS": "الإجراءات",
+          "ACTIONS_MENU": {
+            "JOB_LINK": "رابط الوظيفة",
+            "APPLICATIONS": "المتقدمين",
+            "EDIT": "تعديل",
+            "DELETE": "حذف"
+          }
+        },
+        "CREATE_JOB": {
+          "TITLE": "إنشاء وظيفة",
+          "FORM": {
+            "JOB_DETAILS": {
+              "TITLE": "تفاصيل الوظيفة",
+              "SUBTITLE": "يرجى إدخال تفاصيل الوظيفة التي ترغب في نشرها.",
+              "CHECKBOXES_SUBTITLE": "يرجى تفعيل الحقول التي ترغب في إدخالها في وظيفتك. سيتم إخفاء الحقول غير المفعلة."
+            },
+            "TITLE": {
+              "LABEL": "عنوان الوظيفة",
+              "PLACEHOLDER": "مدير المشاريع"
+            },
+            "URGENCY": {
+              "LABEL": "الأسرع",
+              "OPTIONS": {
+                "ASAP": "فورا",
+                "WITHIN_A_WEEK": "في أسبوع",
+                "WITHIN_A_MONTH": "في شهر"
+              }
+            },
+            "JOB_TYPE": {
+              "LABEL": "نوع الوظيفة",
+              "OPTIONS": {
+                "FULL_TIME": "وظيفة كاملة",
+                "PART_TIME": "وظيفة نصف ساعة",
+                "CONTRACT": "عقد",
+                "FREELANCE": "مستقل"
+              }
+            },
+            "SENIORITY": {
+              "LABEL": "مستوى الخبرة",
+              "OPTIONS": {
+                "ENTRY": "مبتدئ",
+                "MID": "متوسط",
+                "SENIOR": "متقدم",
+                "LEAD": "رئيسي"
+              }
+            },
+            "BUDGET": {
+              "LABEL": "الميزانية"
+            },
+            "CURRENCY": {
+              "LABEL": "العملة",
+              "OPTIONS": {
+                "USD": "دولار أمريكي",
+                "EUR": "يورو",
+                "GBP": "جنيه إسترليني"
+              }
+            },
+            "TECHNOLOGIES": {
+              "LABEL": "التقنيات"
+            },
+            "LOCATION": {
+              "LABEL": "الموقع",
+              "PLACEHOLDER": "برلين, ألمانيا"
+            },
+            "TIMEZONE": {
+              "LABEL": "المنطقة الزمنية",
+              "OPTIONS": {
+                "EUROPE_BERLIN": "أوروبا/برلين",
+                "EUROPE_LONDON": "أوروبا/لندن",
+                "AMERICA_NEW_YORK": "أمريكا/نيويورك",
+                "ASIA_DUBAI": "آسيا/دبي",
+                "ASIA_KOLKATA": "آسيا/كولكاتا"
+              }
+            },
+            "TIMEZONE_FLEX": {
+              "LABEL": "المنطقة الزمنية المرنة",
+              "OPTIONS": {
+                "NOT_FLEXIBLE": "غير مرن",
+                "FLEXIBLE": "مرن"
+              }
+            },
+            "DESCRIPTION": {
+              "LABEL": "وصف الوظيفة",
+              "PLACEHOLDER": "نحن نبحث عن مدير المشاريع مع 5 سنوات من الخبرة في إدارة المشاريع و 3 سنوات من الخبرة في العمل عن بعد."
+            },
+            "INTERVIEW_PROCESS": {
+              "TITLE": "عملية المقابلة",
+              "INTERVIEW_LANGUAGE": {
+                "LABEL": "لغة المقابلة",
+                "ALERT_HEADER": "مهم",
+                "ALERT_TITLE": "سيتم المقابلة عن طريق الفيديو باللغة المختارة.",
+                "ALERT_TEXT": "تأكد من أن \"وصف الوظيفة\" و \"أسئلة المقابلة\" متاحة في اللغة المختارة. يمكنك دائما تعديلها لاحقا في تفاصيل الوظيفة.",
+                "OPTIONS": {
+                  "EN": "الإنجليزية",
+                  "DE": "الألمانية",
+                  "AR": "العربية"
+                }
+              },
+              "QUESTIONS": {
+                "TITLE": "الأسئلة",
+                "SUBTITLE": "يرجى إضافة الأسئلة التي ترغب في طرحها للمرشح.",
+                "QUESTION": {
+                  "LABEL": "السؤال",
+                  "PLACEHOLDER": "ما هي خبرتك في إدارة المشاريع؟"
+                },
+                "ADD_QUESTION": "إضافة سؤال",
+                "QUESTIONS_PLACEHOLDER": "ما هي خبرتك في إدارة المشاريع؟",
+                "QUESTIONS_LABEL": "الأسئلة",
+                "QUESTIONS_ERROR": "يرجى إضافة سؤال واحد على الأقل",
+                "QUESTIONS_ERROR_MIN": "يرجى إضافة سؤال واحد على الأقل"
+              },
+              "TRANSCRIPT": {
+                "LABEL": "نص المقابلة (اختياري)",
+                "SUBTITLE": "يرجى إضافة نص المقابلة.",
+                "PLACEHOLDER": {
+                  "INTERVIEWER": "المُحاوِر: ما هي خبرتك في إدارة المشاريع؟",
+                  "CANDIDATE": "المرشح: لدي 5 سنوات من الخبرة في إدارة المشاريع و 3 سنوات من الخبرة في العمل عن بعد."
+                }
+              }
+            },
+            "SUBMIT": {
+              "POST_NEW_JOB": "نشر وظيفة جديدة",
+              "UPDATE_JOB": "تحديث وظيفة"
+            },
+            "NOTIFICATIONS": {
+              "JOB_CREATED": "تم إنشاء الوظيفة بنجاح",
+              "JOB_UPDATED": "تم تحديث الوظيفة بنجاح",
+              "JOB_DELETED": "تم حذف الوظيفة بنجاح"
+            }
+          }
+        },
+        "JOB_APPLICATIONS": {
+          "TITLE": "المتقدمين",
+          "GRID": {
+            "FULL_NAME": "الاسم الكامل",
+            "RESUME_SCORE": "نقاط السيرة الذاتية",
+            "INTERVIEW_SCORE": "نقاط المقابلة",
+            "STATUS": "الحالة",
+            "PHONE": "الهاتف",
+            "EMAIL": "البريد الإلكتروني",
+            "LOCATION": "الموقع",
+            "EXPECTED_SALARY": "الراتب المتوقع",
+            "SOURCE": "المصدر",
+            "APPLIED_AT": "تاريخ التقديم",
+            "ACTIONS": "الإجراءات",
+            "ACTIONS_MENU": {
+              "VIEW_APPLICATION": "عرض التطبيق",
+              "VIEW_CANDIDATE": "عرض المرشح",
+              "INTERVIEW_LINK": "رابط المقابلة",
+              "CONFIGURE_EMAIL_INTEGRATION": "تكوين التكامل البريدي",
+              "EMAIL_INTERVIEW_LINK": "إرسال رابط المقابلة عبر البريد الإلكتروني",
+              "DELETE": "حذف"
+            },
+            "EMAIL_MODAL": {
+              "TITLE": "إرسال رابط المقابلة",
+              "DESCRIPTION": "اختر مزود بريد إلكتروني لإرسال رابط المقابلة:",
+              "GMAIL": {
+                "TITLE": "Google Gmail",
+                "DESCRIPTION": "سيتم إرسال البريد الإلكتروني باستخدام"
+              },
+              "SEND_BUTTON": "إرسال رابط المقابلة",
+              "NO_PROVIDERS": {
+                "TITLE": "لا توجد مزودات بريد إلكتروني متصلة",
+                "DESCRIPTION": "يرجى الاتصال بمزود بريد إلكتروني واحد على الأقل في صفحة التكاملات."
+              }
+            }
+          },
+          "NOTIFICATIONS": {
+            "JOB_APPLICATION_DELETED": "تم حذف المتقدم بنجاح"
+          },
+          "JOB_APPLICATION": {
+            "TITLE": "تقديم التطبيق",
+            "RESUME_SCORE": "نقاط السيرة الذاتية",
+            "INTERVIEW_SCORE": "نقاط المقابلة",
+            "DOWNLOAD_RESUME": "تحميل السيرة الذاتية",
+            "INTERVIEW_DETAILS": "تفاصيل المقابلة",
+            "TABS": {
+              "APPLICATION_DETAILS": "تفاصيل التطبيق",
+              "JOB_DETAILS": "تفاصيل الوظيفة",
+              "CANDIDATE_DETAILS": "تفاصيل المرشح"
+            },
+            "STATUS": {
+              "PENDING_INTERVIEW": "تم التقديم",
+              "NOT_MATCHED": "غير مطابق",
+              "INTERVIEWED": "مقابلة",
+              "REJECTED": "مرفوض",
+              "SHORTLISTED": "في القائمة المختصرة"
+            },
+            "APPLICATION_DETAILS": {
+              "APPLIED_AT": "تم التقديم في",
+              "EMAIL": "البريد الإلكتروني",
+              "PHONE": "الهاتف",
+              "LOCATION": "الموقع",
+              "EXPECTED_SALARY": "الراتب المتوقع",
+              "LINKEDIN": "LinkedIn",
+              "PORTFOLIO": "Portfolio",
+              "WILLING_TO_RELOCATE": "مستعد للانتقال",
+              "AVAILABLE_START_DATE": "تاريخ البدء المتاح"
+            },
+            "JOB_DETAILS": {
+              "CREATED_AT": "تاريخ الإنشاء",
+              "TITLE": "العنوان",
+              "LOCATION": "الموقع",
+              "EXPECTED_SALARY": "الراتب المتوقع",
+              "JOB_DESCRIPTION": "وصف الوظيفة",
+              "INTERVIEW_QUESTIONS": "أسئلة المقابلة"
+            },
+            "NOTIFICATIONS": {
+              "STATUS_UPDATED": "تم تحديث حالة التطبيق بنجاح",
+              "STATUS_UPDATE_FAILED": "فشل تحديث حالة التطبيق"
+            }
+          },
+          "FILTERS": {
+            "ALL": "الكل",
+            "TOP_CANDIDATES_INTERVIEW": "أفضل المرشحين: حسب نتيجة المقابلة",
+            "TOP_CANDIDATES_RESUME": "أفضل المرشحين: حسب نتيجة السيرة الذاتية",
+            "STATUS_PENDING_INTERVIEW": "الحالة: في انتظار المقابلة",
+            "STATUS_NOT_MATCHED": "الحالة: غير مطابق",
+            "STATUS_INTERVIEWED": "الحالة: تمت المقابلة",
+            "STATUS_REJECTED": "الحالة: مرفوض",
+            "STATUS_SHORTLISTED": "الحالة: في القائمة المختصرة"
+          }
+        }
+      },
+      "BILLING": {
+        "TITLE": "الفواتير",
+        "SUBSCRIPTION": {
+          "FREE_PLAN": "الخطة المجانية",
+          "PER_MONTH": "/شهر",
+          "TITLE": "الاشتراك",
+          "TYPE": "النوع",
+          "UPGRADE_PLAN": "ترقية",
+          "NEXT_BILLING_DATE": "تاريخ الفواتير التالية",
+          "NO_UPCOMING_BILLING": "لا توجد فواتير تالية. استمتع بخطتك المجانية!"
+        },
+        "USAGE": {
+          "TITLE": "الاستخدام",
+          "MINUTES_USED": "الدقائق المستخدمة",
+          "USED": "مستخدم",
+          "TOPUP_MINUTES": "إضافة الدقائق",
+          "MINUTES_BREAKDOWN": {
+            "TITLE": "تفاصيل الدقائق",
+            "SUBSCRIPTION": "الاشتراك",
+            "TOPUPS": "إضافات الدقائق",
+            "TOTAL_AVAILABLE": "الدقائق المتاحة",
+            "MINUTES": "دقائق"
+          }
+        },
+        "BILLING_HISTORY": {
+          "TITLE": "سجل الفواتير",
+          "VIEW_BILLING_HISTORY": "عرض سجل الفواتير"
+        },
+        "PAYMENT_METHOD": {
+          "TITLE": "طريقة الدفع",
+          "ENDING_IN": "تنتهي في",
+          "EXPIRES": "تنتهي في",
+          "UPDATE_PAYMENT_METHOD": "تعديل طريقة الدفع"
+        },
+        "NO_BILLING_PERMISSION": "ليس لديك صلاحية لعرض/تعديل الفواتير",
+        "TOPUP": {
+          "TITLE": "إضافة الدقائق",
+          "SUBTITLE": "إضافة الدقائق إلى حسابك",
+          "PAYMENT_METHOD_INFO_TEXT": "سيتم استخدام طريقة الدفع التي قمت باختيارها لجميع الإضافات."
+        }
+      },
+      "INTEGRATIONS": {
+        "TITLE": "التكاملات",
+        "EMAIL_INTEGRATION": {
+          "TITLE": "التكامل البريدي",
+          "DESCRIPTION": "قم بتوصيل حساب بريدك الإلكتروني بحسابك لإرسال البريد الإلكتروني إلى المرشحين.",
+          "SECURITY_NOTICE": {
+            "TITLE": "الأمان والخصوصية",
+            "DESCRIPTION": "تم تشفير اتصالك وآمن. نحن نطلب فقط الصلاحيات الأدنى اللازمة لإرسال البريد الإلكتروني على حسابك. يمكنك فصل حسابك أي وقت مطلوب."
+          },
+          "GOOGLE": {
+            "TITLE": "Google",
+            "CONNECT_BUTTON": "توصيل",
+            "DISCONNECT_BUTTON": "تقطيع",
+            "ALERT": {
+              "TITLE": "مهم للمستخدمين الأولين:",
+              "DESCRIPTION": "لتمكين إرسال البريد الإلكتروني، يرجى التأكد من تحديد الحقل لـ",
+              "SECONDARY_DESCRIPTION": "إرسال البريد الإلكتروني على حسابي",
+              "FOLLOW_UP_DESCRIPTION": "إذا لم ترى هذا الحقل، فهذا يعني أنك قد أعطيت هذه الصلاحية مسبقًا في اتصال سابق. يمكنك المتابعة بشكل طبيعي!"
+            },
+            "CONNECTED_LIST": {
+              "ITEM_1": "أنت الآن متصل بحساب Google الخاص بك.",
+              "ITEM_2": "إذا فصلت حسابك، لن تتمكن من إرسال البريد الإلكتروني إلى المرشحين."
+            },
+            "DISCONNECTED_LIST": {
+              "ITEM_1": "تسجيل الدخول إلى حساب Google الخاص بك.",
+              "ITEM_2": "ستتمكن من إرسال البريد الإلكتروني إلى المرشحين."
+            }
+          },
+          "CONNECTION_STATUS": {
+            "CONNECTED_SUCCESS": "تم التوصيل بنجاح!",
+            "CONNECTED_ERROR": "فشل التوصيل. يرجى إعادة المحاولة.",
+            "CONNECTED_ERROR_GMAIL_SCOPE_NOT_GRANTED": "تعذّر الاتصال. لم يُمنح نطاق Gmail من قِبل المستخدم. يُرجى منح النطاق والمحاولة مجددًا.",
+            "DISCONNECTED_SUCCESS": "تم فصل التوصيل بنجاح!",
+            "DISCONNECTED_ERROR": "فشل فصل التوصيل. يرجى إعادة المحاولة."
+          }
+        }
+      },
+      "COMPANY_PROFILE": {
+        "TITLE": "الشركة",
+        "EDIT": "تعديل الشركة",
+        "CANCEL": "إلغاء",
+        "SAVE_CHANGES": "حفظ التعديلات",
+        "COMPANY_LOGO": "شعار الشركة",
+        "CHANGE_LOGO": "تعديل الشعار",
+        "UPLOAD_LOGO": "رفع الشعار",
+        "MAIN_COLOR": "اللون الرئيسي",
+        "COMPANY_DETAILS": "تفاصيل الشركة",
+        "NAME": "الاسم",
+        "SLUG": "الاسم المختصر",
+        "WEBSITE": "الموقع الإلكتروني",
+        "DESCRIPTION": "الوصف",
+        "DESCRIPTION_PLACEHOLDER": "أخبرنا عن الشركة",
+        "COMPANY_MEMBERS": "الأعضاء"
+      },
+      "PROFILE": {
+        "TITLE": "الملف الشخصي",
+        "EDIT": "تعديل الملف الشخصي",
+        "CANCEL": "إلغاء",
+        "SAVE_CHANGES": "حفظ التعديلات",
+        "LOADING": "جاري تحميل الملف الشخصي...",
+        "UNABLE_TO_LOAD": "لم يتم تحميل بيانات الملف الشخصي",
+        "EMAIL_ADDRESS": "البريد الإلكتروني",
+        "LOCATION": "الموقع",
+        "TIMEZONE": "المنطقة الزمنية",
+        "ACCOUNT_STATUS": "حالة الحساب",
+        "ACCOUNT_PLAN": "خطة الحساب",
+        "ACCOUNT_ROLE": "دور الحساب",
+        "COMPANY_ADMIN": "مدير الشركة",
+        "MEMBER_SINCE": "عضو منذ",
+        "LAST_LOGIN": "آخر تسجيل دخول",
+        "EDIT_PROFILE": {
+          "FORM": {
+            "TITLE": "تعديل الملف الشخصي",
+            "PERSONAL_INFORMATION": "المعلومات الشخصية",
+            "FIRST_NAME": "الاسم الأول",
+            "LAST_NAME": "الاسم الأخير",
+            "EMAIL": "البريد الإلكتروني",
+            "LOCATION": "الموقع",
+            "TIMEZONE": "المنطقة الزمنية",
+            "CHANGE_PASSWORD": "تغيير كلمة المرور",
+            "NEW_PASSWORD": "كلمة المرور الجديدة",
+            "CONFIRM_PASSWORD": "تأكيد كلمة المرور",
+            "PASSWORD_MISMATCH": "كلمات المرور غير متطابقة",
+            "PASSWORD_CHANGED_SUCCESS": "تم تغيير كلمة المرور بنجاح",
+            "PASSWORD_CHANGE_FAILED": "فشل في تغيير كلمة المرور",
+            "ACCOUNT_INFORMATION": "المعلومات الحسابية",
+            "USER_ID": "معرف المستخدم",
+            "ACCOUNT_STATUS": "حالة الحساب",
+            "CANCEL": "إلغاء",
+            "SAVE": "حفظ"
+          },
+          "PROFILE_PICTURE_UPLOAD": {
+            "TITLE": "تحديث صورة الملف الشخصي",
+            "MAIN_TEXT": "اسحب وأفلت صورة الملف الشخصي هنا",
+            "SECONDARY_TEXT": "أو اضغط للتصفح",
+            "FILE_TYPE_RESTRICTIONS_TEXT": "الأشكال المدعومة: JPG, PNG, WebP (أقصى 5MB)",
+            "UPLOAD": "رفع",
+            "CANCEL": "إلغاء"
+          }
+        },
+        "NOTIFICATIONS": {
+          "PROFILE_UPDATED": "تم تحديث الملف الشخصي بنجاح",
+          "PROFILE_UPDATE_FAILED": "فشل تحديث الملف الشخصي",
+          "PROFILE_PICTURE_UPDATED": "تم تحديث صورة الملف الشخصي بنجاح",
+          "PROFILE_PICTURE_UPDATE_FAILED": "فشل تحديث صورة الملف الشخصي",
+          "FIRST_NAME_REQUIRED": "الاسم الأول مطلوب",
+          "LAST_NAME_REQUIRED": "الاسم الأخير مطلوب",
+          "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
+          "INVALID_EMAIL_ADDRESS": "يرجى إدخال عنوان بريد إلكتروني صالح",
+          "PASSWORD_CHANGED_SUCCESS": "تم تغيير كلمة المرور بنجاح",
+          "PASSWORD_CHANGE_FAILED": "فشل في تغيير كلمة المرور",
+          "PASSWORD_MISMATCH": "كلمات المرور غير متطابقة"
+        }
+      },
+      "ADMIN": {
+        "USERS": {
+          "TITLE": "المستخدمين",
+          "GRID": {
+            "FULL_NAME": "الاسم الكامل",
+            "STATUS": "الحالة",
+            "EMAIL": "البريد الإلكتروني",
+            "CREATED_AT": "تاريخ الإنشاء",
+            "COMPANY_NAME": "اسم الشركة",
+            "COMPANY_JOBS": "وظائف الشركة",
+            "INVITATION_CODE": "رمز الدعوة",
+            "ACTIONS": "الإجراءات",
+            "ACTIONS_MENU": {
+              "BLOCK_USER": "حظر المستخدم",
+              "UNBLOCK_USER": "إلغاء حظر المستخدم",
+              "DELETE_USER": "حذف المستخدم"
+            }
+          },
+          "NOTIFICATIONS": {
+            "USER_BLOCKED_SUCCESS": "تم حظر المستخدم بنجاح",
+            "USER_BLOCKED_FAILED": "فشل حظر المستخدم",
+            "USER_UNBLOCKED_SUCCESS": "تم إلغاء حظر المستخدم بنجاح",
+            "USER_UNBLOCKED_FAILED": "فشل إلغاء حظر المستخدم",
+            "USER_DELETED_SUCCESS": "تم حذف المستخدم بنجاح",
+            "USER_DELETED_FAILED": "فشل حذف المستخدم"
+          }
+        },
+        "JOBS": {
+          "TITLE": "الوظائف",
+          "GRID": {},
+          "NOTIFICATIONS": {
+            "JOB_DELETED_SUCCESS": "تم حذف الوظيفة بنجاح",
+            "JOB_DELETED_FAILED": "فشل حذف الوظيفة"
+          }
+        },
+        "INTERVIEWS": {
+          "TITLE": "المقابلات",
+          "GRID": {
+            "STATUS": "الحالة",
+            "ORIGIN": "المصدر",
+            "DATE": "التاريخ",
+            "CANDIDATE_NAME": "اسم المرشح",
+            "JOB_TITLE": "المسمى الوظيفي",
+            "INTERVIEW_NAME": "اسم المقابلة",
+            "START_TIME": "وقت البدء",
+            "END_TIME": "وقت النهاية",
+            "ACTION": "إجراء",
+            "VIEW_DETAILS": "عرض التفاصيل",
+            "DURATION": "المدة (دقيقة)",
+            "OVERALL_SCORE": "التقييم العام",
+            "SUB_TEXT": {
+              "ACTIVE": "جاري",
+              "ENDED": "انتهت",
+              "DEMO": "عرض توضيحي",
+              "JOB": "وظيفة"
+            }
+          }
+        }
+      }
+    },
+    "CREATE_COMPANY": {
+      "WELCOME_TITLE": "مرحبا بك في لوحة التحكم للوظائف!",
+      "WELCOME_DESCRIPTION": "للبدء في إدارة الوظائف، يجب عليك إنشاء شركة أولاً.",
+      "FORM": {
+        "TITLE": "إنشاء شركة",
+        "DESCRIPTION": "أدخل تفاصيل الشركة. إذا كانت الشركة موجودة بالفعل، سيتم إضافتك إليها تلقائياً.",
+        "NAME": "الاسم",
+        "NAME_HELPER_TEXT": "أدخل اسم الشركة",
+        "SLUG": "الاسم المختصر",
+        "SLUG_HELPER_TEXT": "سيتم استخدام هذا في عنوان URL الخاص بالشركة",
+        "LOGO": "الشعار",
+        "LOGO_HELPER_TEXT": "رفع شعار الشركة (المكان المحلي للوقت الحالي)",
+        "MAIN_COLOR": "اللون الرئيسي",
+        "CREATE_BUTTON": "إنشاء",
+        "CANCEL_BUTTON": "إلغاء",
+        "VALIDATION": {
+          "NAME": "يرجى إدخال اسم شركة صالح",
+          "SLUG": "يرجى إدخال اسم مختصر شركة صالح",
+          "LOGO": "يرجى رفع شعار الشركة",
+          "LOGO_SIZE": "يرجى رفع شعار الشركة",
+          "FAILED_TO_CREATE_COMPANY": "فشل إنشاء الشركة",
+          "COMPANY_ALREADY_EXISTS": "الشركة موجودة بالفعل"
+        },
+        "ERRORS": {
+          "NAME": "يرجى إدخال اسم شركة صالح",
+          "SLUG": "يرجى إدخال اسم مختصر شركة صالح",
+          "LOGO": "يرجى رفع شعار الشركة (المكان المحلي للوقت الحالي)",
+          "COMPANY_ALREADY_EXISTS": "الشركة موجودة بالفعل"
+        }
+      },
+      "MESSAGES": {
+        "CREATED_AS_ADMIN": "أنت الآن مدير الشركة -{companyName}-.",
+        "JOINED_AS_ADMIN": "أنت الآن مدير الشركة -{companyName}-.",
+        "JOINED_AS_MEMBER": "أنت الآن عضو في الشركة -{companyName}-."
+      }
+    }
+  },
+  "PAGES": {
+    "JOBS": {
+      "TITLE": "الوظائف"
+    },
+    "COMPANY_JOBS": {
+      "TITLE": "الوظائف في",
+      "APPLY": "تقديم الطلب",
+      "NO_JOBS_FOUND": "لا توجد وظائف",
+      "JOB_DETAILS": {
+        "TITLE": "تفاصيل الوظيفة",
+        "APPLY": "تقديم الطلب",
+        "ABOUT_COMPANY": "عن {companyName}",
+        "ABOUT_ROLE": "عن الوظيفة",
+        "REQUIREMENTS": "المتطلبات",
+        "BENEFITS": "الفوائد",
+        "PAUSED_STATUS_MESSAGE": "هذه الوظيفة غير مقبولة للتقديم حالياً.",
+        "JOB_SUMMARY": {
+          "TITLE": "ملخص الوظيفة",
+          "POSITION": "الوظيفة",
+          "LOCATION": "الموقع",
+          "JOB_TYPE": "نوع الوظيفة",
+          "EXPERIENCE_LEVEL": "مستوى الخبرة",
+          "SALARY": "الراتب",
+          "INDUSTRY": "الصناعة"
+        }
+      },
+      "APPLY_FOR_JOB": {
+        "TITLE": "تقديم الطلب لهذه الوظيفة",
+        "SUBTITLE": "يرجى إكمال جميع الحقول المطلوبة لتقديم طلبك.",
+        "SUBMIT_SUCCESS_MESSAGE": "تم تقديم الطلب بنجاح! سنتواصل معك قريباً.",
+        "PAUSED_STATUS_MESSAGE": "هذه الوظيفة غير مقبولة للتقديم حالياً.",
+        "INTERVIEW_LANGUAGE": "لغة المقابلة",
+        "FORM": {
+          "GENERAL_INFORMATION": {
+            "TITLE": "المعلومات العامة",
+            "SUBTITLE": "يرجى إكمال جميع الحقول المطلوبة لتقديم طلبك.",
+            "FIRST_NAME": {
+              "LABEL": "الاسم الأول",
+              "PLACEHOLDER": "محمد"
+            },
+            "LAST_NAME": {
+              "LABEL": "الاسم الأخير",
+              "PLACEHOLDER": "المهدي"
+            },
+            "EMAIL": {
+              "LABEL": "البريد الإلكتروني",
+              "PLACEHOLDER": "example@example.com"
+            },
+            "PHONE": {
+              "LABEL": "الهاتف",
+              "PLACEHOLDER": "+966555555555"
+            },
+            "EXPECTED_SALARY": {
+              "LABEL": "الراتب المتوقع",
+              "PLACEHOLDER": "100000",
+              "END_ADORNMENT": "/شهر"
+            },
+            "LOCATION": {
+              "LABEL": "الموقع",
+              "PLACEHOLDER": "الرياض, المملكة العربية السعودية"
+            }
+          },
+          "RESUME_UPLOAD": "السيرة الذاتية والمستندات",
+          "COVER_LETTER": {
+            "TITLE": "بريد إلكتروني",
+            "PLACEHOLDER": "أخبرنا لماذا تهتم بهذه الوظيفة وما يجعلك مثالياً لها..."
+          },
+          "ADDITIONAL_INFORMATION": {
+            "TITLE": "المعلومات الإضافية",
+            "LINKEDIN_URL": {
+              "LABEL": "رابط LinkedIn",
+              "PLACEHOLDER": "https://linkedin.com/in/yourprofile"
+            },
+            "PORTFOLIO_URL": {
+              "LABEL": "الموقع الشخصي/الموقع الإلكتروني",
+              "PLACEHOLDER": "https://yourportfolio.com"
+            },
+            "AVAILABLE_START_DATE": "تاريخ البدء المتاح",
+            "WILLING_TO_RELOCATE": "أنا مستعد للترحيل لهذه الوظيفة"
+          },
+          "TERMS_AND_CONDITIONS": {
+            "I_AGREE": "أوافق على",
+            "TERMS_AND_CONDITIONS": "الشروط والأحكام",
+            "AND": "و",
+            "PRIVACY_POLICY": "سياسة الخصوصية"
+          },
+          "SUBMIT": "تقديم الطلب",
+          "CANCEL": "إلغاء",
+          "SUBMIT_SUCCESS_MESSAGE": "تم تقديم الطلب بنجاح! سنتواصل معك قريباً.",
+          "SUBMIT_ERROR_MESSAGE": "طلبك غير ملائم لمتطلبات الوظيفة."
+        }
+      },
+      "NOT_RELEVANT_PAGE": {
+        "TITLE": "الطلب غير ملاءم",
+        "DESCRIPTION": "شكرا لك على اهتمامك, {firstName} {lastName}. للأسف, طلبك لا يتطابق مع متطلباتنا الحالية.",
+        "AI_ANALYSIS_RESULTS": "نتائج تحليل الذكاء الاصطناعي",
+        "SUGGESTIONS_FOR_FUTURE_APPLICATIONS": "توصيات للتقديمات المستقبلية",
+        "SUGGESTIONS_ITEM_1": "• قم بمراجعة متطلبات الوظيفة بعناية وتأكد من توافق خبرتك",
+        "SUGGESTIONS_ITEM_2": "• فكر في الحصول على خبرة متعلقة بالمجالات المطلوبة",
+        "SUGGESTIONS_ITEM_3": "• قم بتحديث سيرتك الذاتية لتوضيح المهارات المنقحة",
+        "SUGGESTIONS_ITEM_4": "• ابحث عن وظائف تتوافق مع مهاراتك الحالية",
+        "FOOTER": {
+          "TITLE": "نقدر اهتمامك!",
+          "DESCRIPTION": "على الرغم من أن هذه الوظيفة غير ملائمة, نحن نشجعك على التحقق من الفرص الأخرى معنا. نظام تطابق الذكاء الاصطناعي يساعد في العثور على الملاءمة الأمثل لكل من المرشحين والوظائف."
+        }
+      },
+      "INTERVIEW_FOR_JOB": {
+        "SUBTITLE": "أنت على بعد إضافة مقابلة ذكية بالذكاء الاصطناعي",
+        "JOB_CARD": {
+          "AT": "في",
+          "COMPANY_NAME": "اسم الشركة",
+          "AI_INTERVIEW": "مقابلة ذكية بالذكاء الاصطناعي",
+          "APPLICATION_SUBMITTED": "تم تقديم الطلب"
+        },
+        "INSTRUCTIONS": {
+          "TITLE": "تعليمات المقابلة",
+          "SUBTITLE": "يرجى اتباع التعليمات التالية لإنهاء المقابلة.",
+          "STEP_1": "تأكد من أن لديك اتصال انترنت مستقر",
+          "STEP_2": "ابحث عن مكان ساكن ومنظم للمقابلة",
+          "STEP_3": "اعطي الإذن للكاميرا والميكروفون عند الطلب",
+          "STEP_4": "تحدث بوضوح وكن صادقاً!"
+        },
+        "START_INTERVIEW": "ابدأ المقابلة",
+        "INTERVIEW_LATER": "مقابلة لاحقاً",
+        "NOT_READY_FOR_INTERVIEW": "لست مستعدًا للمقابلة؟",
+        "RECEIVE_VIA_EMAIL": "استقبل عبر البريد الإلكتروني",
+        "SEND_INTERVIEW_LINK_TO_EMAIL": "أرسل رابط المقابلة إلى بريدك الإلكتروني للقيام به أي وقت لاحق",
+        "NOT_MATCHED": {
+          "TITLE": "حالة الطلب: غير متطابق",
+          "SUBTITLE": "نحن نقدر اهتمامك بهذا المنصب",
+          "STATUS_DESCRIPTION": "بعد مراجعة دقيقة لطلبك وسيرتك الذاتية، قررنا أن ملفك الشخصي لا يتطابق مع المتطلبات الحالية لهذا المنصب.",
+          "IMPORTANT_NOTICE": {
+            "TITLE": "معلومات مهمة",
+            "DESCRIPTION": "هذا القرار نهائي ولا يمكن استئنافه. ومع ذلك، نشجعك على التقدم لوظائف أخرى تتطابق بشكل أفضل مع مؤهلاتك وخبرتك."
+          },
+          "ENCOURAGEMENT": {
+            "TITLE": "استمر في التقدم",
+            "MESSAGE": "كل طلب هو فرصة للتعلم. نشجعك على الاستمرار في تطوير مهاراتك والتقدم للمناصب التي تتوافق مع أهدافك المهنية."
+          },
+          "FOOTER_QUOTE": "النجاح ليس نهائياً، والفشل ليس قاتلاً: إنها الشجاعة للاستمرار هي التي تهم. نتمنى لك التوفيق في مساعيك المستقبلية."
+        },
+        "POST_INTERVIEW": {
+          "THANK_YOU": "شكرا!",
+          "THANK_YOU_MESSAGE_1": "تم إنهاء المقابلة بنجاح",
+          "THANK_YOU_MESSAGE_2": "نحن نقدر الوقت الذي سخرته للمشاركة في هذه المقابلة ذكية بالذكاء الاصطناعي. تم تسجيل إجاباتك وسيتم تحليلها بعناية بواسطة فريقنا.",
+          "INTERVIEW_COMPLETED": "تم إنهاء المقابلة",
+          "EVALUATION_IN_PROGRESS": "قيد التقييم",
+          "NEXT_CARD": {
+            "WHAT_HAPPENS_NEXT": "ما الذي يحدث بعد ذلك؟",
+            "OUR_TEAM_WILL_ANALYZE": "سيتم تحليل إجاباتك بواسطة فريقنا",
+            "IF_SUCCESSFUL": "إذا كانت ناجحة، سيتم الاتصال بك من قبل {companyName} للخطوات التالية",
+            "EXPECTED_EVALUATION_TIME": "الوقت المتوقع للتقييم: 24-48 ساعة"
+          },
+          "FOOTER_QUOTE": "تحقق من أن لديك اتصال انترنت مستقر ومكان ساكن ومنظم للمقابلة. سنتواصل معك قريباً."
+        },
+        "ALREADY_INTERVIEWED": {
+          "TITLE": "حالة المقابلة: مكتملة",
+          "SUBTITLE": "شكراً لك على مشاركتك في عملية المقابلة هذه",
+          "STATUS_DESCRIPTION": "تم إكمال مقابلتك لهذا المنصب بنجاح ويتم تقييمها حالياً من قبل فريقنا.",
+          "IMPORTANT_NOTICE": {
+            "TITLE": "إشعار مهم",
+            "DESCRIPTION": "يمكن لكل مرشح إكمال مقابلة واحدة فقط لكل طلب وظيفة. تضمن هذه السياسة تقييماً عادلاً وتمنع إساءة استخدام النظام. إذا كان لديك أي أسئلة حول حالة طلبك، يرجى الاتصال بفريق التوظيف مباشرة."
+          },
+          "FOOTER_QUOTE": "شكراً لك على أخذ الوقت للمشاركة في عملية المقابلة لدينا. نقدر اهتمامك بالانضمام إلى فريقنا ونتطلع إلى مراجعة طلبك."
+        }
+      }
+    },
+    "PRICING": {
+      "TITLE": "الأسعار",
+      "SUBTITLE": "الأسعار البسيطة والشفافة",
+      "META_DATA": {
+        "TITLE": "أسعار وخطط اشتراك منصة التوظيف بالذكاء الاصطناعي | AI Recruiter",
+        "DESCRIPTION": "استكشف خطط الاشتراك لمنصة التوظيف AI Recruiter - تمتع بمقابلات فيديو آلية، وفحص السير الذاتية، وتحليلات المرشحين، وأدوات توظيف ذكية قابلة للتطوير",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      }
+    },
+    "PRODUCT": {
+      "TITLE": "وكيل ذكي يشبه الإنسان",
+      "SUBTITLE": "وكيل ذكي يشبه الإنسان يتفاعل بطريقة ذكية وطبيعية.",
+      "META_DATA": {
+        "TITLE": "أدوات توظيف مدعومة بالذكاء الاصطناعي ومنصة لمقابلات الفيديو | AI Recruiter",
+        "DESCRIPTION": "أطلق العنان لإمكانياتك في التوظيف مع أدوات الفرز الذكية من AI Recruiter، وتصفية السير الذاتية، ومقابلات الفيديو الافتراضية - جميعها مدمجة مع نظام تتبع المتقدمين الحالي لديك",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      },
+      "START_A_FREE_TRIAL": "ابدأ حاسبة التوظيف المجانية",
+      "BOOK_DISCOVERY_CALL": "احجز مقابلة تحديد المواهب",
+      "SECTIONS": {
+        "INTELLIGENT_EVOLUTION": {
+          "TITLE": "التطور الذكي للتوظيف",
+          "SUBTITLE": "الذكاء الاصطناعي يعيد تشكيل مشهد اكتساب المواهب. اكتشف كيف تخلق الابتكارات المدعومة بالذكاء الاصطناعي عمليات توظيف أكثر كفاءة وبصيرة وإنصافاً للشركات عالمياً.",
+          "FEATURES": {
+            "AUTOMATION": {
+              "TITLE": "الأتمتة الذكية",
+              "DESCRIPTION": "بسط عملية التوظيف الخاصة بك مع الأتمتة المدعومة بالذكاء الاصطناعي لفحص السير الذاتية ومطابقة المرشحين وجدولة المقابلات."
+            },
+            "EFFICIENCY": {
+              "TITLE": "الكفاءة المحسنة",
+              "DESCRIPTION": "قلل وقت التوظيف وحسن الإنتاجية مع سير العمل الآلي وأدوات تقييم المرشحين الذكية."
+            },
+            "DIVERSITY": {
+              "TITLE": "تقليل التحيز",
+              "DESCRIPTION": "عزز ممارسات التوظيف العادلة مع أدوات الذكاء الاصطناعي المصممة لتقليل التحيز اللاواعي وتعزيز التنوع في التوظيف."
+            },
+            "ANALYTICS": {
+              "TITLE": "الرؤى القائمة على البيانات",
+              "DESCRIPTION": "اتخذ قرارات توظيف مدروسة مع التحليلات الشاملة والنمذجة التنبؤية لنجاح المرشحين."
+            }
+          }
+        },
+        "HOW_IT_WORKS": {
+          "SUBTITLE": "4 خطوات بسيطة",
+          "TITLE": "كيف يعمل",
+          "STEPS": {
+            "STEP_1": {
+              "TITLE": "أنشئ وظيفتك",
+              "DESCRIPTION": "أنشئ وظيفتك وأضف وصف الوظيفة الخاصة بها.",
+              "CTA": "ابدأ حاسبة التوظيف المجانية"
+            },
+            "STEP_2": {
+              "TITLE": "شارك رابط الوظيفة",
+              "DESCRIPTION": "شارك رابط الوظيفة مع المرشحين أو أدخل الرابط مباشرة على موقعك."
+            },
+            "STEP_3": {
+              "TITLE": "اترك AI Recruiter يقابل",
+              "DESCRIPTION": "يقابل AI Recruiter المرشحين تلقائيًا، يطابق السير الذاتية، ويعمل 24/7."
+            },
+            "STEP_4": {
+              "TITLE": "احصل على تقييم ونتيجة",
+              "DESCRIPTION": "احصل على تفاصيل المقابلة المتعمقة، بما في ذلك التحليل السلوكي والعاطفي والتحليل الشاشة."
+            }
+          }
+        },
+        "ASSESSMENT": {
+          "SUBTITLE": "— المستقبل من الذكاء الاصطناعي في التوظيف",
+          "TITLE": "تقرير تقييم للعمل المهم",
+          "DESCRIPTION": "بالإضافة إلى تقرير المقابلة وتحليل المطابقة السيرة الذاتية، يتلقى الموظف الذي يقوم بالتوظيف رؤى شاملة عن سلوك المرشح، ونشاط الشاشة، والمظهر، والحالة العاطفية. يتم تحليل هذه العوامل بعمق لتوفير مؤشرات على تفاعلات المرشح، والتي يتم التحقق منها في تقرير كونيتيف شامل.",
+          "CTA": "تحميل تقرير تقييم مثالي"
+        }
+      }
+    },
+    "BLOGS": {
+      "TITLE": "المدونات",
+      "META_DATA": {
+        "TITLE": "مدونة رؤى التوظيف بالذكاء الاصطناعي وأتمتة التوظيف | AI Recruiter",
+        "DESCRIPTION": "Eاستكشف مدونة AI Recruiter للاطلاع على مقالات الخبراء حول الذكاء الاصطناعي في التوظيف، ومقابلات الفيديو، والتوظيف التنبؤي، وابتكارات تكنولوجيا الموارد البشرية التي تُشكل مستقبل استقطاب المواهب.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      }
+    },
+    "PRIVACY_POLICY": {
+      "TITLE": "سياسة الخصوصية",
+      "SUBTITLE": "سياسة الخصوصية",
+      "META_DATA": {
+        "TITLE": "حقوقك في الخصوصية واستخدام البيانات | AI Recruiter",
+        "DESCRIPTION": "يوضح بيان الخصوصية لدينا تعاملنا الدقيق مع بياناتك، بدءًا من جمعها ووصولًا إلى حمايتها، بما يضمن الثقة والوضوح وتوفير إجراءات حماية قوية لجميع المستخدمين",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      }
+    },
+    "TERMS_AND_CONDITIONS": {
+      "TITLE": "الشروط والأحكام",
+      "SUBTITLE": "الشروط والأحكام",
+      "META_DATA": {
+        "TITLE": "الشروط والأحكام | Hirivo",
+        "DESCRIPTION": "استكشف الشروط والأحكام لدينا واعرف كيف نحمي بياناتك.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      }
+    },
+    "IMPRINT": {
+      "TITLE": "البيانات القانونية",
+      "META_DATA": {
+        "TITLE": "البيانات القانونية | Hirivo",
+        "DESCRIPTION": "استكشف البيانات القانونية لدينا واعرف كيف نحمي بياناتك.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      },
+      "INFORMATION": {
+        "TITLE": "معلومات وفقًا للمادة 5 من قانون TMG"
+      },
+      "REPRESENTED_BY": "يمثلها:",
+      "CONTACT": {
+        "TITLE": "الاتصال:",
+        "EMAIL": "البريد الإلكتروني:"
+      },
+      "REGISTER": {
+        "TITLE": "تسجيل:",
+        "ENTRY_IN": "إدخال في",
+        "THE_COMMERCIAL": "السجل التجاري",
+        "REGISTER_COURT": "محكمة التسجيل: Amtsgericht Potsdam رقم التسجيل: HRB 33085"
+      },
+      "VAT": {
+        "TITLE": "رقم ضريبة القيمة المضافة:",
+        "DESCRIPTION": "رقم تعريف ضريبة القيمة المضافة وفقًا للمادة 27 أ من قانون ضريبة القيمة المضافة:"
+      },
+      "RESPONSIBLE": {
+        "TITLE": "المسؤول عن المحتوى وفقًا للمادة 55 الفقرة 2 RStV",
+        "COMPANY_NAME": "Hirivo",
+        "ADDRESS_1": "Heinrich-Mann-Allee 3 b،",
+        "ADDRESS_2": "D-14473 Potsdam"
+      }
+    }
+  },
+  "LANDING_PAGES": {
+    "AI_AND_RECRUITING": {
+      "META_DATA": {
+        "TITLE": "التوظيف المدعوم بالذكاء الاصطناعي: مستقبل اكتساب المواهب",
+        "DESCRIPTION": "اكتشف كيف يغير الذكاء الاصطناعي طريقة العثور على المواهب وفحصها وتوظيفها. اختبر توظيفاً أسرع وأكثر كفاءة وخالياً من التحيز.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      },
+      "HERO": {
+        "TITLE": "التوظيف المدعوم بالذكاء الاصطناعي: مستقبل اكتساب المواهب",
+        "TITLE_HIGHLIGHT": "التوظيف المدعوم بالذكاء الاصطناعي",
+        "SUBTITLE": "اكتشف كيف يغير الذكاء الاصطناعي طريقة العثور على المواهب وفحصها وتوظيفها. اختبر توظيفاً أسرع وأكثر كفاءة وخالياً من التحيز."
+      },
+      "DESCRIPTION": {
+        "TITLE": "التطور الذكي للتوظيف",
+        "SUBTITLE": "يعيد الذكاء الاصطناعي تشكيل مشهد اكتساب المواهب. استكشف كيف تخلق الابتكارات المدفوعة بالذكاء الاصطناعي عمليات توظيف أكثر كفاءة وعمقًا وعدالة للشركات على مستوى العالم."
+      },
+      "FEATURES": {
+        "AUTOMATION": {
+          "TITLE": "الأتمتة الذكية",
+          "DESCRIPTION": "أتمتة المهام المتكررة وتبسيط سير عمل التوظيف باستخدام أدوات مدعومة بالذكاء الاصطناعي."
+        },
+        "EFFICIENCY": {
+          "TITLE": "تحسين الكفاءة",
+          "DESCRIPTION": "تقليل وقت التوظيف وزيادة الإنتاجية باستخدام خوارزميات الفحص والمطابقة الذكية."
+        },
+        "DIVERSITY": {
+          "TITLE": "تقليل التحيز",
+          "DESCRIPTION": "تعزيز ممارسات التوظيف العادلة باستخدام الذكاء الاصطناعي الذي يركز على المهارات والمؤهلات."
+        },
+        "ANALYTICS": {
+          "TITLE": "رؤى قائمة على البيانات",
+          "DESCRIPTION": "اتخاذ قرارات مستنيرة باستخدام التحليلات الشاملة ومقاييس التوظيف التنبؤية."
+        }
+      },
+      "TRANSFORMATION": {
+        "TITLE": "كيف يغير الذكاء الاصطناعي التوظيف",
+        "DESCRIPTION": "يغير الذكاء الاصطناعي مشهد التوظيف ويقدم فرصاً غير مسبوقة لتحسين عملية التوظيف. من الفحص الآلي للمتقدمين إلى التحليلات التنبؤية، يساعد الذكاء الاصطناعي المؤسسات على اتخاذ قرارات توظيف أفضل وأسرع من أي وقت مضى."
+      },
+      "BENEFITS": {
+        "TITLE": "الفوائد الرئيسية للذكاء الاصطناعي في التوظيف",
+        "ITEM_1": "فحص واختيار أسرع للمتقدمين",
+        "ITEM_2": "تحسين جودة التوظيف من خلال المطابقة القائمة على البيانات",
+        "ITEM_3": "تقليل التحيز اللاواعي في عملية التوظيف",
+        "ITEM_4": "تحسين تجربة المتقدم من خلال التوفر على مدار الساعة",
+        "ITEM_5": "توفير التكاليف من خلال الأتمتة والكفاءة"
+      },
+      "FUTURE": {
+        "TITLE": "مستقبل الذكاء الاصطناعي في التوظيف",
+        "DESCRIPTION": "مع تطور تقنية الذكاء الاصطناعي، يمكننا توقع حلول توظيف أكثر تطوراً. من معالجة اللغة الطبيعية المتقدمة إلى نمذجة نجاح المتقدمين التنبؤية، يعد مستقبل الذكاء الاصطناعي في التوظيف بتقديم كفاءة ودقة غير مسبوقة في اكتساب المواهب."
+      }
+    },
+    "AI_RECRUITER": {
+      "META_DATA": {
+        "TITLE": "مساعد التوظيف الذكي: الجيل القادم من اكتساب المواهب",
+        "DESCRIPTION": "اكتشف كيف يغير الذكاء الاصطناعي طريقة العثور على المواهب وفحصها وتوظيفها. اختبر توظيفاً أسرع وأكثر كفاءة وخالياً من التحيز.",
+        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+      },
+      "HERO": {
+        "TITLE": "مساعد التوظيف الذكي: ثورة في اكتساب المواهب",
+        "TITLE_HIGHLIGHT": "المُوظِّف الذكي",
+        "SUBTITLE": "اختبر مستقبل التوظيف مع منصتنا المدعومة بالذكاء الاصطناعي التي تبسط عملية التوظيف وتعزز مطابقة المرشحين وتقدم نتائج استثنائية."
+      },
+      "DESCRIPTION": {
+        "TITLE": "ارتقِ باستراتيجية التوظيف الخاصة بك مع المُوظِّف الذكي",
+        "SUBTITLE": "المُوظِّف الذكي هو أكثر من مجرد أتمتة؛ إنه مساعد ذكي لفريق التوظيف لديك. توفر منصتنا رؤى عميقة، وتعزز تفاعل المرشحين، وتمكّنك من بناء فرق عالية الأداء بثقة."
+      },
+      "FEATURES": {
+        "INTELLIGENCE": {
+          "TITLE": "ذكاء اصطناعي متقدم",
+          "DESCRIPTION": "استفد من أحدث خوارزميات الذكاء الاصطناعي لتحليل ملفات المرشحين ومهاراتهم وخبراتهم بدقة غير مسبوقة."
+        },
+        "AUTOMATION": {
+          "TITLE": "أتمتة ذكية",
+          "DESCRIPTION": "أتمتة المهام المتكررة وجدولة المقابلات وإدارة تواصل المرشحين بكفاءة."
+        },
+        "ANALYTICS": {
+          "TITLE": "رؤى قائمة على البيانات",
+          "DESCRIPTION": "اتخاذ قرارات مستنيرة مع تحليلات شاملة ومقاييس الأداء."
+        },
+        "ENGAGEMENT": {
+          "TITLE": "تعزيز التفاعل",
+          "DESCRIPTION": "توفير تجربة مرشح سلسة مع روبوتات المحادثة المدعومة بالذكاء الاصطناعي وتفاعلات مخصصة."
+        }
+      },
+      "CAPABILITIES": {
+        "TITLE": "القدرات الرئيسية",
+        "ITEM_1": "تحليل السير الذاتية وتصفية المرشحين تلقائياً",
+        "ITEM_2": "مطابقة وتصنيف المرشحين بذكاء",
+        "ITEM_3": "جدولة وتنسيق المقابلات تلقائياً",
+        "ITEM_4": "تفاعل المرشحين في الوقت الفعلي من خلال روبوتات المحادثة",
+        "ITEM_5": "قدرات متقدمة في التحليل وإعداد التقارير"
+      }
+    },
+    "AI_RECRUITMENT": {
+      "META_DATA": {
+        "TITLE": "التوظيف بالذكاء الاصطناعي: الطريقة الذكية للتوظيف",
+        "DESCRIPTION": "حوّل عملية التوظيف لديك باستخدام أحدث تقنيات الذكاء الاصطناعي. اختبر توظيفاً أسرع وأكثر كفاءة وخالياً من التحيز مع نتائج استثنائية.",
+        "KEYWORDS": "التوظيف بالذكاء الاصطناعي, الذكاء الاصطناعي في التوظيف, التوظيف الذكي, التوظيف الذكي, التوظيف الذكي, التوظيف الذكي"
+      },
+      "HERO": {
+        "TITLE": "التوظيف بالذكاء الاصطناعي: الطريقة الذكية للتوظيف",
+        "TITLE_HIGHLIGHT": "التوظيف بالذكاء الاصطناعي",
+        "SUBTITLE": "حوّل عملية التوظيف لديك باستخدام أحدث تقنيات الذكاء الاصطناعي. اختبر توظيفاً أسرع وأكثر كفاءة وخالياً من التحيز مع نتائج استثنائية."
+      },
+      "DESCRIPTION": {
+        "TITLE": "تطور التوظيف مع الذكاء الاصطناعي",
+        "SUBTITLE": "يمثل التوظيف بالذكاء الاصطناعي تحولاً في كيفية تعامل المؤسسات مع اكتساب المواهب. من خلال الاستفادة من الذكاء الاصطناعي، يمكن للشركات الآن أتمتة المهام المتكررة واتخاذ قرارات قائمة على البيانات وإنشاء عمليات توظيف أكثر كفاءة وفعالية."
+      },
+      "FEATURES": {
+        "SOURCING": {
+          "TITLE": "البحث الذكي",
+          "DESCRIPTION": "استفد من الذكاء الاصطناعي لتحديد وجذب أفضل المواهب من مصادر متنوعة، مما يضمن مجموعة أكبر وأكثر تأهيلاً من المرشحين."
+        },
+        "MATCHING": {
+          "TITLE": "المطابقة الذكية",
+          "DESCRIPTION": "تحلل الخوارزميات المتقدمة ملفات المرشحين ومتطلبات الوظائف للعثور على المطابقة المثالية لمؤسستك."
+        },
+        "ANALYTICS": {
+          "TITLE": "التحليلات التنبؤية",
+          "DESCRIPTION": "اتخاذ قرارات قائمة على البيانات مع رؤى مدعومة بالذكاء الاصطناعي تتنبأ بنجاح المرشح والملاءمة الثقافية."
+        },
+        "AUTOMATION": {
+          "TITLE": "أتمتة العملية",
+          "DESCRIPTION": "تبسيط سير عمل التوظيف مع جدولة وفحص وتواصل المرشحين تلقائياً."
+        }
+      },
+      "CAPABILITIES": {
+        "TITLE": "المكونات الأساسية",
+        "ITEM_1": "البحث والفحص الذكي للمرشحين",
+        "ITEM_2": "المطابقة والتصنيف التلقائي للوظائف",
+        "ITEM_3": "التحليلات التنبؤية لنجاح المرشح",
+        "ITEM_4": "جدولة وتقييم المقابلات تلقائياً",
+        "ITEM_5": "تحليلات ورؤى التوظيف في الوقت الفعلي"
+      }
+    },
+    "ARTIFICIAL_INTELLIGENCE_AND_RECRUITING": {
+      "META_DATA": {
+        "TITLE": "الذكاء الاصطناعي والتوظيف: مزيج مثالي",
+        "DESCRIPTION": "اكتشف كيف يغير الذكاء الاصطناعي اكتساب المواهب، مما يجعل التوظيف أكثر ذكاءً وسرعة وكفاءة من أي وقت مضى.",
+        "KEYWORDS": "الذكاء الاصطناعي والتوظيف, التوظيف الذكي, التوظيف الذكي, التوظيف الذكي, التوظيف الذكي"
+      },
+      "HERO": {
+        "TITLE": "الذكاء الاصطناعي والتوظيف: مزيج مثالي",
+        "TITLE_HIGHLIGHT": "المُوظِّف الذكي",
+        "SUBTITLE": "اكتشف كيف يغير الذكاء الاصطناعي اكتساب المواهب، مما يجعل التوظيف أكثر ذكاءً وسرعة وكفاءة من أي وقت مضى."
+      },
+      "DESCRIPTION": {
+        "TITLE": "التقاطع بين الذكاء الاصطناعي والتوظيف",
+        "SUBTITLE": "أدت دمج الذكاء الاصطناعي في عمليات التوظيف إلى خلق تكامل قوي يعيد تشكيل مشهد اكتساب المواهب. من خلال الجمع بين الخوارزميات المتقدمة والخبرة البشرية، يمكن للمؤسسات الآن اتخاذ قرارات توظيف أكثر استنارة مع تبسيط سير العمل في التوظيف."
+      },
+      "FEATURES": {
+        "SOURCING": {
+          "TITLE": "البحث الذكي",
+          "DESCRIPTION": "تحدد الأدوات المدعومة بالذكاء الاصطناعي وتجذب أفضل المواهب من مصادر متنوعة، مما يضمن مجموعة أكبر وأكثر تأهيلاً من المرشحين."
+        },
+        "ANALYSIS": {
+          "TITLE": "التحليل الذكي",
+          "DESCRIPTION": "تحلل الخوارزميات المتقدمة السير الذاتية، وتستخرج المعلومات الرئيسية وتطابق المرشحين مع متطلبات الوظيفة."
+        },
+        "PREDICTION": {
+          "TITLE": "رؤى تنبؤية",
+          "DESCRIPTION": "استفد من التنبؤات القائمة على البيانات لتقييم نجاح المرشح والملاءمة الثقافية قبل اتخاذ قرارات التوظيف."
+        },
+        "AUTOMATION": {
+          "TITLE": "أتمتة ذكية",
+          "DESCRIPTION": "تبسيط جدولة المقابلات وتقييم المرشحين والتواصل مع الأتمتة المدعومة بالذكاء الاصطناعي."
+        }
+      }
+    },
+    "RECRUITER_AI": {
+      "META_DATA": {
+        "TITLE": "المُوظِّف الذكي: مستقبل اكتساب المواهب",
+        "DESCRIPTION": "اكتشف كيف يغير الذكاء الاصطناعي اكتساب المواهب، مما يجعل التوظيف أكثر ذكاءً وسرعة وكفاءة من أي وقت مضى.",
+        "KEYWORDS": "المُوظِّف الذكي, التوظيف الذكي, التوظيف الذكي, التوظيف الذكي, التوظيف الذكي"
+      },
+      "HERO": {
+        "TITLE": "المُوظِّف الذكي: مستقبل اكتساب المواهب",
+        "TITLE_HIGHLIGHT": "المُوظِّف الذكي",
+        "SUBTITLE": "اختبر قوة التوظيف المدعوم بالذكاء الاصطناعي. حوّل عملية التوظيف لديك باستخدام الأتمتة الذكية، ومطابقة أفضل للمرشحين، ورؤى مدعومة بالبيانات."
+      },
+      "FEATURES": {
+        "AUTOMATION": {
+          "TITLE": "أتمتة ذكية",
+          "DESCRIPTION": "أتمتة المهام الروتينية مثل فحص المتقدمين وجدولة المقابلات والاتصال لتوفير الوقت وتحسين الكفاءة."
+        },
+        "EFFICIENCY": {
+          "TITLE": "كفاءة محسنة",
+          "DESCRIPTION": "تبسيط عملية التوظيف باستخدام أدوات مدعومة بالذكاء الاصطناعي تعمل على مدار الساعة للعثور على أفضل المتقدمين والتفاعل معهم."
+        },
+        "INTELLIGENCE": {
+          "TITLE": "مطابقة ذكية",
+          "DESCRIPTION": "استفد من الخوارزميات المتقدمة لمطابقة المتقدمين مع متطلبات الوظيفة بناءً على المهارات والخبرة والملاءمة الثقافية."
+        },
+        "ANALYTICS": {
+          "TITLE": "رؤى قائمة على البيانات",
+          "DESCRIPTION": "اتخاذ قرارات مستنيرة مع تحليلات شاملة ومقاييس الأداء طوال عملية التوظيف."
+        }
+      },
+      "BENEFITS": {
+        "TITLE": "الميزات الرئيسية لمساعد التوظيف الذكي",
+        "DESCRIPTION": "استمتع بتقليل وقت التوظيف وتحسين جودة المتقدمين وتعزيز التنوع وتوفير كبير في التكاليف مع حل التوظيف المدعوم بالذكاء الاصطناعي."
+      }
+    }
+  }
+}
