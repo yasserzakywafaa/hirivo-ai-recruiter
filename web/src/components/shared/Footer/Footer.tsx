@@ -20,7 +20,6 @@ import { useLocale, useTranslations } from "next-intl";
 
 import APP_CONSTANTS from "@/src/lib/application/shared/app_constants";
 import GrainOverlay from "../visuals/GrainOverlay";
-import Image from "next/image";
 import Link from "next/link";
 import Logo from "../Logo";
 import routes from "@/src/lib/application/routes";
