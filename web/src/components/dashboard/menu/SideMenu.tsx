@@ -5,7 +5,7 @@ import MuiDrawer, { drawerClasses } from "@mui/material/Drawer";
 
 import Box from "@mui/material/Box";
 import MenuContent from "./MenuContent";
-import OptionsMenu from "./OptionsMenu";
+import SettingsMenuButton from "../../shared/SettingsMenuButton";
 import Stack from "@mui/material/Stack";
 import { User } from "@/src/lib/types/user";
 import UserAccountMenuButton from "../../shared/ApplicationBar/features/UserAccountButton";
@@ -73,9 +73,11 @@ const SideMenu = () => {
           borderColor: "divider",
         }}
       >
-        <UserAccountMenuButton user={auth.user as User} />
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <UserAccountMenuButton user={auth.user as User} />
+        </Box>
 
-        <OptionsMenu />
+        <SettingsMenuButton />
       </Stack>
     </Drawer>
   );

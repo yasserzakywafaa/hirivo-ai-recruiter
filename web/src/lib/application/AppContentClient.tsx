@@ -11,9 +11,11 @@ import { CssBaseline } from "@mui/material";
 import LoaderLogo from "@/src/components/shared/Loader/LoaderLogo/LoaderLogo";
 import { ThemeProvider } from "@emotion/react";
 import { User } from "../types/user";
-import { getApplicationInitialState } from "./store/state";
+import { applyThemeToDOM } from "./store/store";
+import { resolveThemePreferenceForUser, getApplicationInitialState } from "./store/state";
 import { getCompanyAdminUserByCompanyId } from "../api/(services)/company";
 import { getSessionStorageAuthItems } from "@/src/lib/utils/sessionStorage";
+import { useAppResolvedThemeMode } from "@/src/lib/hooks/useAppResolvedThemeMode";
 import { useApplicationContext } from "./store/Provider";
 
 interface ClientSideWrapperProps {
@@ -31,10 +33,12 @@ const ClientSideWrapper = ({
       setCookiesProps,
       handleIsFetchingUserInfo,
       setCompanyAdminUser,
+      setThemePreference,
     },
     manager: { handleSetAuthInfo, handleFetchUserInfo },
   } = useApplicationContext();
 
+  const resolvedThemeMode = useAppResolvedThemeMode();
   const [isClientSide, setIsClientSide] = useState(false);
   const [isInitialFetchComplete, setIsInitialFetchComplete] = useState(false);
 
@@ -53,6 +57,7 @@ const ClientSideWrapper = ({
             isAuthenticated: true,
             user: fetchedUser,
           });
+          setThemePreference(fetchedUser.preferences.theme);
 
           const essentialUserData: Partial<User> = {
             _id: fetchedUser?._id,
@@ -68,10 +73,6 @@ const ClientSideWrapper = ({
           sessionStorage.setItem(
             APP_CONSTANTS.SESSION_STORAGE.USER,
             JSON.stringify(essentialUserData)
-          );
-          localStorage.setItem(
-            APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
-            fetchedUser.preferences.theme
           );
 
           if (fetchedUser.companyId) {
@@ -94,25 +95,24 @@ const ClientSideWrapper = ({
       }
     }
 
-    // // Google Analytics Tracking
-    // const gaClientId = getClientIdFromGoogleAnalyticsCookie();
-    // if (gaClientId) {
-    //   setTrackingInfo({
-    //     clientId: gaClientId,
-    //   });
-    // }
-
     handleIsFetchingUserInfo(false);
     setIsInitialFetchComplete(true);
     setCookiesProps(cookiesProps);
   };
 
   useEffect(() => {
+    const storedAuthInfo = getSessionStorageAuthItems();
+    setThemePreference(resolveThemePreferenceForUser(storedAuthInfo.user));
     setIsClientSide(true);
     handleUpdates();
   }, []);
 
-  const activeTheme = state.themeMode === "light" ? lightTheme : darkTheme;
+  useEffect(() => {
+    applyThemeToDOM(resolvedThemeMode);
+  }, [resolvedThemeMode, state.themePreference]);
+
+  const activeTheme =
+    resolvedThemeMode === "light" ? lightTheme : darkTheme;
 
   return (
     <ThemeProvider theme={activeTheme}>

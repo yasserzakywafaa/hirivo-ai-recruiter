@@ -50,7 +50,7 @@
     "typescript": "5.4.5"
   },
   "devDependencies": {
-    "@types/compression": "^1.7.5",
+    "@types/compression": "1.7.5",
     "@types/cors": "2.8.12",
     "@types/express": "^4.17.21",
     "@types/jsonwebtoken": "^9.0.6",
@@ -67,5 +67,9 @@
     "last 1 FirefoxAndroid version",
     "last 1 safari version",
     "last 1 edge version"
-  ]
+  ],
+  "resolutions": {
+    "@types/express": "^4.17.21",
+    "@types/express-serve-static-core": "^4.19.0"
+  }
 }

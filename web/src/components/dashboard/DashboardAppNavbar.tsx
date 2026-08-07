@@ -9,16 +9,10 @@ import { PricingModal } from "../Modals/PricingModal/PricingModal";
 import SideMenuMobile from "./menu/SideMenuMobile";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
-import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { usePricingModalContext } from "../Modals/PricingModal/store/Provider";
 
 const DashboardAppNavbar = () => {
   const [open, setOpen] = React.useState(false);
-  const {
-    store: {
-      state: { themeMode },
-    },
-  } = useApplicationContext();
 
   const {
     store: {
@@ -72,10 +66,7 @@ const DashboardAppNavbar = () => {
             <MenuButton
               aria-label="menu"
               sx={{
-                color:
-                  themeMode === "light"
-                    ? "var(--black-color)"
-                    : "var(--white-color)",
+                color: "text.primary",
               }}
               onClick={toggleDrawer(true)}
             >

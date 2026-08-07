@@ -1,17 +1,14 @@
 import * as React from "react";
 
+import { Box, Typography } from "@mui/material";
 import Drawer, { drawerClasses } from "@mui/material/Drawer";
 
-import Button from "@mui/material/Button";
-import Divider from "@mui/material/Divider";
-import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import MenuContent from "./MenuContent";
+import SettingsMenuButton from "../../shared/SettingsMenuButton";
 import Stack from "@mui/material/Stack";
 import { User } from "@/src/lib/types/user";
 import UserAccountMenuButton from "../../shared/ApplicationBar/features/UserAccountButton";
-import routes from "@/src/lib/application/routes";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 interface SideMenuMobileProps {
@@ -21,25 +18,11 @@ interface SideMenuMobileProps {
 
 const SideMenuMobile = ({ open, toggleDrawer }: SideMenuMobileProps) => {
   const t = useTranslations();
-  const router = useRouter();
   const {
     store: {
       state: { auth },
     },
-    manager: { handleLogout },
   } = useApplicationContext();
-
-  const handleOnLogoutClick = async () => {
-    try {
-      await handleLogout();
-    } catch (error) {
-      console.error("❌ Logout error:", error);
-    }
-  };
-
-  const handleOnProfileClick = () => {
-    router.push(routes.dashboard.profile);
-  };
 
   return (
     <Drawer
@@ -58,27 +41,29 @@ const SideMenuMobile = ({ open, toggleDrawer }: SideMenuMobileProps) => {
         sx={{
           maxWidth: "70dvw",
           height: "100%",
+          justifyContent: "space-between",
         }}
       >
-        <Stack sx={{ flexGrow: 1 }}>
-          <MenuContent />
-          <Divider />
-        </Stack>
+        <MenuContent />
 
-        <Button fullWidth sx={{ px: 2 }} onClick={handleOnProfileClick}>
-          <UserAccountMenuButton user={auth.user as User} isMyProfilePage />
-        </Button>
+        <Box sx={{ px: 2, pb: 2 }}>
+          {auth.user && (
+            <Box sx={{ py: 1 }}>
+              <UserAccountMenuButton
+                user={auth.user as User}
+                isMyProfilePage
+              />
+            </Box>
+          )}
 
-        <Stack sx={{ p: 2 }}>
-          <Button
-            fullWidth
-            variant="outlined"
-            startIcon={<LogoutRoundedIcon />}
-            onClick={handleOnLogoutClick}
-          >
-            {t("DASHBOARD.MENU.MENU_CONTENT.OPTIONS_MENU.LOGOUT")}
-          </Button>
-        </Stack>
+          <Box sx={{ py: 1 }}>
+            <SettingsMenuButton>
+              <Typography variant="h6" sx={{ ml: 1 }}>
+                {t("SETTINGS.MENU")}
+              </Typography>
+            </SettingsMenuButton>
+          </Box>
+        </Box>
       </Stack>
     </Drawer>
   );

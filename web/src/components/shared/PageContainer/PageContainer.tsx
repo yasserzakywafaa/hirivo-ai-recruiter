@@ -6,7 +6,6 @@ import { CSSProperties, useEffect, useState } from "react";
 import { Container, ContainerTypeMap } from "@mui/material";
 import { darkBackground, white } from "@/src/lib/application/shared/themes";
 
-import APP_CONSTANTS from "@/src/lib/application/shared/app_constants";
 import ApplicationBar from "../ApplicationBar/ApplicationBar";
 import CookiePolicy from "../CookiePolicy/CookiePolicy";
 import Footer from "../Footer/Footer";
@@ -17,6 +16,7 @@ import ScrollToTopButton from "../BackToTopButton/BackToTopButton";
 import classNames from "classnames";
 import { scrollToTop } from "@/src/lib/utils/scrollTo";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
+import { useAppResolvedThemeMode } from "@/src/lib/hooks/useAppResolvedThemeMode";
 import { usePathname } from "next/navigation"; // Import usePathname from next/navigation
 
 export interface PageProps {
@@ -45,10 +45,11 @@ const PageContainer = (params: PageProps) => {
   } = params;
   const {
     store: {
-      state: { isFetching, themeMode },
+      state: { isFetching },
       setPreviousUrl,
     },
   } = useApplicationContext();
+  const resolvedThemeMode = useAppResolvedThemeMode();
   const pathname = usePathname();
   const [currentHash, setCurrentHash] = useState<string>("");
 
@@ -60,16 +61,11 @@ const PageContainer = (params: PageProps) => {
   });
 
   useEffect(() => {
-    // Update page color
-    localStorage.setItem(
-      APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
-      themeMode
-    );
     const themeColorMetaTag = document.getElementById("theme-color");
     themeColorMetaTag &&
       themeColorMetaTag.setAttribute(
         "content",
-        themeMode === "dark" ? darkBackground : white
+        resolvedThemeMode === "dark" ? darkBackground : white
       );
 
     if (!window.location.hash) scrollToTop();
@@ -77,7 +73,7 @@ const PageContainer = (params: PageProps) => {
     return () => {
       setPreviousUrl(pathname);
     };
-  }, []);
+  }, [pathname, resolvedThemeMode]);
 
   useEffect(() => {
     const updateCurrentHash = () => {

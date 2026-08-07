@@ -26,6 +26,7 @@ import {
 import React, { useEffect } from "react";
 
 import UserDetailsForm from "./UserDetailsForm";
+import SettingsMenuButton from "@/src/components/shared/SettingsMenuButton";
 import { borderRadius } from "@/src/lib/application/shared/themes";
 import { formatDate } from "@/src/lib/utils/formatDate";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
@@ -314,6 +315,18 @@ const DashboardProfileContent = () => {
               </Box>
             </Grid>
           </Grid>
+
+          <Card sx={{ mt: 3 }}>
+            <CardContent>
+              <Typography variant="h6" fontWeight="bold" sx={{ mb: 0.5 }}>
+                {t("PREFERENCES")}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                {t("PREFERENCES_SUBTITLE")}
+              </Typography>
+              <SettingsMenuButton />
+            </CardContent>
+          </Card>
 
           {/* Account Statistics */}
           <Grid container spacing={3}>

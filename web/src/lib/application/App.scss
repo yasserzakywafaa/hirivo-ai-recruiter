@@ -20,6 +20,8 @@ body,
   --gray-color: #696969;
   --gray-color-rgb: 105, 105, 105;
   --border-radius: 8px;
+  --landing-text-primary: #0f172a;
+  --landing-text-secondary: #475569;
 }
 
 html {
@@ -32,6 +34,21 @@ $font-family-secondary: var(--local-secondary-font), sans-serif;
 body {
   font-family: $font-family-base;
   scroll-behavior: smooth;
+
+  &.light {
+    --black-color: #0f172a;
+    --secondary-color: #e6fbf7;
+    --gray-color: #64748b;
+  }
+
+  &.dark {
+    --black-color: #f3f6fa;
+    --secondary-color: rgba(255, 255, 255, 0.12);
+    --gray-color: #a8b3c2;
+    --landing-text-primary: #f3f6fa;
+    --landing-text-secondary: #a8b3c2;
+  }
+
   .ellipsis {
     white-space: nowrap; /* Prevents text from wrapping */
     overflow: hidden; /* Hides the overflow text */

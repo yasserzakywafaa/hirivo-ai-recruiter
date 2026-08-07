@@ -107,7 +107,7 @@ export interface UserPaymentHistory {
 }
 
 export interface UserPreferences {
-  theme: "light" | "dark";
+  theme: "system" | "light" | "dark";
   notifications: boolean;
   languagePreference?: string;
 }

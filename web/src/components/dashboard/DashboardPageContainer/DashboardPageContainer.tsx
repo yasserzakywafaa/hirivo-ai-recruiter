@@ -6,7 +6,6 @@ import { Box, Container, ContainerTypeMap, Stack } from "@mui/material";
 import { CSSProperties, useEffect, useState } from "react";
 import { darkBackground, white } from "@/src/lib/application/shared/themes";
 
-import APP_CONSTANTS from "@/src/lib/application/shared/app_constants";
 import CookiePolicy from "../../shared/CookiePolicy/CookiePolicy";
 import DashboardAppNavbar from "../DashboardAppNavbar";
 import Header from "../Header";
@@ -17,6 +16,7 @@ import SideMenu from "../menu/SideMenu";
 import classNames from "classnames";
 import { scrollToTop } from "@/src/lib/utils/scrollTo";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
+import { useAppResolvedThemeMode } from "@/src/lib/hooks/useAppResolvedThemeMode";
 import { useAuthGuard } from "@/src/lib/hooks";
 import { usePathname } from "next/navigation";
 
@@ -32,10 +32,11 @@ const DashboardPageContainer = (params: PageProps) => {
   const { id, style, children, className = "", containerProps = {} } = params;
   const {
     store: {
-      state: { isFetching, themeMode },
+      state: { isFetching },
       setPreviousUrl,
     },
   } = useApplicationContext();
+  const resolvedThemeMode = useAppResolvedThemeMode();
   const pathname = usePathname();
   const { isAuthChecking } = useAuthGuard();
   const [currentHash, setCurrentHash] = useState<string>("");
@@ -48,16 +49,11 @@ const DashboardPageContainer = (params: PageProps) => {
   });
 
   useEffect(() => {
-    // Update page color
-    localStorage.setItem(
-      APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
-      themeMode
-    );
     const themeColorMetaTag = document.getElementById("theme-color");
     themeColorMetaTag &&
       themeColorMetaTag.setAttribute(
         "content",
-        themeMode === "dark" ? darkBackground : white
+        resolvedThemeMode === "dark" ? darkBackground : white
       );
 
     if (!window.location.hash) scrollToTop();
@@ -65,7 +61,7 @@ const DashboardPageContainer = (params: PageProps) => {
     return () => {
       setPreviousUrl(pathname);
     };
-  }, [pathname, themeMode]);
+  }, [pathname, resolvedThemeMode]);
 
   useEffect(() => {
     const updateCurrentHash = () => {

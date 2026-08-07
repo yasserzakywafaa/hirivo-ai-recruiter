@@ -6,13 +6,35 @@ import {
   CookiesProps,
   TrackingInfo,
   getApplicationInitialState,
+  resolveThemePreferenceForUser,
 } from "./state";
 import { SubscriptionPlanEnum, User } from "@/src/lib/types/user";
+import { darkBackground, white } from "../shared/themes";
 
 import APP_CONSTANTS from "../shared/app_constants";
+import type { ThemePreference } from "@yasserzakywafaa/client-core";
 import { removeSessionStorageAuthItems } from "../../utils/sessionStorage";
 import { updateGlobalAuthState } from "@/src/lib/api/axiosInstance";
 import { useState } from "react";
+
+export const applyThemeToDOM = (theme: "light" | "dark") => {
+  const themeColorMetaTag = document.getElementById("theme-color");
+
+  switch (theme) {
+    case "light":
+      themeColorMetaTag && themeColorMetaTag.setAttribute("content", white);
+      document.body.classList.remove(APP_CONSTANTS.APP_THEME_CLASS.DARK);
+      document.body.classList.add(APP_CONSTANTS.APP_THEME_CLASS.LIGHT);
+      break;
+
+    case "dark":
+      themeColorMetaTag &&
+        themeColorMetaTag.setAttribute("content", darkBackground);
+      document.body.classList.remove(APP_CONSTANTS.APP_THEME_CLASS.LIGHT);
+      document.body.classList.add(APP_CONSTANTS.APP_THEME_CLASS.DARK);
+      break;
+  }
+};
 
 export interface ApplicationStore {
   state: ApplicationInitialState;
@@ -22,7 +44,7 @@ export interface ApplicationStore {
   setPreviousUrl: (previousUrl: string) => void;
   setTrackingInfo: (trackingInfo: TrackingInfo) => void;
   handleIsFetchingUserInfo: (isFetchingUserInfo: boolean) => void;
-  toggleThemeMode: () => void;
+  setThemePreference: (themePreference: ThemePreference) => void;
   updateAuthInfo: (authInfo?: Authentication) => void;
   setCompanyAdminUser: (companyAdminUser: User | null) => void;
 }
@@ -71,42 +93,22 @@ const useApplicationStore = (): ApplicationStore => {
     }));
   };
 
-  const toggleThemeMode = () => {
-    let appTheme = state.themeMode;
-    const themeColorMetaTag = document.getElementById("theme-color");
-
-    setState((prev) => {
-      appTheme = prev.themeMode === "dark" ? "light" : "dark";
-      return {
-        ...prev,
-        themeMode: appTheme,
-      };
-    });
+  const setThemePreference = (themePreference: ThemePreference) => {
+    setState((prev) => ({
+      ...prev,
+      themePreference,
+    }));
 
     localStorage.setItem(
       APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
-      appTheme
+      themePreference
     );
-
-    switch (appTheme) {
-      case "light":
-        themeColorMetaTag &&
-          themeColorMetaTag.setAttribute("content", "#F5F5F5");
-        document.body.classList.toggle(APP_CONSTANTS.APP_THEME_CLASS.DARK);
-        document.body.classList.toggle(APP_CONSTANTS.APP_THEME_CLASS.LIGHT);
-        break;
-
-      case "dark":
-        themeColorMetaTag &&
-          themeColorMetaTag.setAttribute("content", "#2E3B4E");
-        document.body.classList.toggle(APP_CONSTANTS.APP_THEME_CLASS.LIGHT);
-        document.body.classList.toggle(APP_CONSTANTS.APP_THEME_CLASS.DARK);
-        break;
-    }
   };
 
   const updateAuthInfo = (authInfo?: Authentication) => {
     if (authInfo) {
+      const themePreference = resolveThemePreferenceForUser(authInfo.user);
+
       const newAuthState = {
         isAuthenticated: authInfo.isAuthenticated,
         user: authInfo.user,
@@ -114,8 +116,14 @@ const useApplicationStore = (): ApplicationStore => {
 
       setState((prev) => ({
         ...prev,
+        themePreference,
         auth: newAuthState,
       }));
+
+      localStorage.setItem(
+        APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
+        themePreference
+      );
 
       // Update global auth state for axios interceptor
       updateGlobalAuthState(newAuthState);
@@ -173,7 +181,7 @@ const useApplicationStore = (): ApplicationStore => {
     }
   };
 
-  const setCompanyAdminUser = (companyAdminUser: User) => {
+  const setCompanyAdminUser = (companyAdminUser: User | null) => {
     setState((prev) => ({
       ...prev,
       companyAdminUser,
@@ -188,7 +196,7 @@ const useApplicationStore = (): ApplicationStore => {
     setPreviousUrl,
     setTrackingInfo,
     handleIsFetchingUserInfo,
-    toggleThemeMode,
+    setThemePreference,
     updateAuthInfo,
     setCompanyAdminUser,
   };

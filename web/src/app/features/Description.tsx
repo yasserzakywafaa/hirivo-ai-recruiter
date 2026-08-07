@@ -20,12 +20,20 @@ const Description = async () => {
         component="h2"
         variant="h2"
         textAlign="center"
-        fontSize={{ xs: "2rem", sm: "3rem", md: "4rem" }}
+        sx={{
+          color: "var(--landing-text-primary)",
+          fontSize: { xs: "2rem", sm: "3rem", md: "4rem" },
+        }}
       >
         {t("DESCRIPTION.HEADER")}
       </Typography>
 
-      <Typography component="h6" variant="h6" textAlign="center">
+      <Typography
+        component="h6"
+        variant="h6"
+        textAlign="center"
+        sx={{ color: "var(--landing-text-secondary)" }}
+      >
         {t("DESCRIPTION.SUBHEADER")}
       </Typography>
     </Container>

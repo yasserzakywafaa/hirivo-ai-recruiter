@@ -30,6 +30,7 @@
     "@react-oauth/google": "^0.12.1",
     "@stripe/react-stripe-js": "^2.8.0",
     "@stripe/stripe-js": "^4.5.0",
+    "@yasserzakywafaa/client-core": "^0.8.0",
     "axios": "1.6.8",
     "classnames": "2.5.1",
     "html-loader-react-scripts": "1.2.1",

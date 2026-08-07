@@ -10,6 +10,7 @@ import { localSecondaryFont } from "@/src/lib/utils/fonts";
 import routes from "@/src/lib/application/routes";
 import { scrollToSection } from "@/src/lib/utils/scrollTo";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
+import { useAppResolvedThemeMode } from "@/src/lib/hooks/useAppResolvedThemeMode";
 import useDetectScroll from "@/src/lib/hooks/useDetectScroll";
 import { useState } from "react";
 
@@ -36,16 +37,19 @@ const ApplicationBar = () => {
 
   const {
     store: {
-      state: { auth, themeMode },
+      state: { auth },
     },
   } = useApplicationContext();
+  const resolvedThemeMode = useAppResolvedThemeMode();
 
   const isAppBarVisible = true;
   const pagesMatch: PagesMatch = {
     isFeaturesPage: pathname === routes.features,
     isBookDiscoveryCallPage: pathname === routes.external.contact,
     isDemoPage: pathname === routes.tryDemo,
-    isMyProfilePage: pathname === routes.myProfile(":userId"),
+    isMyProfilePage:
+      pathname.includes(routes.dashboard.profile) ||
+      pathname.includes("/my-profile/"),
     isUnauthorized: pathname === routes.unauthorized,
     isPrivacyPolicy: pathname === routes.privacyPolicy,
     isTermsOfService: pathname === routes.termsAndConditions,
@@ -125,7 +129,7 @@ const ApplicationBar = () => {
           >
             <GlassPanel
               radius={999}
-              tone={themeMode === "light" ? "light" : "dark"}
+              tone={resolvedThemeMode === "light" ? "light" : "dark"}
               sx={{ px: { xs: 1.5, sm: 2.5 } }}
             >
               <Toolbar

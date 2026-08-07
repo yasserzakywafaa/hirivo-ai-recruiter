@@ -73,6 +73,7 @@ const FeatureShowcase: React.FC = async () => {
       <Typography
         variant="h3"
         fontWeight={700}
+        color="text.primary"
         sx={{
           mb: 2,
           fontSize: { xs: "2rem", md: "2.8rem" },

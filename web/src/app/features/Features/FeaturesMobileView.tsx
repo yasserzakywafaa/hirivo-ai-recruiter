@@ -4,6 +4,7 @@ import { Box, Card, Typography, styled } from "@mui/material";
 
 import { FeaturesItem } from "./Features";
 import MuiChip from "@mui/material/Chip";
+import { brandGradient, white } from "@/src/lib/application/shared/themes";
 import { getFeaturesItems } from "./featuresConfig";
 
 interface FeaturesMobileViewProps {
@@ -21,15 +22,14 @@ const Chip = styled(MuiChip)<ChipProps>(({ theme }) => ({
     {
       props: ({ selected }) => !!selected,
       style: {
-        background:
-          "linear-gradient(to bottom right, hsl(210, 98%, 48%), hsl(210, 98%, 35%))",
-        color: "hsl(0, 0%, 100%)",
-        borderColor: (theme.vars || theme).palette.primary.light,
+        background: brandGradient,
+        color: white,
+        borderColor: "transparent",
         "& .MuiChip-label": {
-          color: "hsl(0, 0%, 100%)",
+          color: white,
         },
         ...theme.applyStyles("dark", {
-          borderColor: (theme.vars || theme).palette.primary.dark,
+          borderColor: "rgba(255, 255, 255, 0.2)",
         }),
       },
     },

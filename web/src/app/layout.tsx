@@ -70,6 +70,7 @@ export const generateMetadata = async (
         [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en`,
         [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de`,
         [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar`,
+        [LocaleCodeEnum.FRENCH]: `${APP_CONSTANTS.URL}/fr`,
       },
     },
     robots: {

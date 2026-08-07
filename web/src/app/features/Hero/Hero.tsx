@@ -40,52 +40,19 @@ const Hero = async ({ title, tileHighlight, subheader }: HeroProps) => {
           useFlexGap
           sx={{ alignItems: "center", width: { xs: "100%", sm: "100%" } }}
         >
-          <Box
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 1,
-              px: 1.5,
-              py: 0.75,
-              mb: 1,
-              borderRadius: 999,
-              border: "1px solid",
-              borderColor: "rgba(13,148,136,0.35)",
-              backgroundColor: "rgba(13,148,136,0.08)",
-              fontSize: "0.8rem",
-              fontWeight: 600,
-              color: "primary.main",
-              letterSpacing: "0.02em",
-            }}
-          >
-            <Box
-              component="span"
-              sx={{
-                width: 8,
-                height: 8,
-                borderRadius: "50%",
-                backgroundColor: "primary.main",
-                boxShadow: "0 0 0 4px rgba(13,148,136,0.18)",
-              }}
-            />
-            {t("APP_NAME")}
-            <Box component="span" sx={{ opacity: 0.6, fontWeight: 500 }}>
-              · AI Recruiter
-            </Box>
-          </Box>
-
           <Typography
             variant="h1"
             sx={{
               textAlign: "center",
-              justifyContent: "center",
-              flexDirection: { xs: "column", sm: "row" },
+              display: "flex",
+              flexDirection: "column",
               alignItems: "center",
               fontSize: { xs: "2rem", sm: "3rem", md: "4rem" },
+              color: "var(--landing-text-primary)",
             }}
           >
-            {displayHeader}
-            <Typography
+            <Box component="span">{displayHeader}</Box>
+            <Box
               component="span"
               sx={{
                 fontSize: "inherit",
@@ -98,15 +65,15 @@ const Hero = async ({ title, tileHighlight, subheader }: HeroProps) => {
                 color: "primary.main",
               }}
             >
-              &nbsp;{displayHeaderHighlight}&nbsp;
-            </Typography>
+              {displayHeaderHighlight}
+            </Box>
           </Typography>
 
           <Typography
             component="h5"
             sx={{
               textAlign: "center",
-              color: "text.secondary",
+              color: "var(--landing-text-secondary)",
               width: { sm: "100%", md: "100%" },
             }}
           >

@@ -10,6 +10,14 @@
     "YES": "نعم",
     "NO": "لا"
   },
+  "SETTINGS": {
+    "THEME": "المظهر",
+    "THEME_SYSTEM": "النظام",
+    "THEME_LIGHT": "فاتح",
+    "THEME_DARK": "داكن",
+    "REFRESH_APP": "تحديث التطبيق",
+    "MENU": "الإعدادات"
+  },
   "LANGUAGES": {
     "LANGUAGE": "اللغة",
     "EN": {
@@ -23,6 +31,10 @@
     "AR": {
       "CODE": "AR",
       "NAME": "العربية"
+    },
+    "FR": {
+      "CODE": "FR",
+      "NAME": "Français"
     }
   },
   "APP_BAR": {
@@ -1055,6 +1067,8 @@
         "LOCATION": "الموقع",
         "TIMEZONE": "المنطقة الزمنية",
         "ACCOUNT_STATUS": "حالة الحساب",
+        "PREFERENCES": "التفضيلات",
+        "PREFERENCES_SUBTITLE": "خصص إعدادات المظهر واللغة.",
         "ACCOUNT_PLAN": "خطة الحساب",
         "ACCOUNT_ROLE": "دور الحساب",
         "COMPANY_ADMIN": "مدير الشركة",

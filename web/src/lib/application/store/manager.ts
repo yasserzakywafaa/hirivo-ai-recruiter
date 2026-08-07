@@ -9,12 +9,14 @@ import { getAxiosError } from "@/src/lib/utils/getAxiosError";
 import { handleLogoutService } from "@/src/lib/services/auth/authService";
 import routes from "../routes";
 import { setSessionStorageAuthItems } from "@/src/lib/utils/sessionStorage";
+import type { ThemePreference } from "@yasserzakywafaa/client-core";
 
 export interface ApplicationManager {
   handleIsFetching: (isFetching: boolean) => void;
   handleSetAuthInfo: (authInfo: Authentication) => void;
   handleFetchUserInfo: (userId: string) => Promise<User>;
   handleLogout: () => Promise<void>;
+  handleThemePreferenceChange: (preference: ThemePreference) => Promise<void>;
 }
 
 export const useApplicationManager = (
@@ -75,6 +77,38 @@ export const useApplicationManager = (
     }
   };
 
+  const handleThemePreferenceChange = async (preference: ThemePreference) => {
+    store.setThemePreference(preference);
+
+    const user = store.state.auth.user;
+    if (!store.state.auth.isAuthenticated || !user) {
+      return;
+    }
+
+    try {
+      const response: AxiosResponse<{ results: User }> =
+        await axiosInstance.patch(
+          END_POINTS.AUTH.UPDATE_USER(user._id),
+          {
+            preferences: {
+              ...user.preferences,
+              theme: preference,
+            },
+          },
+          {
+            headers: { "Content-Type": "application/json" },
+          }
+        );
+
+      handleSetAuthInfo({
+        isAuthenticated: true,
+        user: response.data.results,
+      });
+    } catch (error) {
+      console.error("Failed to persist theme preference:", error);
+    }
+  };
+
   const handleLogout = async (): Promise<void> => {
     try {
       store.handleIsFetching(true);
@@ -94,5 +128,6 @@ export const useApplicationManager = (
     handleSetAuthInfo,
     handleFetchUserInfo,
     handleLogout,
+    handleThemePreferenceChange,
   };
 };

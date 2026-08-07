@@ -89,6 +89,12 @@ export const handleUpdateUserInfo = async (data: UpdateUserInfoData) => {
   if (userInfoToUpdate.picture !== undefined) {
     updateFields.picture = userInfoToUpdate.picture;
   }
+  if (userInfoToUpdate.preferences) {
+    updateFields.preferences = {
+      ...userDocument.preferences,
+      ...userInfoToUpdate.preferences,
+    };
+  }
 
   const updatedUserDocument = (await updateUserInDb(
     userId,

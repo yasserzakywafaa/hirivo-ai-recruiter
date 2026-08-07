@@ -19,7 +19,7 @@ import { CheckOutlined, Close, Loyalty } from "@mui/icons-material";
 import PaymentWrapper from "../Payment/Payment";
 import { SubscriptionPlanEnum } from "@/src/lib/types/user";
 import { primaryColorOpaqueTen } from "@/src/lib/application/shared/themes";
-import { useApplicationContext } from "@/src/lib/application/store/Provider";
+import { useAppResolvedThemeMode } from "@/src/lib/hooks/useAppResolvedThemeMode";
 import useLocalDirection from "@/src/lib/hooks/useLocalDirection";
 import { usePricing } from "./usePricing";
 import { useTranslations } from "next-intl";
@@ -37,13 +37,11 @@ const PricingTable: React.FC<PricingTableProps> = () => {
   const hasRtl = useLocalDirection();
   const { plansForTable, getPrice, getCurrency } = usePricing();
   const tableFeatures = Object.keys(plansForTable?.[0]?.features || {});
-  const {
-    store: {
-      state: { themeMode },
-    },
-  } = useApplicationContext();
+  const resolvedThemeMode = useAppResolvedThemeMode();
   const tableBgColorOpaque =
-    themeMode === "light" ? primaryColorOpaqueTen : primaryColorOpaqueTen;
+    resolvedThemeMode === "light"
+      ? primaryColorOpaqueTen
+      : primaryColorOpaqueTen;
 
   return (
     <>

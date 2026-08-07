@@ -10,6 +10,14 @@
     "YES": "Yes",
     "NO": "No"
   },
+  "SETTINGS": {
+    "THEME": "Theme",
+    "THEME_SYSTEM": "System",
+    "THEME_LIGHT": "Light",
+    "THEME_DARK": "Dark",
+    "REFRESH_APP": "Refresh app",
+    "MENU": "Settings"
+  },
   "LANGUAGES": {
     "LANGUAGE": "Language",
     "EN": {
@@ -23,6 +31,10 @@
     "AR": {
       "CODE": "AR",
       "NAME": "العربية"
+    },
+    "FR": {
+      "CODE": "FR",
+      "NAME": "Français"
     }
   },
   "APP_BAR": {
@@ -1050,6 +1062,8 @@
         "LOCATION": "Location",
         "TIMEZONE": "Timezone",
         "ACCOUNT_STATUS": "Account Status",
+        "PREFERENCES": "Preferences",
+        "PREFERENCES_SUBTITLE": "Customize your theme and language settings.",
         "ACCOUNT_PLAN": "Account Plan",
         "ACCOUNT_ROLE": "Account Role",
         "COMPANY_ADMIN": "Company Admin",

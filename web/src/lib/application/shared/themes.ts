@@ -18,6 +18,7 @@ export const theme = createTheme({
   palette: {
     primary: {
       main: primaryColor,
+      contrastText: white,
     },
     secondary: {
       main: secondaryColor,
@@ -115,16 +116,22 @@ export const lightTheme = createTheme({
     ...theme.palette,
     secondary: {
       main: secondaryColor,
+      contrastText: primaryColor,
     },
     mode: "light",
     background: {
       default: white,
+      paper: white,
     },
     text: {
-      primary: "#333333", // Charcoal
-      secondary: "#666666", // Gray
+      primary: charcoal,
+      secondary: lightGrey,
     },
-    divider: "#CCCCCC",
+    divider: "#D1D5DB",
+    action: {
+      hover: "rgba(13, 148, 136, 0.08)",
+      selected: "rgba(13, 148, 136, 0.12)",
+    },
   },
   components: {
     ...theme.components,
@@ -148,6 +155,28 @@ export const lightTheme = createTheme({
         },
       },
     },
+    MuiAccordion: {
+      styleOverrides: {
+        root: {
+          backgroundColor: white,
+          color: charcoal,
+          borderBottom: "1px solid #D1D5DB",
+          "&:before": {
+            display: "none",
+          },
+          "&.Mui-expanded": {
+            margin: 0,
+          },
+        },
+      },
+    },
+    MuiAccordionSummary: {
+      styleOverrides: {
+        root: {
+          color: charcoal,
+        },
+      },
+    },
   },
 });
 
@@ -155,15 +184,24 @@ export const darkTheme = createTheme({
   ...theme,
   palette: {
     ...theme.palette,
+    secondary: {
+      main: "rgba(255, 255, 255, 0.12)",
+      contrastText: white,
+    },
     mode: "dark",
     background: {
       default: darkBackground,
+      paper: "#121820",
     },
     text: {
-      primary: "#FFFFFF", // White
-      secondary: "#FFFFFF", // White
+      primary: "#F3F6FA",
+      secondary: "#A8B3C2",
     },
-    divider: "#666666", // Charcoal
+    divider: "rgba(255, 255, 255, 0.14)",
+    action: {
+      hover: "rgba(255, 255, 255, 0.08)",
+      selected: "rgba(255, 255, 255, 0.12)",
+    },
   },
   components: {
     ...theme.components,
@@ -184,6 +222,38 @@ export const darkTheme = createTheme({
           color: secondaryColor,
           textDecoration: "underline",
           textDecorationColor: primaryColor,
+        },
+      },
+    },
+    MuiAccordion: {
+      styleOverrides: {
+        root: {
+          backgroundColor: "#121820",
+          color: "#F3F6FA",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.14)",
+          "&:before": {
+            display: "none",
+          },
+          "&.Mui-expanded": {
+            margin: 0,
+          },
+        },
+      },
+    },
+    MuiAccordionSummary: {
+      styleOverrides: {
+        root: {
+          color: "#F3F6FA",
+        },
+        expandIconWrapper: {
+          color: "#A8B3C2",
+        },
+      },
+    },
+    MuiAccordionDetails: {
+      styleOverrides: {
+        root: {
+          color: "#A8B3C2",
         },
       },
     },

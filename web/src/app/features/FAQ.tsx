@@ -56,13 +56,14 @@ const FAQ = () => {
             aria-controls="panel1d-content"
             id="panel1d-header"
           >
-            <Typography component="span" variant="subtitle2">
+            <Typography component="span" variant="subtitle2" color="text.primary">
               {t("FAQ.Q1.QUESTION")}
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <Typography
               variant="body2"
+              color="text.secondary"
               gutterBottom
               sx={{ maxWidth: { sm: "100%", md: "70%" } }}
             >
@@ -79,13 +80,14 @@ const FAQ = () => {
             aria-controls="panel2d-content"
             id="panel2d-header"
           >
-            <Typography component="span" variant="subtitle2">
+            <Typography component="span" variant="subtitle2" color="text.primary">
               {t("FAQ.Q2.QUESTION")}
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <Typography
               variant="body2"
+              color="text.secondary"
               gutterBottom
               sx={{ maxWidth: { sm: "100%", md: "70%" } }}
             >
@@ -102,13 +104,14 @@ const FAQ = () => {
             aria-controls="panel3d-content"
             id="panel3d-header"
           >
-            <Typography component="span" variant="subtitle2">
+            <Typography component="span" variant="subtitle2" color="text.primary">
               {t("FAQ.Q3.QUESTION")}
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <Typography
               variant="body2"
+              color="text.secondary"
               gutterBottom
               sx={{ maxWidth: { sm: "100%", md: "70%" } }}
             >
@@ -125,13 +128,14 @@ const FAQ = () => {
             aria-controls="panel4d-content"
             id="panel4d-header"
           >
-            <Typography component="span" variant="subtitle2">
+            <Typography component="span" variant="subtitle2" color="text.primary">
               {t("FAQ.Q4.QUESTION")}
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <Typography
               variant="body2"
+              color="text.secondary"
               gutterBottom
               sx={{ maxWidth: { sm: "100%", md: "70%" } }}
             >
@@ -148,13 +152,14 @@ const FAQ = () => {
             aria-controls="panel5d-content"
             id="panel5d-header"
           >
-            <Typography component="span" variant="subtitle2">
+            <Typography component="span" variant="subtitle2" color="text.primary">
               {t("FAQ.Q5.QUESTION")}
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <Typography
               variant="body2"
+              color="text.secondary"
               gutterBottom
               sx={{ maxWidth: { sm: "100%", md: "70%" } }}
             >
@@ -171,13 +176,14 @@ const FAQ = () => {
             aria-controls="panel6d-content"
             id="panel6d-header"
           >
-            <Typography component="span" variant="subtitle2">
+            <Typography component="span" variant="subtitle2" color="text.primary">
               {t("FAQ.Q6.QUESTION")}
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <Typography
               variant="body2"
+              color="text.secondary"
               gutterBottom
               sx={{ maxWidth: { sm: "100%", md: "70%" } }}
             >
@@ -194,13 +200,14 @@ const FAQ = () => {
             aria-controls="panel7d-content"
             id="panel7d-header"
           >
-            <Typography component="span" variant="subtitle2">
+            <Typography component="span" variant="subtitle2" color="text.primary">
               {t("FAQ.Q7.QUESTION")}
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
             <Typography
               variant="body2"
+              color="text.secondary"
               gutterBottom
               sx={{ maxWidth: { sm: "100%", md: "70%" } }}
             >

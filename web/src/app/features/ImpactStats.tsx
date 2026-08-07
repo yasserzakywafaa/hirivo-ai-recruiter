@@ -5,7 +5,6 @@ import Grid from "@mui/material/Grid";
 import React from "react";
 import { brandGradient } from "@/src/lib/application/shared/themes";
 import { getTranslations } from "next-intl/server";
-import { theme } from "@/src/lib/application/shared/themes";
 
 const ImpactStats = async () => {
   const t = await getTranslations();
@@ -31,7 +30,6 @@ const ImpactStats = async () => {
   return (
     <Box
       sx={{
-        background: theme.palette.background.default,
         py: { xs: 6, md: 10 },
         px: { xs: 2, md: 0 },
         textAlign: "center",
@@ -40,6 +38,7 @@ const ImpactStats = async () => {
       <Typography
         variant="h3"
         fontWeight={700}
+        color="text.primary"
         sx={{
           mb: 2,
           fontSize: { xs: "2rem", md: "2.8rem" },

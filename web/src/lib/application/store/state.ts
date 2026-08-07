@@ -1,10 +1,16 @@
-import { PaletteMode } from "@mui/material";
+import {
+  getInitialThemePreference,
+  getThemePreferenceFromUser,
+  type ThemePreference,
+} from "@yasserzakywafaa/client-core";
 import { User } from "@/src/lib/types/user";
+
+import APP_CONSTANTS from "../shared/app_constants";
 
 export interface ApplicationInitialState {
   isFetching: boolean;
   isFetchingUserInfo: boolean;
-  themeMode: PaletteMode;
+  themePreference: ThemePreference;
   cookiesProps: CookiesProps;
   auth: Authentication;
   previousUrl: string;
@@ -38,11 +44,25 @@ export interface Authentication {
 
 export type AuthenticateUser = User;
 
+const themePreferenceConfig = {
+  storageKey: APP_CONSTANTS.DESIGN.LOCAL_STORAGE_APP_THEME,
+};
+
+export const resolveThemePreferenceForUser = (
+  user?: User | null
+): ThemePreference => {
+  return (
+    getThemePreferenceFromUser(user) ??
+    getInitialThemePreference(user, themePreferenceConfig)
+  );
+};
+
 export const getApplicationInitialState = (): ApplicationInitialState => {
   return {
     isFetching: false,
     isFetchingUserInfo: true,
-    themeMode: "light",
+    // Stable SSR default; hydrated from storage on client mount.
+    themePreference: "light",
     previousUrl: "",
     cookiesProps: {
       userCountryCode: "",

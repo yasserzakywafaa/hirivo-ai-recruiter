@@ -29,6 +29,13 @@ const APP_CONSTANTS = {
         FLAG: "/images/languages/ksa_flag.png",
         ALT: "KSA Flag",
       },
+      {
+        CODE: "fr",
+        LABEL: "FR",
+        NAME: "Français",
+        FLAG: "/images/languages/france_flag.png",
+        ALT: "France Flag",
+      },
     ],
   },
   CURRENCIES: ["USD", "EUR", "GBP", "AED", "SAR", "EGP"],

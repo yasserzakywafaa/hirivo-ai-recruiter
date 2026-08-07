@@ -18,9 +18,6 @@ import {
   VideoCameraFrontOutlined,
 } from "@mui/icons-material";
 import { Collapse, Divider } from "@mui/material";
-import LocaleSwitcher, {
-  LocaleOriginatorEnum,
-} from "../../shared/LocaleSwitcher";
 import { User, UserRoleEnum } from "@/src/lib/types/user";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -319,8 +316,6 @@ const MenuContent = () => {
             </ListItemButton>
           </ListItem>
         ))}
-
-        <LocaleSwitcher originator={LocaleOriginatorEnum.DASHBOARD} />
 
         {company && company.logo && (
           <ListItem

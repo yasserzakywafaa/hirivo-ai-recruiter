@@ -28,13 +28,16 @@ const ScrollToTopButton = () => {
         sx={{
           position: "fixed",
           boxShadow: "none",
-          backgroundColor: "var(--secondary-color)",
+          bgcolor: "background.paper",
+          color: "text.primary",
+          border: 1,
+          borderColor: "divider",
           bottom: (theme) => theme.spacing(6),
           right: (theme) => theme.spacing(4),
           ":hover": {
-            color: "var(--white-color)",
+            color: "primary.contrastText",
             border: "none",
-            backgroundColor: "var(--primary-color)",
+            bgcolor: "primary.main",
           },
         }}
       >

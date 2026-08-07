@@ -4,7 +4,6 @@ import * as React from "react";
 
 import Link from "next/link";
 import routes from "@/src/lib/application/routes";
-import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useLocale } from "next-intl";
 import { withLocale } from "@/src/lib/utils/url";
 
@@ -53,25 +52,23 @@ const BrandMark = ({ size = 34 }: { size?: number }) => {
   );
 };
 
+const getWordColor = (variant: LogoVariant) => {
+  switch (variant) {
+    case "full_white":
+      return "#FFFFFF";
+    case "full_dark":
+      return "#0F172A";
+    default:
+      return "var(--landing-text-primary, #0F172A)";
+  }
+};
+
 const Logo = (props: LogoProps) => {
   const locale = useLocale();
-  const {
-    store: {
-      state: { themeMode },
-    },
-  } = useApplicationContext();
   const { variant = "full", component = "image", style } = props;
 
   const renderByVariant = (variant: LogoVariant) => {
-    // Determine wordmark colour by variant / theme.
-    const wordColor =
-      variant === "full_white"
-        ? "#FFFFFF"
-        : variant === "full_dark"
-          ? "#0F172A"
-          : themeMode === "light"
-            ? "#0F172A"
-            : "#FFFFFF";
+    const wordColor = getWordColor(variant);
 
     if (variant === "small") {
       return (
@@ -99,6 +96,7 @@ const Logo = (props: LogoProps) => {
       >
         <BrandMark size={30} />
         <span
+          suppressHydrationWarning
           style={{
             fontFamily: "var(--local-secondary-font), sans-serif",
             fontWeight: 700,

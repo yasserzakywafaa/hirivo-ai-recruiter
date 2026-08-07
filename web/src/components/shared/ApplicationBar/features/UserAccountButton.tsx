@@ -2,8 +2,12 @@
 
 import * as React from "react";
 
-import { ArrowDropDown, Dashboard, Logout, Person } from "@mui/icons-material";
-import { Box, ListItemIcon, Stack, Typography } from "@mui/material";
+import {
+  Dashboard as DashboardIcon,
+  LogoutOutlined,
+  PersonOutlined,
+} from "@mui/icons-material";
+import { Box, Divider, ListItemIcon, Typography } from "@mui/material";
 
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
@@ -19,12 +23,27 @@ import { useTranslations } from "next-intl";
 interface UserAccountMenuButtonProps {
   user: User;
   isMyProfilePage?: boolean;
-  withMenuOptions?: boolean;
+  isDashboardPage?: boolean;
 }
+
+const buttonHoverStylePrimary = {
+  "&:hover": {
+    "& .MuiTypography-root": {
+      color: primaryColor,
+    },
+    "& .MuiSvgIcon-root": {
+      color: primaryColor,
+    },
+  },
+};
 
 const UserAccountMenuButton = (props: UserAccountMenuButtonProps) => {
   const router = useRouter();
-  const { user, isMyProfilePage = false, withMenuOptions = false } = props;
+  const {
+    user,
+    isMyProfilePage = false,
+    isDashboardPage = false,
+  } = props;
   const t = useTranslations();
 
   const {
@@ -36,14 +55,10 @@ const UserAccountMenuButton = (props: UserAccountMenuButtonProps) => {
 
   if (!user) return null;
 
-  const userFullName = `${user.name.givenName} ${user.name.familyName.charAt(
-    0
-  )}.`;
+  const userFullName = `${user.name.givenName} ${user.name.familyName.charAt(0)}.`;
 
   const handleMenuButtonClick = (event: React.MouseEvent<HTMLElement>) => {
-    if (withMenuOptions) {
-      setAnchorEl(event.currentTarget);
-    }
+    setAnchorEl(event.currentTarget);
   };
 
   const handleCloseMenu = () => {
@@ -65,10 +80,10 @@ const UserAccountMenuButton = (props: UserAccountMenuButtonProps) => {
       await handleLogout();
       Notify({
         type: "success",
-        content: "Logged out successfully",
+        content: t("APP_BAR.USER_ACCOUNT_MENU.LOGOUT"),
       });
       handleCloseMenu();
-    } catch (error) {
+    } catch {
       Notify({
         type: "error",
         content: "Error during logout",
@@ -76,95 +91,102 @@ const UserAccountMenuButton = (props: UserAccountMenuButtonProps) => {
     }
   };
 
-  const renderContent = () => {
-    return (
-      <Stack
-        gap={2}
-        paddingX={1}
-        width="100%"
-        direction="row"
-        alignItems="center"
+  return (
+    <>
+      <Box
+        id="user-account-button"
+        aria-haspopup="true"
+        aria-expanded={isMenuOpen ? "true" : undefined}
+        aria-controls={isMenuOpen ? "user-account-menu" : undefined}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          cursor: "pointer",
+          borderRadius: 999,
+          px: 1,
+          py: 0.5,
+          "&:hover": {
+            backgroundColor: "action.hover",
+          },
+        }}
+        onClick={handleMenuButtonClick}
       >
         <ProfileAvatar
           user={user}
           verifiedBadgeSize={14}
           withBadge={false}
-          avatarSize={{ width: 35, height: 35 }}
+          avatarSize={{ width: 25, height: 25 }}
         />
 
         <Typography
           noWrap
           variant="body1"
-          fontWeight="bold"
-          color={isMyProfilePage ? primaryColor : "text.primary"}
-          sx={{ maxWidth: "100px", gap: 1 }}
+          color={
+            isMyProfilePage || isDashboardPage ? primaryColor : "text.primary"
+          }
+          sx={{
+            ml: 1,
+            maxWidth: "100px",
+            fontWeight: 600,
+            "&:hover": {
+              color: primaryColor,
+            },
+          }}
         >
           {userFullName}
         </Typography>
-      </Stack>
-    );
-  };
+      </Box>
 
-  if (withMenuOptions) {
-    return (
-      <>
-        <Box
-          id="user-account-menu-button"
-          aria-haspopup="true"
-          aria-expanded={isMenuOpen ? "true" : undefined}
-          aria-controls={isMenuOpen ? "user-account-menu" : undefined}
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            cursor: "pointer",
-          }}
-          onClick={handleMenuButtonClick}
-        >
-          {renderContent()}
+      <Menu
+        open={isMenuOpen}
+        anchorEl={anchorEl}
+        disableScrollLock
+        id="user-account-menu"
+        variant="menu"
+        onClose={handleCloseMenu}
+        slotProps={{
+          list: {
+            "aria-labelledby": "user-account-button",
+          },
+        }}
+      >
+        <MenuItem sx={buttonHoverStylePrimary} onClick={handleOnProfileClick}>
+          <ListItemIcon>
+            <PersonOutlined fontSize="medium" color="secondary" sx={{ mr: 1 }} />
+          </ListItemIcon>
+          <Typography
+            variant="body1"
+            color={isMyProfilePage ? primaryColor : "text.primary"}
+          >
+            {t("APP_BAR.USER_ACCOUNT_MENU.PROFILE")}
+          </Typography>
+        </MenuItem>
 
-          <ArrowDropDown fontSize="medium" color="primary" />
-        </Box>
+        <MenuItem sx={buttonHoverStylePrimary} onClick={handleOnDashboardClick}>
+          <ListItemIcon>
+            <DashboardIcon fontSize="medium" color="secondary" sx={{ mr: 1 }} />
+          </ListItemIcon>
+          <Typography
+            variant="body1"
+            color={isDashboardPage ? primaryColor : "text.primary"}
+          >
+            {t("APP_BAR.USER_ACCOUNT_MENU.DASHBOARD")}
+          </Typography>
+        </MenuItem>
 
-        <Menu
-          open={isMenuOpen}
-          anchorEl={anchorEl}
-          disableScrollLock
-          id="user-account-menu"
-          variant="menu"
-          onClose={handleCloseMenu}
-        >
-          <MenuItem onClick={handleOnDashboardClick}>
-            <ListItemIcon>
-              <Dashboard fontSize="medium" color="primary" sx={{ mr: 1 }} />
-            </ListItemIcon>
-            <Typography variant="body1">
-              {t("APP_BAR.USER_ACCOUNT_MENU.DASHBOARD")}
-            </Typography>
-          </MenuItem>
+        <Divider sx={{ my: 1 }} />
 
-          <MenuItem onClick={handleOnProfileClick}>
-            <ListItemIcon>
-              <Person fontSize="medium" color="primary" sx={{ mr: 1 }} />
-            </ListItemIcon>
-            <Typography variant="body1">
-              {t("APP_BAR.USER_ACCOUNT_MENU.PROFILE")}
-            </Typography>
-          </MenuItem>
-
-          <MenuItem onClick={handleOnLogoutClick}>
-            <ListItemIcon>
-              <Logout fontSize="medium" color="primary" sx={{ mr: 1 }} />
-            </ListItemIcon>
-            <Typography variant="body1">
-              {t("APP_BAR.USER_ACCOUNT_MENU.LOGOUT")}
-            </Typography>
-          </MenuItem>
-        </Menu>
-      </>
-    );
-  }
-
-  return renderContent();
+        <MenuItem sx={buttonHoverStylePrimary} onClick={handleOnLogoutClick}>
+          <ListItemIcon>
+            <LogoutOutlined fontSize="medium" color="error" sx={{ mr: 1 }} />
+          </ListItemIcon>
+          <Typography variant="body1" color="error">
+            {t("APP_BAR.USER_ACCOUNT_MENU.LOGOUT")}
+          </Typography>
+        </MenuItem>
+      </Menu>
+    </>
+  );
 };
 
 export default UserAccountMenuButton;
