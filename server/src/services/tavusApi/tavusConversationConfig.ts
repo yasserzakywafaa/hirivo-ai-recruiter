@@ -7,8 +7,8 @@ import {
   ConversationContext,
   ConversationContextQuestion,
   CreateConversationRequestPayload,
-  TavusApiPersona,
-  TavusReplica,
+  TavusFaceCatalog,
+  TavusPalCatalog,
 } from "../../models/types/tavus/callConfig";
 
 import CONFIG from "../../config";
@@ -16,9 +16,9 @@ import { Company } from "../../models/types";
 import END_POINTS from "../../models/endpoints";
 import { Job } from "../../models/types/job";
 import { SupportedLanguages } from "../../utils/languages";
-import { fetchTavusPersonaById } from "./tavusApiService";
+import { fetchTavusPalById } from "./tavusApiService";
 
-export const tavusReplicas: TavusReplica = {
+export const tavusFaces: TavusFaceCatalog = {
   originals: [
     { id: "r9d30b0e55ac", name: "Luna", type: "original" },
     { id: "rca8a38779a8", name: "Carter", type: "original" },
@@ -43,48 +43,48 @@ export const tavusReplicas: TavusReplica = {
   custom: [],
 };
 
-export const tavusPersonas: TavusApiPersona = {
+export const tavusPals: TavusPalCatalog = {
   originals: [
     {
-      persona_id: "pe13ed370726",
-      default_replica_id: "r9d30b0e55ac",
-      persona_name: "AI_Interviewer",
+      pal_id: "pe13ed370726",
+      default_face_id: "r9d30b0e55ac",
+      pal_name: "AI_Interviewer",
       type: "original",
     },
     {
-      persona_id: "pc55154f229a",
-      default_replica_id: "r6ae5b6efc9d",
-      persona_name: "History_Teacher",
+      pal_id: "pc55154f229a",
+      default_face_id: "r6ae5b6efc9d",
+      pal_name: "History_Teacher",
       type: "original",
     },
     {
-      persona_id: "pdced222244b",
-      default_replica_id: "rc2146c13e81",
-      persona_name: "Sales_Coach",
+      pal_id: "pdced222244b",
+      default_face_id: "rc2146c13e81",
+      pal_name: "Sales_Coach",
       type: "original",
     },
     {
-      persona_id: "p5d11710002a",
-      default_replica_id: "r4317e64d25a",
-      persona_name: "Healthcare_Intake_Assistant",
+      pal_id: "p5d11710002a",
+      default_face_id: "r4317e64d25a",
+      pal_name: "Healthcare_Intake_Assistant",
       type: "original",
     },
     {
-      persona_id: "p48fdf065d6b",
-      default_replica_id: "rf4703150052",
-      persona_name: "Tavus_Researcher",
+      pal_id: "p48fdf065d6b",
+      default_face_id: "rf4703150052",
+      pal_name: "Tavus_Researcher",
       type: "original",
     },
     {
-      persona_id: "p3bb4745d4f9",
-      default_replica_id: "r3fbe3834a3e",
-      persona_name: "Santa",
+      pal_id: "p3bb4745d4f9",
+      default_face_id: "r3fbe3834a3e",
+      pal_name: "Santa",
       type: "original",
     },
     {
-      persona_id: "p2fbd605",
-      default_replica_id: "r4c41453d2",
-      persona_name: "Tavus_Personal_AI",
+      pal_id: "p2fbd605",
+      default_face_id: "r4c41453d2",
+      pal_name: "Tavus_Personal_AI",
       type: "original",
     },
   ],
@@ -92,18 +92,15 @@ export const tavusPersonas: TavusApiPersona = {
 };
 
 export const getDefaultTavusConversationConfig = (
-  sessionData: SessionInterview
+  sessionData: SessionInterview,
 ): CreateConversationRequestPayload => {
   const candidateFirstName = sessionData.candidateInfo.firstName;
   const { jobTitle, jobDescription } = sessionData.jobDetails;
   const { relevancyReason } = sessionData.candidateRelevancy;
   const hasRelevancyReason = relevancyReason && relevancyReason.trim() !== "";
-  const currentReplica =
-    tavusReplicas.originals.find((r) => r.name === "Luna") ??
-    tavusReplicas.originals[0];
-  // const currentPersona =
-  //   tavusPersonas.originals.find((r) => r.name === "AI_Interviewer") ??
-  //   tavusPersonas.originals[0];
+  const currentFace =
+    tavusFaces.originals.find((r) => r.name === "Olivia") ??
+    tavusFaces.originals[0];
   const callbackUrl = `${
     CONFIG.IS_PROD
       ? CONFIG.PUBLIC_URL_SERVER_PROD
@@ -112,7 +109,7 @@ export const getDefaultTavusConversationConfig = (
 
   const getConversationQuestions = (
     jobTitle: string,
-    jobDescription?: string
+    _jobDescription?: string,
   ): string => {
     const conversationQuestions: ConversationContextQuestion[] = [
       {
@@ -146,12 +143,11 @@ ${getConversationQuestions(jobTitle)}
 
 After these questions have been answered, please thank ${candidateFirstName} for their time and conclude the interview. Maintain a professional and engaging tone.`;
 
-  const customGreeting = `Hello ${candidateFirstName}. Thank you for taking the time to interview for the ${jobTitle} position with us today. I'm ${currentReplica.name}, an AI recruiter, and I'll be guiding our conversation. To start, could you tell me a little about yourself?`;
+  const customGreeting = `Hello ${candidateFirstName}. Thank you for taking the time to interview for the ${jobTitle} position with us today. I'm ${currentFace.name}, an AI recruiter, and I'll be guiding our conversation. To start, could you tell me a little about yourself?`;
 
   return {
     conversation_name: `Interview with ${candidateFirstName} for ${jobTitle}`,
-    replica_id: currentReplica.id,
-    // persona_id: currentPersona.personaId,
+    face_id: currentFace.id,
     callback_url: callbackUrl,
     conversational_context: conversationalContext,
     custom_greeting: customGreeting,
@@ -163,15 +159,12 @@ After these questions have been answered, please thank ${candidateFirstName} for
       enable_closed_captions: true,
       apply_greenscreen: false,
       language: "english",
-      //   recording_s3_bucket_name: "conversation-recordings",
-      //   recording_s3_bucket_region: "us-east-1",
-      //   aws_assume_role_arn: "",
     },
   };
 };
 
 export const getDynamicTavusConversationConfig = async (
-  sessionData: SessionInterview
+  sessionData: SessionInterview,
 ): Promise<CreateConversationRequestPayload> => {
   const candidateFirstName = sessionData.candidateInfo.firstName;
   const { jobTitle, jobDescription } = sessionData.jobDetails;
@@ -186,9 +179,13 @@ export const getDynamicTavusConversationConfig = async (
     return getDefaultTavusConversationConfig(sessionData);
   }
 
-  const { personaId } = sessionData.customTavusConfig;
+  const { palId, faceId } = sessionData.customTavusConfig;
 
-  const fetchedPersona = await fetchTavusPersonaById(personaId);
+  if (!palId) {
+    throw new Error("❌ Missing Tavus palId in customTavusConfig.");
+  }
+
+  const fetchedPal = await fetchTavusPalById(palId);
 
   const getConversationNameByLocale = () => {
     const conversationNameEN = `Interview with ${candidateFirstName} for ${jobTitle}`;
@@ -210,9 +207,10 @@ export const getDynamicTavusConversationConfig = async (
   };
 
   const getCustomGreetingByLocale = () => {
-    const customGreetingEN = `Hello ${candidateFirstName}. Thank you for taking the time to interview for the ${jobTitle} position with us today. I'm ${fetchedPersona.persona_name}, an AI recruiter, and I'll be guiding our conversation.`;
-    const customGreetingDE = `Hallo ${candidateFirstName}. Vielen Dank, dass Sie sich heute die Zeit für das Vorstellungsgespräch für die Position als ${jobTitle} bei uns nehmen. Ich bin ${fetchedPersona.persona_name}, ein KI-Recruiter, und ich werde unser Gespräch leiten.`;
-    const customGreetingAR = `مرحباً ${candidateFirstName}. شكراً لك على تخصيص بعض الوقت اليوم لإجراء مقابلة معنا لشغل وظيفة ${jobTitle}. أنا ${fetchedPersona.persona_name}، مسؤول توظيف يعمل بالذكاء الاصطناعي، وسأقوم بإدارة حديثنا.`;
+    const palDisplayName = fetchedPal.pal_name ?? "AI Recruiter";
+    const customGreetingEN = `Hello ${candidateFirstName}. Thank you for taking the time to interview for the ${jobTitle} position with us today. I'm ${palDisplayName}, an AI recruiter, and I'll be guiding our conversation.`;
+    const customGreetingDE = `Hallo ${candidateFirstName}. Vielen Dank, dass Sie sich heute die Zeit für das Vorstellungsgespräch für die Position als ${jobTitle} bei uns nehmen. Ich bin ${palDisplayName}, ein KI-Recruiter, und ich werde unser Gespräch leiten.`;
+    const customGreetingAR = `مرحباً ${candidateFirstName}. شكراً لك على تخصيص بعض الوقت اليوم لإجراء مقابلة معنا لشغل وظيفة ${jobTitle}. أنا ${palDisplayName}، مسؤول توظيف يعمل بالذكاء الاصطناعي، وسأقوم بإدارة حديثنا.`;
 
     switch (sessionData.locale) {
       case "en":
@@ -230,7 +228,7 @@ export const getDynamicTavusConversationConfig = async (
 
   const getContextByLocale = () => {
     const contextEN = `
-        ${fetchedPersona.context}
+        ${fetchedPal.context}
         Job title: ${jobTitle}
         Job Description: ${jobDescription}
         Candidate First Name: ${candidateFirstName}
@@ -238,7 +236,7 @@ export const getDynamicTavusConversationConfig = async (
           1. Considering the key responsibilities for the this role, what specific experience or skill do you possess that you believe makes you a strong candidate?
           2. What are your salary expectations for this position, and when would you be available to start?`;
     const contextDE = `
-        ${fetchedPersona.context}
+        ${fetchedPal.context}
         Stellentitel: ${jobTitle}
         Stellenbeschreibung: ${jobDescription}
         Vorname des Kandidaten: ${candidateFirstName}
@@ -246,7 +244,7 @@ export const getDynamicTavusConversationConfig = async (
           1. Was sind Ihre Erwartungen in Bezug auf das Gehalt für diese Position, und wann würden Sie bereit sein, anzufangen?
           2. Welche spezifischen Fähigkeiten oder Erfahrungen besitzen Sie, die Sie für diese Rolle als starke Kandidatin oder Kandidat halten?`;
     const contextAR = `
-        ${fetchedPersona.context}
+        ${fetchedPal.context}
         المسمى الوظيفي: ${jobTitle}
         الوصف الوظيفي: ${jobDescription}
         الاسم الأول للمرشح: ${candidateFirstName}
@@ -269,10 +267,12 @@ export const getDynamicTavusConversationConfig = async (
   };
 
   try {
+    const resolvedFaceId = faceId || fetchedPal.default_face_id || undefined;
+
     const payload: CreateConversationRequestPayload = {
       conversation_name: getConversationNameByLocale(),
-      // replica_id: fetchedPersona?.default_replica_id || replicaId,
-      persona_id: personaId,
+      pal_id: palId,
+      ...(resolvedFaceId ? { face_id: resolvedFaceId } : {}),
       callback_url: callbackUrl,
       conversational_context: getContextByLocale(),
       custom_greeting: getCustomGreetingByLocale(),
@@ -285,7 +285,7 @@ export const getDynamicTavusConversationConfig = async (
         apply_greenscreen: false,
         language:
           CONFIG.LOCALES.LANGUAGES.find(
-            (lang) => lang.CODE === sessionData.locale
+            (lang) => lang.CODE === sessionData.locale,
           )?.VARIANT || CONFIG.LOCALES.LANGUAGES[0].VARIANT,
       },
     };
@@ -325,12 +325,12 @@ export const getDynamicTavusConversationConfigByJob = async ({
       : CONFIG.PUBLIC_URL_SERVER_DEV
   }${END_POINTS.WEBHOOKS.TAVUS}`;
 
-  const { personaId } = interviewProcess.customTavusConfig ?? {
-    personaId: customTavusConfig?.personaId ?? "p400d3b0889e",
-    replicaId: customTavusConfig?.replicaId ?? "r9d30b0e55ac",
-  };
+  const jobConfig = interviewProcess.customTavusConfig;
+  const palId = jobConfig?.palId || customTavusConfig?.palId || "p400d3b0889e";
+  const faceId =
+    jobConfig?.faceId || customTavusConfig?.faceId || "r9d30b0e55ac";
 
-  const fetchedPersona = await fetchTavusPersonaById(personaId);
+  const fetchedPal = await fetchTavusPalById(palId);
 
   const getConversationNameByLocale = () => {
     const conversationNameEN = `Interview with ${candidateFirstName} for ${jobTitle}`;
@@ -353,9 +353,10 @@ export const getDynamicTavusConversationConfigByJob = async ({
   };
 
   const getCustomGreetingByLocale = () => {
-    const customGreetingEN = `Hello ${candidateFirstName}. Thank you for taking the time to interview for the ${jobTitle} position with us today. I'm ${fetchedPersona.persona_name}, an AI recruiter as ${company.name} , and I'll be guiding our conversation.`;
-    const customGreetingDE = `Hallo ${candidateFirstName}. Vielen Dank, dass Sie sich heute die Zeit für das Vorstellungsgespräch für die Position als ${jobTitle} bei uns nehmen. Ich bin ${fetchedPersona.persona_name}, ein KI-Recruiter als ${company.name}, und ich werde unser Gespräch leiten.`;
-    const customGreetingAR = `مرحباً ${candidateFirstName}. شكراً لك على تخصيص بعض الوقت اليوم لإجراء مقابلة معنا لشغل وظيفة ${jobTitle}. أنا ${fetchedPersona.persona_name}، مسؤول توظيف يعمل بالذكاء الاصطناعي في ${company.name}، وسأقوم بإدارة حديثنا.`;
+    const palDisplayName = fetchedPal.pal_name ?? "AI Recruiter";
+    const customGreetingEN = `Hello ${candidateFirstName}. Thank you for taking the time to interview for the ${jobTitle} position with us today. I'm ${palDisplayName}, an AI recruiter as ${company.name} , and I'll be guiding our conversation.`;
+    const customGreetingDE = `Hallo ${candidateFirstName}. Vielen Dank, dass Sie sich heute die Zeit für das Vorstellungsgespräch für die Position als ${jobTitle} bei uns nehmen. Ich bin ${palDisplayName}, ein KI-Recruiter als ${company.name}, und ich werde unser Gespräch leiten.`;
+    const customGreetingAR = `مرحباً ${candidateFirstName}. شكراً لك على تخصيص بعض الوقت اليوم لإجراء مقابلة معنا لشغل وظيفة ${jobTitle}. أنا ${palDisplayName}، مسؤول توظيف يعمل بالذكاء الاصطناعي في ${company.name}، وسأقوم بإدارة حديثنا.`;
 
     switch (interviewLanguage) {
       case SupportedLanguages.en:
@@ -374,7 +375,7 @@ export const getDynamicTavusConversationConfigByJob = async ({
 
   const getContextByLocale = () => {
     const contextEN = `
-        ${fetchedPersona.context}
+        ${fetchedPal.context}
         Company Name: ${company.name}
         Company Information: ${company.description}
         Job title: ${jobTitle}
@@ -383,7 +384,7 @@ export const getDynamicTavusConversationConfigByJob = async ({
         Transcript: ${interviewProcess.transcript}
         Candidate First Name: ${candidateFirstName}`;
     const contextDE = `
-        ${fetchedPersona.context}
+        ${fetchedPal.context}
         Name der Firma: ${company.name}
         Informationen zum Unternehmen: ${company.description}
         Stellentitel: ${jobTitle}
@@ -392,7 +393,7 @@ export const getDynamicTavusConversationConfigByJob = async ({
         Transkript: ${interviewProcess.transcript}
         Vorname des Kandidaten: ${candidateFirstName}`;
     const contextAR = `
-        ${fetchedPersona.context}
+        ${fetchedPal.context}
         اسم الشركة: ${company.name}
         معلومات عن الشركة: ${company.description}
         المسمى الوظيفي: ${jobTitle}
@@ -417,10 +418,12 @@ export const getDynamicTavusConversationConfigByJob = async ({
   };
 
   try {
+    const resolvedFaceId = faceId || fetchedPal.default_face_id || undefined;
+
     const payload: CreateConversationRequestPayload = {
       conversation_name: getConversationNameByLocale(),
-      // replica_id: fetchedPersona?.default_replica_id || replicaId,
-      persona_id: fetchedPersona.persona_id,
+      pal_id: fetchedPal.pal_id,
+      ...(resolvedFaceId ? { face_id: resolvedFaceId } : {}),
       callback_url: callbackUrl,
       conversational_context: getContextByLocale(),
       custom_greeting: getCustomGreetingByLocale(),
@@ -433,7 +436,7 @@ export const getDynamicTavusConversationConfigByJob = async ({
         apply_greenscreen: false,
         language:
           CONFIG.LOCALES.LANGUAGES.find(
-            (lang) => lang.CODE === interviewLanguage
+            (lang) => lang.CODE === interviewLanguage,
           )?.VARIANT || CONFIG.LOCALES.LANGUAGES[0].VARIANT,
       },
     };

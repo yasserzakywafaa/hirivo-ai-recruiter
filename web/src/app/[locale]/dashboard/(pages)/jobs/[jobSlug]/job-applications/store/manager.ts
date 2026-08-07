@@ -61,7 +61,7 @@ export const useDashboardJobApplicationsManager = (
 
   const setUp = async (job: Job): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
     if (!job._id) {
       throw new Error("❌ Job ID is required!");
@@ -165,7 +165,7 @@ export const useDashboardJobApplicationsManager = (
     pageSize: number
   ): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
     if (!store.state.job?._id) {
       throw new Error("❌ Job ID is required!");
@@ -190,7 +190,7 @@ export const useDashboardJobApplicationsManager = (
     jobApplicationId: string
   ): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
     if (!store.state.job?._id) {
       throw new Error("❌ Job ID is required!");
@@ -268,7 +268,7 @@ export const useDashboardJobApplicationsManager = (
     filterType: JobApplicationFilterType
   ): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
     if (!store.state.job?._id) {
       throw new Error("❌ Job ID is required!");

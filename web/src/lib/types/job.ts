@@ -32,10 +32,10 @@ export interface JobParams {
 }
 
 export interface CustomTavusConfig {
-  replicaName?: string;
-  personaName?: string;
-  replicaId: string;
-  personaId: string;
+  faceName?: string;
+  palName?: string;
+  faceId: string;
+  palId: string;
   useDynamicConfig?: boolean;
 }
 

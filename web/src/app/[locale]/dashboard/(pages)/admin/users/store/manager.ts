@@ -37,7 +37,7 @@ export const useDashboardAdminUsersManager = (
 
   const setUp = async (): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {
@@ -86,7 +86,7 @@ export const useDashboardAdminUsersManager = (
     pageSize: number
   ): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {
@@ -101,7 +101,7 @@ export const useDashboardAdminUsersManager = (
 
   const handleBlockUser = async (userId: string): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {
@@ -128,7 +128,7 @@ export const useDashboardAdminUsersManager = (
 
   const handleUnblockUser = async (userId: string): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {
@@ -155,7 +155,7 @@ export const useDashboardAdminUsersManager = (
 
   const handleDeleteUser = async (userId: string): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {

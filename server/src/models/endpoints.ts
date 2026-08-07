@@ -7,15 +7,14 @@ const END_POINTS = {
   INTERVIEW: {
     TAVUS_API: {
       API_BASE_URL: "https://tavusapi.com/v2/",
-      GET_ALL_REPLICAS: "https://tavusapi.com/v2/replicas",
-      GET_ALL_PERSONAS: "https://tavusapi.com/v2/personas",
+      GET_ALL_FACES: "https://tavusapi.com/v2/faces",
+      GET_ALL_PALS: "https://tavusapi.com/v2/pals",
       CREATE_CONVERSATION: "https://tavusapi.com/v2/conversations",
       END_CONVERSATION: (conversationId: string) =>
         `https://tavusapi.com/v2/conversations/${conversationId}/end`,
-      GET_PERSONA_BY_ID: (personaId: string) =>
-        `https://tavusapi.com/v2/personas/${personaId}`,
-      GET_REPLICA_BY_ID: (replicaId: string) =>
-        `https://tavusapi.com/v2/replicas/${replicaId}`,
+      GET_PAL_BY_ID: (palId: string) => `https://tavusapi.com/v2/pals/${palId}`,
+      GET_FACE_BY_ID: (faceId: string) =>
+        `https://tavusapi.com/v2/faces/${faceId}`,
       GET_CONVERSATION_BY_ID: (conversationId: string) =>
         `https://tavusapi.com/v2/conversations/${conversationId}?verbose=true`,
       GET_ALL_CONVERSATIONS: "https://tavusapi.com/v2/conversations",
@@ -43,10 +42,10 @@ const END_POINTS = {
       GET_ALL_PUBLIC_INTERVIEWS: "/api/v1/interviews/public",
       GET_INTERVIEWS_BY_COMPANY_ID: (companyId: string) =>
         `/api/v1/interviews/company/${companyId}`,
-      GET_INTERVIEW_WITH_DETAILS_BY_ID: (interviewId: string) =>
-        `/api/v1/interviews/${interviewId}`,
       GET_INTERVIEW_BY_ID: (interviewId: string) =>
         `/api/v1/interviews/${interviewId}`,
+      GET_INTERVIEW_WITH_DETAILS_BY_ID: (interviewId: string) =>
+        `/api/v1/interviews/${interviewId}/details`,
       GET_CONVERSATION_TRANSCRIPT: (transcriptId: string) =>
         `/api/v1/interviews/transcript/${transcriptId}`,
       GET_CONVERSATION_EVALUATION: (evaluationId: string) =>

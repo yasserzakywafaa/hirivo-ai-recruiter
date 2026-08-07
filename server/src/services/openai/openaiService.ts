@@ -59,6 +59,7 @@ export const getOpenAIFileTextExtraction = async ({
 }: GetOpenAIFileExtractionArgs): Promise<string> => {
   const openai = new OpenAI({
     apiKey: CONFIG.OPENAI_API_KEY,
+    baseURL: CONFIG.OPENAI_BASE_URL,
   });
 
   console.log("🤖 Uploading file to OpenAI for text extraction...");
@@ -124,7 +125,7 @@ export const getOpenAIFileTextExtraction = async ({
     throw new Error(
       `OpenAI File API failed: ${
         error instanceof Error ? error.message : "Unknown error"
-      }`
+      }`,
     );
   }
 };

@@ -116,57 +116,56 @@ const APP_CONSTANTS = {
     process.env.NEXT_PUBLIC_ENV === "local"
       ? `http://localhost:${process.env.NEXT_PUBLIC_PORT}`
       : process.env.NEXT_PUBLIC_ENV === "development"
-      ? process.env.NEXT_PUBLIC_DEV_MAIN_URL || ""
-      : process.env.NEXT_PUBLIC_PROD_MAIN_URL || "",
+        ? process.env.NEXT_PUBLIC_DEV_MAIN_URL || ""
+        : process.env.NEXT_PUBLIC_PROD_MAIN_URL || "",
 
   // App URL (Dashboard)
   APP_URL:
     process.env.NEXT_PUBLIC_ENV === "local"
       ? `http://localhost:${process.env.NEXT_PUBLIC_PORT}`
       : process.env.NEXT_PUBLIC_ENV === "development"
-      ? process.env.NEXT_PUBLIC_DEV_APP_URL || ""
-      : process.env.NEXT_PUBLIC_PROD_APP_URL || "",
+        ? process.env.NEXT_PUBLIC_DEV_APP_URL || ""
+        : process.env.NEXT_PUBLIC_PROD_APP_URL || "",
 
-  // Tavus Config
-  TAVUS_PERSONA: {
-    TEST: process.env["NEXT_PUBLIC_TAVUS_PERSONA_ID_EN"],
-    PERSONA_ID_BY_LANGUAGE: (language: SupportedLanguages) => {
+  // Tavus Config (PAL = behavior, Face = visual avatar)
+  TAVUS_PAL: {
+    TEST: process.env["NEXT_PUBLIC_TAVUS_PAL_ID_EN"],
+    PAL_ID_BY_LANGUAGE: (language: SupportedLanguages) => {
       switch (language) {
         case SupportedLanguages.en:
-          return process.env["NEXT_PUBLIC_TAVUS_PERSONA_ID_EN"];
+          return process.env["NEXT_PUBLIC_TAVUS_PAL_ID_EN"];
 
         case SupportedLanguages.de:
-          return process.env["NEXT_PUBLIC_TAVUS_PERSONA_ID_DE"];
+          return process.env["NEXT_PUBLIC_TAVUS_PAL_ID_DE"];
 
         case SupportedLanguages.ar:
-          return process.env["NEXT_PUBLIC_TAVUS_PERSONA_ID_AR"];
+          return process.env["NEXT_PUBLIC_TAVUS_PAL_ID_AR"];
 
         default:
-          return process.env["NEXT_PUBLIC_TAVUS_PERSONA_ID_EN"];
+          return process.env["NEXT_PUBLIC_TAVUS_PAL_ID_EN"];
       }
     },
-    PERSONA_ID_BY_LOCALE: (locale: LocaleCodeEnum) => {
+    PAL_ID_BY_LOCALE: (locale: LocaleCodeEnum) => {
       switch (locale) {
         case LocaleCodeEnum.ENGLISH:
-          return process.env["NEXT_PUBLIC_TAVUS_PERSONA_ID_EN"];
+          return process.env["NEXT_PUBLIC_TAVUS_PAL_ID_EN"];
 
         case LocaleCodeEnum.GERMAN:
-          return process.env["NEXT_PUBLIC_TAVUS_PERSONA_ID_DE"];
+          return process.env["NEXT_PUBLIC_TAVUS_PAL_ID_DE"];
 
         case LocaleCodeEnum.ARABIC:
-          return process.env["NEXT_PUBLIC_TAVUS_PERSONA_ID_AR"];
+          return process.env["NEXT_PUBLIC_TAVUS_PAL_ID_AR"];
 
         default:
-          return process.env["NEXT_PUBLIC_TAVUS_PERSONA_ID_EN"];
+          return process.env["NEXT_PUBLIC_TAVUS_PAL_ID_EN"];
       }
     },
-    REPLICA_ID: process.env.NEXT_PUBLIC_TAVUS_REPLICA_ID,
+    FACE_ID: process.env.NEXT_PUBLIC_TAVUS_FACE_ID,
     USE_DYNAMIC_CONFIG:
       process.env.NEXT_PUBLIC_TAVUS_USE_DYNAMIC_CONFIG === "true",
   },
   CONTACT: {
-    BOOK_DISCOVERY_CALL_IFRAME_LINK:
-      "https://calendly.com/hirivo-demo/30min",
+    BOOK_DISCOVERY_CALL_IFRAME_LINK: "https://calendly.com/hirivo-demo/30min",
   },
 };
 

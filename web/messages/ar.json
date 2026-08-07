@@ -1,10 +1,10 @@
 {
   "COMPANY_NAME": "Hirivo",
-  "APP_NAME": "المُوظِّف الذكي | Hirivo",
+  "APP_NAME": "Hirivo",
   "META_DATA": {
-    "TITLE": "AI Recruiter - منصة ذكية لمقابلات الفيديو وأداة فحص الذكاء الاصطناعي",
-    "DESCRIPTION": "المُوظِّف الذكي هو منصة متقدمة تستخدم الذكاء الاصطناعي لتبسيط وتحسين عملية التوظيف. يقوم بأتمتة مهام مثل البحث عن المرشحين، والفرز، والتقييمات الأولية، لمساعدتك في العثور على أفضل المواهب بسرعة.",
-    "KEYWORDS": "Hirivo, المُوظِّف الذكي, فرز المتقدمين, ذكاء اصطناعي, أداة التوظيف"
+    "TITLE": "Hirivo — المُوظِّف الذكي لمقابلات الفيديو وفحص المرشحين",
+    "DESCRIPTION": "Hirivo منصة توظيف بالذكاء الاصطناعي تُجري مقابلات فيديو ذكية وتفحص المرشحين تلقائياً — لتوظيف أفضل المواهب بسرعة وبتحيز أقل.",
+    "KEYWORDS": "Hirivo, المُوظِّف الذكي, مقابلات فيديو, فحص المرشحين, توظيف بالذكاء الاصطناعي"
   },
   "COMMON": {
     "YES": "نعم",
@@ -44,12 +44,12 @@
   },
   "AUTH": {
     "LOGIN_META_DATA": {
-      "TITLE": "تسجيل الدخول | المُوظِّف الذكي | Hirivo",
+      "TITLE": "تسجيل الدخول",
       "DESCRIPTION": "تسجيل الدخول للوصول إلى لوحة التحكم وبدء استخدام المُوظِّف الذكي.",
       "KEYWORDS": "تسجيل الدخول, حساب, Hirivo, المُوظِّف الذكي"
     },
     "REGISTER_META_DATA": {
-      "TITLE": "تسجيل | المُوظِّف الذكي | Hirivo",
+      "TITLE": "تسجيل",
       "DESCRIPTION": "تسجيل, لإنشاء حساب وبدء استخدام المُوظِّف الذكي.",
       "KEYWORDS": "تسجيل, حساب, Hirivo, المُوظِّف الذكي"
     },
@@ -276,7 +276,7 @@
   "BOOK_DISCOVERY_CALL": {
     "TITLE": "احجز مكالمة استكشافية",
     "META_DATA": {
-      "TITLE": "احجز مكالمة استكشافية | Hirivo",
+      "TITLE": "احجز مكالمة استكشافية",
       "DESCRIPTION": "احجز مكالمة استكشافية مع فريق الخبراء لدينا لمعرفة المزيد عن المنتج وكيف يمكنه مساعدتك.",
       "KEYWORDS": "احجز مكالمة استكشافية, AI Recruiter, Hirivo"
     },
@@ -407,7 +407,7 @@
   "DEMO": {
     "TITLE": "عرض المُوظِّف الذكي",
     "META_DATA": {
-      "TITLE": "عرض المُوظِّف الذكي | Hirivo",
+      "TITLE": "عرض المُوظِّف الذكي",
       "DESCRIPTION": "عرض المُوظِّف الذكي للتجربة والتقييم.",
       "KEYWORDS": "عرض المُوظِّف الذكي, AI Recruiter, Hirivo"
     },
@@ -1372,18 +1372,18 @@
       "TITLE": "الأسعار",
       "SUBTITLE": "الأسعار البسيطة والشفافة",
       "META_DATA": {
-        "TITLE": "أسعار وخطط اشتراك منصة التوظيف بالذكاء الاصطناعي | AI Recruiter",
-        "DESCRIPTION": "استكشف خطط الاشتراك لمنصة التوظيف AI Recruiter - تمتع بمقابلات فيديو آلية، وفحص السير الذاتية، وتحليلات المرشحين، وأدوات توظيف ذكية قابلة للتطوير",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "TITLE": "أسعار وخطط اشتراك منصة التوظيف بالذكاء الاصطناعي",
+        "DESCRIPTION": "استكشف خطط الاشتراك لمنصة التوظيف Hirivo - تمتع بمقابلات فيديو آلية، وفحص السير الذاتية، وتحليلات المرشحين، وأدوات توظيف ذكية قابلة للتطوير",
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       }
     },
     "PRODUCT": {
       "TITLE": "وكيل ذكي يشبه الإنسان",
       "SUBTITLE": "وكيل ذكي يشبه الإنسان يتفاعل بطريقة ذكية وطبيعية.",
       "META_DATA": {
-        "TITLE": "أدوات توظيف مدعومة بالذكاء الاصطناعي ومنصة لمقابلات الفيديو | AI Recruiter",
-        "DESCRIPTION": "أطلق العنان لإمكانياتك في التوظيف مع أدوات الفرز الذكية من AI Recruiter، وتصفية السير الذاتية، ومقابلات الفيديو الافتراضية - جميعها مدمجة مع نظام تتبع المتقدمين الحالي لديك",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "TITLE": "أدوات توظيف مدعومة بالذكاء الاصطناعي ومنصة لمقابلات الفيديو",
+        "DESCRIPTION": "أطلق العنان لإمكانياتك في التوظيف مع أدوات الفرز الذكية من Hirivo، وتصفية السير الذاتية، ومقابلات الفيديو الافتراضية - جميعها مدمجة مع نظام تتبع المتقدمين الحالي لديك",
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       },
       "START_A_FREE_TRIAL": "ابدأ حاسبة التوظيف المجانية",
       "BOOK_DISCOVERY_CALL": "احجز مقابلة تحديد المواهب",
@@ -1444,35 +1444,35 @@
     "BLOGS": {
       "TITLE": "المدونات",
       "META_DATA": {
-        "TITLE": "مدونة رؤى التوظيف بالذكاء الاصطناعي وأتمتة التوظيف | AI Recruiter",
-        "DESCRIPTION": "Eاستكشف مدونة AI Recruiter للاطلاع على مقالات الخبراء حول الذكاء الاصطناعي في التوظيف، ومقابلات الفيديو، والتوظيف التنبؤي، وابتكارات تكنولوجيا الموارد البشرية التي تُشكل مستقبل استقطاب المواهب.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "TITLE": "مدونة رؤى التوظيف بالذكاء الاصطناعي وأتمتة التوظيف",
+        "DESCRIPTION": "Eاستكشف مدونة Hirivo للاطلاع على مقالات الخبراء حول الذكاء الاصطناعي في التوظيف، ومقابلات الفيديو، والتوظيف التنبؤي، وابتكارات تكنولوجيا الموارد البشرية التي تُشكل مستقبل استقطاب المواهب.",
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       }
     },
     "PRIVACY_POLICY": {
       "TITLE": "سياسة الخصوصية",
       "SUBTITLE": "سياسة الخصوصية",
       "META_DATA": {
-        "TITLE": "حقوقك في الخصوصية واستخدام البيانات | AI Recruiter",
+        "TITLE": "حقوقك في الخصوصية واستخدام البيانات",
         "DESCRIPTION": "يوضح بيان الخصوصية لدينا تعاملنا الدقيق مع بياناتك، بدءًا من جمعها ووصولًا إلى حمايتها، بما يضمن الثقة والوضوح وتوفير إجراءات حماية قوية لجميع المستخدمين",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       }
     },
     "TERMS_AND_CONDITIONS": {
       "TITLE": "الشروط والأحكام",
       "SUBTITLE": "الشروط والأحكام",
       "META_DATA": {
-        "TITLE": "الشروط والأحكام | Hirivo",
+        "TITLE": "الشروط والأحكام",
         "DESCRIPTION": "استكشف الشروط والأحكام لدينا واعرف كيف نحمي بياناتك.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       }
     },
     "IMPRINT": {
       "TITLE": "البيانات القانونية",
       "META_DATA": {
-        "TITLE": "البيانات القانونية | Hirivo",
+        "TITLE": "البيانات القانونية",
         "DESCRIPTION": "استكشف البيانات القانونية لدينا واعرف كيف نحمي بياناتك.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       },
       "INFORMATION": {
         "TITLE": "معلومات وفقًا للمادة 5 من قانون TMG"
@@ -1505,7 +1505,7 @@
       "META_DATA": {
         "TITLE": "التوظيف المدعوم بالذكاء الاصطناعي: مستقبل اكتساب المواهب",
         "DESCRIPTION": "اكتشف كيف يغير الذكاء الاصطناعي طريقة العثور على المواهب وفحصها وتوظيفها. اختبر توظيفاً أسرع وأكثر كفاءة وخالياً من التحيز.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       },
       "HERO": {
         "TITLE": "التوظيف المدعوم بالذكاء الاصطناعي: مستقبل اكتساب المواهب",
@@ -1555,7 +1555,7 @@
       "META_DATA": {
         "TITLE": "مساعد التوظيف الذكي: الجيل القادم من اكتساب المواهب",
         "DESCRIPTION": "اكتشف كيف يغير الذكاء الاصطناعي طريقة العثور على المواهب وفحصها وتوظيفها. اختبر توظيفاً أسرع وأكثر كفاءة وخالياً من التحيز.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       },
       "HERO": {
         "TITLE": "مساعد التوظيف الذكي: ثورة في اكتساب المواهب",

@@ -54,10 +54,10 @@ const useJobFormStaticOptions = () => {
   ];
 
   const customTavusConfig = {
-    replicaId: "rc2146c13e81",
-    replicaName: "Olivia",
-    personaId: "pe13ed370726",
-    personaName: "AI_Interviewer",
+    faceId: "rc2146c13e81",
+    faceName: "Olivia",
+    palId: "pe13ed370726",
+    palName: "AI_Interviewer",
     useDynamicConfig: true,
   };
 

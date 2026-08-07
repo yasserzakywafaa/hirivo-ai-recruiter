@@ -2,9 +2,9 @@
   "COMPANY_NAME": "Hirivo",
   "APP_NAME": "Hirivo",
   "META_DATA": {
-    "TITLE": "AI Recruiter - Intelligente Video-Interview-Plattform und KI-Screening-Tool",
-    "DESCRIPTION": "AI Recruiter bietet eine intelligente Videointerview-Plattform und ein KI-Screening-Tool, um die Kandidatenbewertung zu optimieren, Voreingenommenheit zu reduzieren und Top-Talente schneller einzustellen.",
-    "KEYWORDS": "Hirivo, AI Recruiter, Bewerber-Screening, AI-Recruiter, Recruiting-Tool"
+    "TITLE": "Hirivo — KI-Recruiter für Videointerviews & Bewerber-Screening",
+    "DESCRIPTION": "Hirivo ist ein KI-Recruiter, der intelligente Videointerviews führt und Kandidaten automatisch screent — damit dein Team Top-Talente schneller und mit weniger Bias einstellt.",
+    "KEYWORDS": "Hirivo, KI-Recruiter, Videointerview-Plattform, Bewerber-Screening, KI-Recruiting, Recruiting-Automatisierung"
   },
   "COMMON": {
     "YES": "Ja",
@@ -44,14 +44,14 @@
   },
   "AUTH": {
     "LOGIN_META_DATA": {
-      "TITLE": "Login | Hirivo",
-      "DESCRIPTION": "Melde dich an, um dein Dashboard zu nutzen und AI Recruiter zu starten.",
-      "KEYWORDS": "Login, Konto, Hirivo, AI Recruiter"
+      "TITLE": "Login",
+      "DESCRIPTION": "Melde dich bei Hirivo an, um dein Dashboard zu nutzen und KI-gestütztes Recruiting zu starten.",
+      "KEYWORDS": "Login, Konto, Hirivo, KI-Recruiter"
     },
     "REGISTER_META_DATA": {
-      "TITLE": "Registrieren | Hirivo",
-      "DESCRIPTION": "Registrieren, um ein Konto zu erstellen und AI Recruiter zu nutzen.",
-      "KEYWORDS": "Registrieren, Konto, Hirivo, AI Recruiter"
+      "TITLE": "Registrieren",
+      "DESCRIPTION": "Erstelle dein Hirivo-Konto und starte mit KI-Videointerviews das Screening von Kandidaten.",
+      "KEYWORDS": "Registrieren, Konto, Hirivo, KI-Recruiter"
     },
     "LOGIN_FORM": {
       "HEADER": "Anmelden",
@@ -276,9 +276,9 @@
   "BOOK_DISCOVERY_CALL": {
     "TITLE": "Gespräch vereinbaren",
     "META_DATA": {
-      "TITLE": "Gespräch vereinbaren | Hirivo",
-      "DESCRIPTION": "Buche ein Gespräch mit unserem Expertenteam, um mehr über unsere Produkte und unsere Dienstleistungen zu erfahren.",
-      "KEYWORDS": "Gespräch vereinbaren, AI Recruiter, Hirivo"
+      "TITLE": "Gespräch vereinbaren",
+      "DESCRIPTION": "Vereinbare ein Gespräch mit Hirivo und erfahre, wie KI-Videointerviews dein Hiring beschleunigen.",
+      "KEYWORDS": "Gespräch vereinbaren, Hirivo, KI-Recruiter"
     },
     "SUB_TITLE": "Unser Expertenteam gibt dir eine persönliche Produktvorstellung, hilft dir, den besten Plan für dein Unternehmen zu finden, und informiert dich ausführlich über die Preise.",
     "FEATURES": {
@@ -405,11 +405,11 @@
     }
   },
   "DEMO": {
-    "TITLE": "AI Recruiter Demo",
+    "TITLE": "Hirivo Demo",
     "META_DATA": {
-      "TITLE": "AI Recruiter Demo | Hirivo",
-      "DESCRIPTION": "Demo - Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with AI Recruiter.",
-      "KEYWORDS": "AI Recruiter Demo, AI Recruiter, Hirivo"
+      "TITLE": "Live-Demo",
+      "DESCRIPTION": "Probiere Hirivo live aus — führe ein KI-Videointerview durch und sieh, wie Kandidaten automatisch gescreent werden.",
+      "KEYWORDS": "Hirivo Demo, KI-Videointerview, Bewerber-Screening"
     },
     "STEPS": {
       "JOB_DETAILS": {
@@ -1365,18 +1365,18 @@
       "TITLE": "Preise",
       "SUBTITLE": "Einfach und Transparente Preise",
       "META_DATA": {
-        "TITLE": "Preise und Abonnements der KI-Personalbeschaffungsplattform | AI Recruiter",
-        "DESCRIPTION": "Entdecken Sie die Abonnements der Personalbeschaffungsplattform von AI Recruiter - mit Zugriff auf automatisierte Videointerviews, Lebenslauf-Screening, Kandidatenanalysen und skalierbare KI-Personalbeschaffungstools",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "TITLE": "Preise und Abonnements der KI-Recruiting-Plattform",
+        "DESCRIPTION": "Entdecke die Abonnements von Hirivo — automatisierte Videointerviews, Lebenslauf-Screening, Kandidatenanalysen und skalierbare KI-Recruiting-Tools.",
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       }
     },
     "PRODUCT": {
       "TITLE": "Ein KI-Agent, der menschlich ist",
       "SUBTITLE": "Ein menschlicher KI-Agent, der intelligent und natürlich interagiert.",
       "META_DATA": {
-        "TITLE": "KI-gestützte Einstellungstools und Videointerview-Plattform | AI Recruiter",
-        "DESCRIPTION": "Entfesseln Sie Ihr Einstellungspotenzial mit den intelligenten Screening-Tools, Lebenslauffiltern und virtuellen Videointerviews von AI Recruiter – alles integriert in Ihr bestehendes ATS.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "TITLE": "KI-gestützte Einstellungstools und Videointerview-Plattform",
+        "DESCRIPTION": "Entfalte dein Einstellungspotenzial mit den intelligenten Screening-Tools, Lebenslauffiltern und virtuellen Videointerviews von Hirivo — integriert in dein bestehendes ATS.",
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       },
       "START_A_FREE_TRIAL": "Starte eine kostenlose Testphase",
       "BOOK_DISCOVERY_CALL": "Buche eine Discovery Call",
@@ -1437,35 +1437,35 @@
     "BLOGS": {
       "TITLE": "Blogs",
       "META_DATA": {
-        "TITLE": "Blog zu KI-Einblicken in die Personalbeschaffung und Automatisierung der Personalbeschaffung | AI Recruiter",
+        "TITLE": "Blog zu KI-Einblicken in die Personalbeschaffung und Automatisierung der Personalbeschaffung",
         "DESCRIPTION": "Entdecken Sie den Blog von KI-Recruiter mit Expertenartikeln zu KI in der Personalbeschaffung, Videointerviews, Predictive Hiring und HR-Tech-Innovationen, die die Zukunft der Talentakquise prägen.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       }
     },
     "PRIVACY_POLICY": {
       "TITLE": "Datenschutzrichtlinie",
       "SUBTITLE": "Datenschutzrichtlinie",
       "META_DATA": {
-        "TITLE": "Ihre Datenschutzrechte und Datennutzung | AI Recruiter",
+        "TITLE": "Deine Datenschutzrechte und Datennutzung",
         "DESCRIPTION": "Unsere Datenschutzerklärung erläutert unseren sorgfältigen Umgang mit Ihren Daten, von der Erhebung bis zum Schutz. Wir gewährleisten Vertrauen, Klarheit und strenge Sicherheitsvorkehrungen für alle Nutzer.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       }
     },
     "TERMS_AND_CONDITIONS": {
       "TITLE": "Allgemeine Geschäftsbedingungen",
       "SUBTITLE": "Allgemeine Geschäftsbedingungen",
       "META_DATA": {
-        "TITLE": "Allgemeine Geschäftsbedingungen | Hirivo",
+        "TITLE": "Allgemeine Geschäftsbedingungen",
         "DESCRIPTION": "Entdecken Sie unsere allgemeinen Geschäftsbedingungen und sehen Sie, wie wir Ihre Daten schützen.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       }
     },
     "IMPRINT": {
       "TITLE": "Impressum",
       "META_DATA": {
-        "TITLE": "Impressum | Hirivo",
+        "TITLE": "Impressum",
         "DESCRIPTION": "Entdecken Sie unser Impressum und sehen Sie, wie wir Ihre Daten schützen.",
-        "KEYWORDS": "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
+        "KEYWORDS": "Hirivo, ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology"
       },
       "INFORMATION": {
         "TITLE": "Angaben gemäß § 5 TMG"
@@ -1546,9 +1546,9 @@
     },
     "AI_RECRUITER": {
       "META_DATA": {
-        "TITLE": "AI Recruiter: Die Zukunft der Talentgewinnung",
+        "TITLE": "Die Zukunft der Talentgewinnung",
         "DESCRIPTION": "Entdecken Sie, wie KI-gestützte Rekrutierung die Art und Weise revolutioniert, wie Unternehmen Top-Talente finden, screenen und einstellen. Erleben Sie schnellere, effizientere und vorurteilsfreie Rekrutierung.",
-        "KEYWORDS": "AI Recruiter, KI-gestützte Rekrutierung, KI-gestützte Einstellung, KI-gestützte Talentgewinnung, KI-gestützte Talentauswahl"
+        "KEYWORDS": "Hirivo, AI Recruiter, KI-gestützte Rekrutierung, KI-gestützte Einstellung, KI-gestützte Talentgewinnung, KI-gestützte Talentauswahl"
       },
       "HERO": {
         "TITLE": "KI-Recruiter: Revolutionierung der Talentakquise",

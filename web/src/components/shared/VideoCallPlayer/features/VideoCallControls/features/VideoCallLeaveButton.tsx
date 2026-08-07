@@ -5,16 +5,22 @@ import useDeviceSize from "@/src/lib/hooks/useDeviceSize";
 
 interface VideoCallLeaveButtonProps {
   callRef: React.RefObject<DailyCall | undefined>;
-  handleEndConversation?: () => void;
+  handleEndConversation?: () => void | Promise<void>;
 }
 
 const VideoCallLeaveButton = (props: VideoCallLeaveButtonProps) => {
   const { handleEndConversation } = props;
   const { isMobile, isTablet } = useDeviceSize();
 
-  const handleEndConversationClick = () => {
+  const handleEndConversationClick = async () => {
+    try {
+      await props.callRef.current?.leave();
+    } catch {
+      // Meeting may already have ended.
+    }
+
     if (handleEndConversation) {
-      handleEndConversation();
+      await handleEndConversation();
     }
   };
 

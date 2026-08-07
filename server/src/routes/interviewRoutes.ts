@@ -65,13 +65,13 @@ interviewRouter.get(
 );
 
 interviewRouter.get(
-  END_POINTS.INTERVIEW.RESULTS.GET_INTERVIEW_WITH_DETAILS_BY_ID(":interviewId"),
-  InterviewController.getInterviewWithDetailsById
+  END_POINTS.INTERVIEW.RESULTS.GET_INTERVIEW_BY_ID(":interviewId"),
+  InterviewController.getInterviewById
 );
 
 interviewRouter.get(
-  END_POINTS.INTERVIEW.RESULTS.GET_INTERVIEW_BY_ID(":interviewId"),
-  InterviewController.getInterviewById
+  END_POINTS.INTERVIEW.RESULTS.GET_INTERVIEW_WITH_DETAILS_BY_ID(":interviewId"),
+  InterviewController.getInterviewWithDetailsById
 );
 
 interviewRouter.get(

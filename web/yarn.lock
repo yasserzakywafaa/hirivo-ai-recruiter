@@ -1267,10 +1267,10 @@
   resolved "https://registry.yarnpkg.com/@csstools/normalize.css/-/normalize.css-10.1.0.tgz#f0950bba18819512d42f7197e56c518aa491cf18"
   integrity sha512-ij4wRiunFfaJxjB0BdrYHIH8FxBJpOwNPhhAcunlmPdXudL1WQV1qoP9un6JsEBAgQH+7UXyyjh0g7jTxXK6tg==
 
-"@daily-co/daily-js@^0.80.0":
-  version "0.80.0"
-  resolved "https://registry.yarnpkg.com/@daily-co/daily-js/-/daily-js-0.80.0.tgz#e9df588f7252b3894322352111f63600ee0715e6"
-  integrity sha512-zG2NBbKbHfm56P0lg4ddC94vBtn5AQKcgvbYrO5+ohNWPSolMqlJiYxQC9uhOHfFYRhH4ELKQ6NHqGatX9VD7A==
+"@daily-co/daily-js@^0.91.0":
+  version "0.91.0"
+  resolved "https://registry.yarnpkg.com/@daily-co/daily-js/-/daily-js-0.91.0.tgz#1cfb2dd57486426114d947488391ef44ce9205af"
+  integrity sha512-f/f1qBQhDSvMgucfBUNfV1CHYRItQuRcESzkY/wcYLgKtBi/X6bnwvTeKcHORVdb82J/jnIS553cR3gfxC8uCg==
   dependencies:
     "@babel/runtime" "^7.12.5"
     "@sentry/browser" "^8.33.1"

@@ -156,12 +156,12 @@ const InterviewPageContent = ({
             "",
         },
         customTavusConfig: {
-          personaId: APP_CONSTANTS.TAVUS_PERSONA.PERSONA_ID_BY_LANGUAGE(
+          palId: APP_CONSTANTS.TAVUS_PAL.PAL_ID_BY_LANGUAGE(
             jobApplicationData?.job.jobParams.interviewProcess
               .interviewLanguage || SupportedLanguages.en
           ),
-          replicaId: APP_CONSTANTS.TAVUS_PERSONA.REPLICA_ID,
-          useDynamicConfig: APP_CONSTANTS.TAVUS_PERSONA.USE_DYNAMIC_CONFIG,
+          faceId: APP_CONSTANTS.TAVUS_PAL.FACE_ID,
+          useDynamicConfig: APP_CONSTANTS.TAVUS_PAL.USE_DYNAMIC_CONFIG,
         } as CustomTavusConfig,
         locale: locale as LocaleCodeEnum,
       };

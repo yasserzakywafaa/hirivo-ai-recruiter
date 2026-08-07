@@ -118,13 +118,13 @@ export const useDemoManager = (store: DemoStore): DemoManager => {
       jobDetails: store.state.jobDetails,
       candidateInfo: candidateInfoState,
       candidateRelevancy: store.state.candidateRelevancy,
-      // dynamic persona
+      // dynamic PAL
       customTavusConfig: {
-        personaId: APP_CONSTANTS.TAVUS_PERSONA.PERSONA_ID_BY_LOCALE(
+        palId: APP_CONSTANTS.TAVUS_PAL.PAL_ID_BY_LOCALE(
           locale as LocaleCodeEnum
         ),
-        // replicaId: APP_CONSTANTS.TAVUS_PERSONA.REPLICA_ID,
-        useDynamicConfig: APP_CONSTANTS.TAVUS_PERSONA.USE_DYNAMIC_CONFIG,
+        faceId: APP_CONSTANTS.TAVUS_PAL.FACE_ID,
+        useDynamicConfig: APP_CONSTANTS.TAVUS_PAL.USE_DYNAMIC_CONFIG,
       } as CustomTavusConfig,
       locale: locale as LocaleCodeEnum,
     };
@@ -143,6 +143,8 @@ export const useDemoManager = (store: DemoStore): DemoManager => {
         END_POINTS.INTERVIEW.CANDIDATE.PARSE_INFO,
         bodyPayload,
         {
+          // PDF parse + OpenAI relevancy often exceeds the default 10s axios timeout
+          timeout: 90000,
           headers: {
             "Content-Type": "multipart/form-data",
             "X-Custom-Header": new Date().toISOString(),
@@ -168,6 +170,8 @@ export const useDemoManager = (store: DemoStore): DemoManager => {
         END_POINTS.INTERVIEW.VIDEO_INTERVIEW.START,
         { sessionData: { interviewId: store.state.interviewId, ...payload } },
         {
+          // Tavus conversation creation can exceed the default 10s axios timeout
+          timeout: 60000,
           headers: {
             "Content-Type": "application/json",
             "X-Custom-Header": new Date().toISOString(),
@@ -222,13 +226,13 @@ export const useDemoManager = (store: DemoStore): DemoManager => {
         relevancyReason: store.state.candidateRelevancy.relevancyReason,
         relevantCandidate: candidateRelevancyState,
       },
-      // dynamic persona
+      // dynamic PAL
       customTavusConfig: {
-        personaId: APP_CONSTANTS.TAVUS_PERSONA.PERSONA_ID_BY_LOCALE(
+        palId: APP_CONSTANTS.TAVUS_PAL.PAL_ID_BY_LOCALE(
           locale as LocaleCodeEnum
         ),
-        replicaId: APP_CONSTANTS.TAVUS_PERSONA.REPLICA_ID,
-        useDynamicConfig: APP_CONSTANTS.TAVUS_PERSONA.USE_DYNAMIC_CONFIG,
+        faceId: APP_CONSTANTS.TAVUS_PAL.FACE_ID,
+        useDynamicConfig: APP_CONSTANTS.TAVUS_PAL.USE_DYNAMIC_CONFIG,
       } as CustomTavusConfig,
       locale: locale as LocaleCodeEnum,
     };

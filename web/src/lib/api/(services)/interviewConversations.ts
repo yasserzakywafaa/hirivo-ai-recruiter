@@ -6,7 +6,6 @@ import {
 
 import { ApiResponse } from "../../types/types";
 import END_POINTS from "../../application/shared/endpoints";
-import { notFound } from "next/navigation";
 
 export interface InterviewConversation {
   conversationId: string;
@@ -16,8 +15,8 @@ export interface InterviewConversation {
   transcriptId: string;
   evaluationId: string;
   status: TavusApiConversationStatusEnum;
-  replicaId: string;
-  personaId: string;
+  faceId: string;
+  palId: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -39,7 +38,7 @@ export const getAllInterviews = async (): Promise<SessionInterview[]> => {
       { method: "GET" }
     );
     if (response.status !== 200) {
-      notFound();
+      return [];
     }
 
     const data: ApiResponse<SessionInterview[]> = await response.json();
@@ -59,7 +58,7 @@ export const getAllPublicInterviews = async (): Promise<SessionInterview[]> => {
       { method: "GET" }
     );
     if (response.status !== 200) {
-      notFound();
+      return [];
     }
 
     const data: ApiResponse<SessionInterview[]> = await response.json();
@@ -84,7 +83,8 @@ export const getInterviewWithDetailsById = async (
     );
 
     if (response.status !== 200) {
-      notFound();
+      // Interview may exist but transcript/evaluation are not ready yet
+      return null;
     }
 
     const interview: SessionInterviewWithDetails = await response.json();
@@ -107,7 +107,7 @@ export const getInterviewConversationById = async (
     );
 
     if (response.status !== 200) {
-      notFound();
+      return null;
     }
 
     const interview: SessionInterview = await response.json();
@@ -129,6 +129,10 @@ export const getConversationTranscriptById = async (
       { method: "GET" }
     );
 
+    if (response.status !== 200) {
+      return null;
+    }
+
     const transcript: ConversationTranscriptEntry[] = await response.json();
 
     return transcript;
@@ -148,7 +152,7 @@ export const getCandidateEvaluationById = async (
     );
 
     if (response.status !== 200) {
-      notFound();
+      return null;
     }
 
     const evaluation: CandidateEvaluation = await response.json();

@@ -39,7 +39,7 @@ export const useDashboardAdminJobsManager = (
 
   const setUp = async (): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {
@@ -81,7 +81,7 @@ export const useDashboardAdminJobsManager = (
     pageSize: number
   ): Promise<void> => {
     if (!auth.user) {
-      throw new Error("User must be logged in!");
+      return;
     }
 
     try {
@@ -225,7 +225,7 @@ export const useDashboardAdminJobsManager = (
 
   const handleDeleteJob = async (jobId: string): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {

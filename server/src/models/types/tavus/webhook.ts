@@ -23,7 +23,7 @@ export enum TavusWebhookPayloadEventTypesEnum {
 }
 
 export interface TavusWebhookPayloadBaseProperties {
-  replica_id: string;
+  face_id?: string;
 }
 
 export interface SystemShutdownProperties

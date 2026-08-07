@@ -33,6 +33,7 @@ const CONFIG = {
   // Openai
   OPENAI_MODEL_NAME: process.env.OPENAI_MODEL_NAME,
   OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+  OPENAI_BASE_URL: process.env.OPENAI_BASE_URL,
   // Tavus
   TAVUS_API_KEY: process.env.TAVUS_API_KEY,
 

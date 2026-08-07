@@ -4,6 +4,7 @@ import { Box, Typography } from "@mui/material";
 import { DataGrid, GridPaginationModel } from "@mui/x-data-grid";
 
 import { getCandidatesDataGridConfig } from "./dataGridConfig";
+import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useDashboardCandidatesContext } from "../store/Provider";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
@@ -16,6 +17,11 @@ const DashboardCandidatesPageContent = () => {
     },
     manager: { setUp, handlePaginationChange },
   } = useDashboardCandidatesContext();
+  const {
+    store: {
+      state: { auth },
+    },
+  } = useApplicationContext();
 
   const config = getCandidatesDataGridConfig(candidatesWithJobDetails);
 
@@ -26,8 +32,15 @@ const DashboardCandidatesPageContent = () => {
   };
 
   useEffect(() => {
+    if (!auth.isAuthenticated || !auth.user) {
+      return;
+    }
     setUp();
-  }, []);
+  }, [auth.isAuthenticated, auth.user]);
+
+  if (!auth.isAuthenticated || !auth.user) {
+    return null;
+  }
 
   return (
     <Box position="relative">

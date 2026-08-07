@@ -46,10 +46,10 @@ const END_POINTS = {
       GET_ALL_PUBLIC_INTERVIEWS: `${apiUrl}/api/v1/interviews/public`,
       GET_INTERVIEWS_BY_COMPANY_ID: (companyId: string) =>
         `${apiUrl}/api/v1/interviews/company/${companyId}`,
-      GET_INTERVIEW_WITH_DETAILS_BY_ID: (interviewId: string) =>
-        `${apiUrl}/api/v1/interviews/${interviewId}`,
       GET_INTERVIEW_BY_ID: (interviewId: string) =>
         `${apiUrl}/api/v1/interviews/${interviewId}`,
+      GET_INTERVIEW_WITH_DETAILS_BY_ID: (interviewId: string) =>
+        `${apiUrl}/api/v1/interviews/${interviewId}/details`,
       GET_CONVERSATION_TRANSCRIPT: (transcriptId: string) =>
         `${apiUrl}/api/v1/interviews/transcript/${transcriptId}`,
       GET_CONVERSATION_EVALUATION: (evaluationId: string) =>

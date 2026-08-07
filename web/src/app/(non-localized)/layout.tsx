@@ -20,15 +20,17 @@ export const generateMetadata = async (
   const storedParams = await params;
   const { locale } = storedParams;
   return {
-    title: "Hirivo",
+    title: {
+      absolute: "Hirivo",
+    },
     description:
-      "Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with AI Recruiter.",
+      "Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with Hirivo.",
     keywords:
-      "ai recruiter, ai recruitment, ai and recruiting, recruiter ai, artificial intelligence and recruiting, ai recruiting tools, hire ai, ai hiring, ai recruitment platform, hr ai tools, ai in hiring, artificial intelligence hiring, ai recruiting companies, ai tools for recruitment, ai hiring tools, mya ai, fetcher ai, ai sourcing tools, recruiting ai tools, best ai recruiting tools, hiring video, ai candidate sourcing, resume job matcher, resume and job description match free, ai for hiring, ai powered recruiting, ai recruitment technologies, recruiting ai technology",
+      "Hirivo, AI recruiter, video interview platform, candidate screening, AI hiring",
     openGraph: {
-      title: "Hirivo.",
+      title: "Hirivo",
       description:
-        "Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with AI Recruiter.",
+        "Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with Hirivo.",
       url: APP_CONSTANTS.APP_URL,
       type: "website",
       locale: locale,

@@ -13,14 +13,14 @@ export const generateMetadata = async ({
   const storedParams = await params;
   const { locale } = storedParams;
   return {
-    title: "Integrations - Dashboard | Hirivo",
+    title: "Integrations - Dashboard",
     description:
-      "Integrations Dashboard: Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with AI Recruiter.",
+      "Integrations Dashboard: Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with Hirivo.",
     keywords: "Hirivo, Dashboard, Integrations",
     openGraph: {
-      title: "Integrations - Dashboard | Hirivo",
+      title: "Integrations - Dashboard",
       description:
-        "Integrations Dashboard: Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with AI Recruiter.",
+        "Integrations Dashboard: Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with Hirivo.",
       url: `${APP_CONSTANTS.APP_URL}${routes.dashboard.integrations}`,
       type: "website",
       locale: locale,

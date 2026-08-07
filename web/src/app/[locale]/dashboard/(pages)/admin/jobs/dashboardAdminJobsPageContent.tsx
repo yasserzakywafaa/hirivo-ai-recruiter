@@ -41,12 +41,16 @@ const DashboardAdminJobsPageContent = () => {
   const minutesConsumptionStatus = checkMinutesConsumption(companyAdminUser);
 
   useEffect(() => {
-    // Show create company component if user doesn't have a company
-    if (auth.isAuthenticated && auth.user && !userHasCompany) {
-      toggleCreateCompanyComponent();
-    } else {
-      setUp();
+    if (!auth.isAuthenticated || !auth.user) {
+      return;
     }
+
+    if (!userHasCompany) {
+      toggleCreateCompanyComponent();
+      return;
+    }
+
+    setUp();
   }, [auth.isAuthenticated, auth.user, userHasCompany]);
 
   const handleAddJobButtonClick = () => {

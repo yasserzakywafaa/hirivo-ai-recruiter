@@ -30,10 +30,10 @@ import { getOpenAIChatCompletion } from "../openai/openaiService";
 import { updateDocument } from "../../models/mongoDb/crudOperations";
 
 export interface CustomTavusConfig {
-  replicaName?: string;
-  personaName?: string;
-  replicaId: string;
-  personaId: string;
+  faceName?: string;
+  palName?: string;
+  faceId?: string;
+  palId: string;
   useDynamicConfig: boolean;
 }
 
@@ -101,10 +101,10 @@ export interface VideoInterviewConversation {
   status: string;
   conversationId: string;
   conversationUrl: string;
-  personaId?: string;
+  palId?: string;
   createdAt: string;
   updatedAt?: string;
-  replicaId?: string;
+  faceId?: string;
   callbackUrl: string;
   conversationName: string;
   conversationalContext?: string;

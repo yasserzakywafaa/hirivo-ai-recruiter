@@ -22,7 +22,6 @@ export const useDashboardAdminInterviewsManager = (
 
   const setUp = async (): Promise<void> => {
     if (!auth.user) {
-      console.error("❌ User must be logged in!");
       return;
     }
 
@@ -68,7 +67,6 @@ export const useDashboardAdminInterviewsManager = (
     pageSize: number
   ): Promise<void> => {
     if (!auth.user) {
-      console.error("❌ User must be logged in!");
       return;
     }
 

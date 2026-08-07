@@ -134,10 +134,12 @@ axiosInstance.interceptors.response.use(
   }
 );
 
-// Add request timeout handling
+// Keep the instance default (10s) unless a request sets its own timeout
 axiosInstance.interceptors.request.use(
   (config) => {
-    config.timeout = 10000; // 10 seconds
+    if (config.timeout == null) {
+      config.timeout = 10000;
+    }
     return config;
   },
   (error) => {

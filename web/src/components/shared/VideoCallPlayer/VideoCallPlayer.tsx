@@ -9,8 +9,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import APP_CONSTANTS from "@/src/lib/application/shared/app_constants";
-import { DailyCall } from "@daily-co/daily-js";
-import DailyIframe from "@daily-co/daily-js";
+import DailyIframe, { DailyCall } from "@daily-co/daily-js";
 import LocalVideo from "./features/LocalVideo";
 import RemoteVideo from "./features/RemoteVideo";
 import VideoCallControls from "./features/VideoCallControls/VideoCallControls";
@@ -19,15 +18,48 @@ import { silentScreenshotUpload } from "@/src/lib/api/(services)/screenshots";
 import { useCallTimer } from "@/src/lib/hooks";
 import useDeviceSize from "@/src/lib/hooks/useDeviceSize";
 
-// Extend the Window interface to include the custom property
 declare global {
   interface Window {
     _dailyCallObject: DailyCall | undefined;
   }
 }
 
-const getOrCreateCallObject = () => {
-  // Use a property on window to store the singleton
+const isMeetingEndedError = (error: unknown): boolean => {
+  const message =
+    typeof error === "string"
+      ? error
+      : error && typeof error === "object" && "errorMsg" in error
+        ? String((error as { errorMsg?: string }).errorMsg)
+        : error && typeof error === "object" && "message" in error
+          ? String((error as { message?: string }).message)
+          : "";
+
+  return /meeting has ended|meeting ended/i.test(message);
+};
+
+const destroyCallObject = async () => {
+  const existing = window._dailyCallObject;
+  if (!existing) return;
+
+  try {
+    const meetingState = existing.meetingState?.();
+    if (meetingState && meetingState !== "left-meeting") {
+      await existing.leave();
+    }
+  } catch {
+    // Room may already be gone.
+  }
+
+  try {
+    existing.destroy();
+  } catch {
+    // Ignore destroy races during Strict Mode remounts.
+  }
+
+  window._dailyCallObject = undefined;
+};
+
+const getOrCreateCallObject = (): DailyCall => {
   if (!window._dailyCallObject) {
     window._dailyCallObject = DailyIframe.createCallObject();
   }
@@ -47,6 +79,8 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
     interviewId,
   } = props;
   const callRef = useRef<DailyCall>(undefined);
+  const hasEndedRef = useRef(false);
+  const isJoiningRef = useRef(false);
   const { isMobile } = useDeviceSize();
   const { display: callTimer, stopTimer } = useCallTimer(
     callRef.current || null
@@ -59,20 +93,25 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
   const [videoDevices, setVideoDevices] = useState<MediaDeviceInfo[]>([]);
   const [mediaPermission, setMediaPermission] = useState(false);
 
-  // Screenshot functionality refs and state
   const screenshotIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const screenshotBtnRef = useRef<HTMLButtonElement | null>(null);
   const initialScreenshotDoneRef = useRef(false);
   const hasMultipleParticipants = Object.keys(remoteParticipants).length > 1;
 
-  // [TEST] Add test remote participant for development/testing
+  const endConversationOnce = async () => {
+    if (hasEndedRef.current) return;
+    hasEndedRef.current = true;
+    stopTimer();
+    await handleEndConversation?.();
+  };
+
   const addTestParticipants = async () => {
     const testRemoteParticipant = {
       user_name: "Test Participant",
       tracks: {
         video: {
           state: "playable",
-          persistentTrack: null, // Will use hardcoded video in RemoteVideo component
+          persistentTrack: null,
         },
         audio: {
           state: "playable",
@@ -81,7 +120,6 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
       },
     };
 
-    // Get actual camera stream for local participant
     let localVideoTrack = null;
     let localAudioTrack = null;
 
@@ -90,13 +128,15 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
         video: true,
         audio: true,
       });
-
-      // Get video and audio tracks from the stream
       localVideoTrack = stream.getVideoTracks()[0];
       localAudioTrack = stream.getAudioTracks()[0];
     } catch (error) {
-      console.error("❌ Failed to get media stream:", error);
+      console.warn(
+        "⚠️ Failed to get media stream for test participants:",
+        error
+      );
     }
+
     const testLocalParticipant = {
       user_name: "You",
       tracks: {
@@ -112,39 +152,11 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
     };
 
     if (APP_CONSTANTS.IS_LOCAL) {
-      const testParticipants = {
+      setRemoteParticipants({
         "test-participant-1": testRemoteParticipant,
-        // "test-participant-2": testRemoteParticipant,
-        // "test-participant-3": testRemoteParticipant,
-        // "test-participant-4": testRemoteParticipant,
-      };
-
-      setRemoteParticipants(testParticipants);
+      });
       setLocalParticipant(testLocalParticipant);
     }
-  };
-
-  const handleCreateCall = async (): Promise<DailyCall> => {
-    const call = getOrCreateCallObject();
-    try {
-      callRef.current = call;
-      const joinedCall = await call.join({ url: videoCallUrl });
-      console.log("📞 Joined call:", {
-        joinedCall,
-        interviewId,
-      });
-
-      call.on("participant-joined", () => updateRemoteParticipants(call));
-      call.on("participant-updated", () => updateRemoteParticipants(call));
-      call.on("participant-left", () => updateRemoteParticipants(call));
-
-      // Initial update
-      updateRemoteParticipants(call);
-    } catch (error) {
-      console.error("❌ Failed to create call:", error);
-    }
-
-    return call;
   };
 
   const updateRemoteParticipants = (call: DailyCall) => {
@@ -161,11 +173,64 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
     setRemoteParticipants(remotes);
   };
 
+  const handleCreateCall = async (): Promise<DailyCall | null> => {
+    if (isJoiningRef.current) {
+      return callRef.current || null;
+    }
+
+    isJoiningRef.current = true;
+
+    try {
+      await destroyCallObject();
+      const call = getOrCreateCallObject();
+      callRef.current = call;
+
+      const handleLeftMeeting = () => {
+        void endConversationOnce();
+      };
+
+      const handleCallError = (event: any) => {
+        if (
+          isMeetingEndedError(event) ||
+          isMeetingEndedError(event?.errorMsg)
+        ) {
+          void endConversationOnce();
+          return;
+        }
+        console.warn("⚠️ Daily call error:", event);
+      };
+
+      call.on("participant-joined", () => updateRemoteParticipants(call));
+      call.on("participant-updated", () => updateRemoteParticipants(call));
+      call.on("participant-left", () => updateRemoteParticipants(call));
+      call.on("left-meeting", handleLeftMeeting);
+      call.on("error", handleCallError);
+
+      const joinedCall = await call.join({ url: videoCallUrl });
+      console.log("📞 Joined call:", {
+        joinedCall,
+        interviewId,
+      });
+
+      updateRemoteParticipants(call);
+      return call;
+    } catch (error) {
+      if (isMeetingEndedError(error)) {
+        await endConversationOnce();
+      } else {
+        console.warn("⚠️ Failed to join call:", error);
+      }
+      return null;
+    } finally {
+      isJoiningRef.current = false;
+    }
+  };
+
   const requestMediaPermission = async () => {
     try {
       await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
       setMediaPermission(true);
-    } catch (e) {
+    } catch {
       setMediaPermission(false);
     }
   };
@@ -176,7 +241,6 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
     setVideoDevices(devices.filter((d) => d.kind === "videoinput"));
   };
 
-  // Silent screenshot capture function
   const captureAndUploadScreenshot = async () => {
     if (!interviewId) {
       console.warn("⚠️ No interviewId provided for S.S");
@@ -184,7 +248,6 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
     }
 
     try {
-      // Get the entire VideoCallPlayer component
       const videoCallPlayer = document.querySelector(
         ".video-call-player"
       ) as HTMLElement;
@@ -193,17 +256,14 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
         return;
       }
 
-      // Take screenshot of entire VideoCallPlayer component
       const screenshot = await takeScreenshot(videoCallPlayer, {
         quality: 1,
         format: "image/png",
       });
 
-      // Convert to file
       const filename = generateScreenshotFilename(`interview-${interviewId}`);
       const screenshotFile = blobToFile(screenshot.blob, filename);
 
-      // Upload screenshot silently
       const uploadSuccess = await silentScreenshotUpload({
         interviewId,
         screenshotFile,
@@ -213,24 +273,27 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
         console.warn("⚠️ Failed to upload page S.S");
       }
     } catch (error) {
-      console.error("❌ Error in S.S:", error);
+      console.warn("⚠️ Error in S.S:", error);
     }
   };
 
-  const setUp = async () => {
-    await getDevices();
-    await handleCreateCall();
-  };
+  useEffect(() => {
+    if (!mediaPermission) return;
+
+    const setUp = async () => {
+      await getDevices();
+      await handleCreateCall();
+    };
+
+    void setUp();
+
+    return () => {
+      void destroyCallObject();
+      callRef.current = undefined;
+    };
+  }, [mediaPermission, videoCallUrl]);
 
   useEffect(() => {
-    if (mediaPermission) {
-      setUp();
-    }
-  }, [mediaPermission]);
-
-  // Attach remote video and audio tracks
-  useEffect(() => {
-    // Handle local video
     if (
       localParticipant?.tracks?.video?.state === "playable" &&
       localParticipant?.tracks?.video?.persistentTrack
@@ -245,9 +308,7 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
       }
     }
 
-    // Handle remote participants
     Object.entries(remoteParticipants).forEach(([id, p]) => {
-      // Video
       const videoEl = document.getElementById(
         `remote-video-${id}`
       ) as HTMLVideoElement;
@@ -259,7 +320,7 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
       ) {
         videoEl.srcObject = new MediaStream([p.tracks.video.persistentTrack]);
       }
-      // Audio
+
       const audioEl = document.getElementById(
         `remote-audio-${id}`
       ) as HTMLAudioElement;
@@ -274,12 +335,11 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
     });
   }, [remoteParticipants, localParticipant]);
 
-  // Reset initial trigger when interview changes
   useEffect(() => {
     initialScreenshotDoneRef.current = false;
+    hasEndedRef.current = false;
   }, [interviewId]);
 
-  // One-time trigger and interval when both local and at least one remote participant are present
   useEffect(() => {
     if (
       !interviewId ||
@@ -290,12 +350,10 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
       return;
     }
 
-    // Clear any existing interval before setting a new one
     if (screenshotIntervalRef.current) {
       clearInterval(screenshotIntervalRef.current);
     }
 
-    // Fire one-time screenshot if not yet done for this interview
     if (!initialScreenshotDoneRef.current) {
       initialScreenshotDoneRef.current = true;
       setTimeout(() => {
@@ -303,12 +361,10 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
       }, 2000);
     }
 
-    // Start periodic screenshots
     screenshotIntervalRef.current = setInterval(() => {
       screenshotBtnRef.current?.click();
-    }, 30000); // every 20s
+    }, 30000);
 
-    // Cleanup
     return () => {
       if (screenshotIntervalRef.current) {
         clearInterval(screenshotIntervalRef.current);
@@ -317,27 +373,20 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
     };
   }, [interviewId, mediaPermission, localParticipant, remoteParticipants]);
 
-  // Request permission on mount
   useEffect(() => {
-    // Handle page unload events (refresh, close tab, navigate away)
     const handleBeforeUnload = () => {
-      console.log("🧹 VideoCallPlayer cleanup running beforeunload");
-      console.log("📞 Page unloading - ending call");
-      callRef.current?.leave();
-      stopTimer();
-      handleEndConversation?.();
+      void endConversationOnce();
+      void destroyCallObject();
     };
     window.addEventListener("beforeunload", handleBeforeUnload);
 
-    requestMediaPermission();
+    void requestMediaPermission();
 
     if (APP_CONSTANTS.IS_LOCAL) {
-      // [TEST] Add test participant for development
-      addTestParticipants();
+      void addTestParticipants();
     }
 
     return () => {
-      // Clean up event listeners
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
   }, []);
@@ -394,7 +443,6 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
           flexDirection: isMobile ? "column" : "unset",
         }}
       >
-        {/* Remote videos */}
         {Object.keys(remoteParticipants).length > 0 && (
           <Box
             id="remote-videos-wrapper"
@@ -423,17 +471,15 @@ const VideoCallPlayer = (props: VideoCallPlayerProps) => {
           </Box>
         )}
 
-        {/* Local video */}
         <LocalVideo />
       </Box>
 
-      {/* Video Controls */}
       {mediaPermission && (
         <VideoCallControls
           callRef={callRef}
           audioDevices={audioDevices}
           videoDevices={videoDevices}
-          handleEndConversation={handleEndConversation}
+          handleEndConversation={endConversationOnce}
         />
       )}
     </Box>

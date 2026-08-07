@@ -41,7 +41,11 @@ export const generateMetadata = async (
   ];
 
   return {
-    title,
+    applicationName: siteName,
+    title: {
+      default: title,
+      template: `%s | ${siteName}`,
+    },
     description,
     keywords,
     metadataBase: toMetadataBase(APP_CONSTANTS.MAIN_URL),

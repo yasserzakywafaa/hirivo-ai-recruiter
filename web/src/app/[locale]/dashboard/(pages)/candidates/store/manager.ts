@@ -42,7 +42,7 @@ export const useDashboardCandidatesManager = (
 
   const setUp = async (): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {
@@ -116,7 +116,7 @@ export const useDashboardCandidatesManager = (
     pageSize: number
   ): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {
@@ -131,7 +131,7 @@ export const useDashboardCandidatesManager = (
 
   const handleDeleteCandidate = async (candidateId: string): Promise<void> => {
     if (!auth.user) {
-      throw new Error("❌ User must be logged in!");
+      return;
     }
 
     try {
