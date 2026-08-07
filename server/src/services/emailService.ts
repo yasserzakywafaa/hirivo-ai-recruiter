@@ -80,7 +80,7 @@ export const sendInterviewLinkEmail = async (
       jobTitle: interviewData.jobTitle,
       companyName: interviewData.companyName,
       interviewLink: interviewData.interviewLink,
-      companyWebsite: interviewData.companyWebsite || CONFIG.APP_URL,
+      companyWebsite: interviewData.companyWebsite || CONFIG.URL,
     });
 
     // Determine provider - use provided provider or auto-select

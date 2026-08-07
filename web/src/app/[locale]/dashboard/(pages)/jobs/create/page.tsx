@@ -22,7 +22,7 @@ export const generateMetadata = async ({
       title: "Create Job - Dashboard",
       description:
         "Create Job: Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with Hirivo.",
-      url: `${APP_CONSTANTS.APP_URL}${routes.dashboard.jobs.create}`,
+      url: `${APP_CONSTANTS.URL}${routes.dashboard.jobs.create}`,
       type: "website",
       locale: locale,
       siteName: "Hirivo",

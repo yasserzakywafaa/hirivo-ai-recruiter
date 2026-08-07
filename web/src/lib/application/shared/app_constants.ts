@@ -111,21 +111,13 @@ const APP_CONSTANTS = {
   // Same video used for every locale.
   HERO_VIDEO: "https://hirivo.s3.eu-west-2.amazonaws.com/olivia_character.mp4",
 
-  //  Main URL (Marketing Pages)
-  MAIN_URL:
+  // Client site URL (single domain)
+  URL:
     process.env.NEXT_PUBLIC_ENV === "local"
       ? `http://localhost:${process.env.NEXT_PUBLIC_PORT}`
       : process.env.NEXT_PUBLIC_ENV === "development"
-        ? process.env.NEXT_PUBLIC_DEV_MAIN_URL || ""
-        : process.env.NEXT_PUBLIC_PROD_MAIN_URL || "",
-
-  // App URL (Dashboard)
-  APP_URL:
-    process.env.NEXT_PUBLIC_ENV === "local"
-      ? `http://localhost:${process.env.NEXT_PUBLIC_PORT}`
-      : process.env.NEXT_PUBLIC_ENV === "development"
-        ? process.env.NEXT_PUBLIC_DEV_APP_URL || ""
-        : process.env.NEXT_PUBLIC_PROD_APP_URL || "",
+        ? process.env.NEXT_PUBLIC_DEV_URL || ""
+        : process.env.NEXT_PUBLIC_PROD_URL || "",
 
   // Tavus Config (PAL = behavior, Face = visual avatar)
   TAVUS_PAL: {

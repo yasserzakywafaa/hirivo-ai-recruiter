@@ -29,11 +29,11 @@ export const generateMetadata = async ({
   const t = await getTranslations({ locale });
   const title = company.name;
   const description = company.description?.slice(0, 155) ?? "";
-  const url = `${APP_CONSTANTS.APP_URL}/${locale}${routes.jobs}/${companySlug}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.jobs}/${companySlug}`;
   const siteName = t("APP_NAME");
   const images = [
     {
-      url: `${APP_CONSTANTS.APP_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -61,13 +61,13 @@ export const generateMetadata = async ({
       canonical: url,
       languages: {
         [LocaleCodeEnum.ENGLISH]: `${
-          APP_CONSTANTS.MAIN_URL
+          APP_CONSTANTS.URL
         }/en${routes.jobs.companyJobs(companySlug)}`,
         [LocaleCodeEnum.GERMAN]: `${
-          APP_CONSTANTS.MAIN_URL
+          APP_CONSTANTS.URL
         }/de${routes.jobs.companyJobs(companySlug)}`,
         [LocaleCodeEnum.ARABIC]: `${
-          APP_CONSTANTS.MAIN_URL
+          APP_CONSTANTS.URL
         }/ar${routes.jobs.companyJobs(companySlug)}`,
       },
     },
@@ -85,7 +85,7 @@ export const generateMetadata = async ({
     category: "jobs",
     authors: [{ name: company.name }],
     publisher: company.name,
-    metadataBase: toMetadataBase(APP_CONSTANTS.APP_URL),
+    metadataBase: toMetadataBase(APP_CONSTANTS.URL),
   };
 };
 
@@ -105,10 +105,10 @@ const ClientJobsPage = async ({ params }: ClientJobsPageProps) => {
     "@type": "Organization",
     name: company.name,
     description: company.description || "",
-    url: company.website || APP_CONSTANTS.MAIN_URL,
+    url: company.website || APP_CONSTANTS.URL,
     logo:
       company.logo ||
-      `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
   };
 
   // Generate ItemList structured data for job listings
@@ -136,10 +136,10 @@ const ClientJobsPage = async ({ params }: ClientJobsPageProps) => {
         hiringOrganization: {
           "@type": "Organization",
           name: company.name,
-          sameAs: company.website || APP_CONSTANTS.MAIN_URL,
+          sameAs: company.website || APP_CONSTANTS.URL,
           logo:
             company.logo ||
-            `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+            `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
         },
         jobLocation: job.jobParams.location
           ? {
@@ -150,7 +150,7 @@ const ClientJobsPage = async ({ params }: ClientJobsPageProps) => {
               },
             }
           : undefined,
-        url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.jobs.job(
+        url: `${APP_CONSTANTS.URL}/${locale}${routes.jobs.job(
           companySlug,
           job.slug
         )}`,

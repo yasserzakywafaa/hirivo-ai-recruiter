@@ -95,10 +95,10 @@ export const generateMetadata = async (
   const title = t("PAGES.PRICING.META_DATA.TITLE");
   const description = t("PAGES.PRICING.META_DATA.DESCRIPTION");
   const keywords = t("PAGES.PRICING.META_DATA.KEYWORDS");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.pricing}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.pricing}`;
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -126,9 +126,9 @@ export const generateMetadata = async (
     alternates: {
       canonical: url,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en${routes.pricing}`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de${routes.pricing}`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar${routes.pricing}`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en${routes.pricing}`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de${routes.pricing}`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar${routes.pricing}`,
       },
     },
     robots: {
@@ -199,8 +199,8 @@ const PricingPage = async ({ params }: { params: tParams }) => {
     provider: {
       "@type": "Organization",
       name: t("APP_NAME"),
-      url: APP_CONSTANTS.MAIN_URL,
-      logo: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: APP_CONSTANTS.URL,
+      logo: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     },
     areaServed: "Worldwide",
     serviceType: "Recruitment Software",
@@ -209,25 +209,25 @@ const PricingPage = async ({ params }: { params: tParams }) => {
         SubscriptionPlanEnum.Basic,
         "COMPONENTS.PRICING.PACKAGES.BASIC.TITLE",
         "COMPONENTS.PRICING.PACKAGES.BASIC.DESCRIPTION",
-        `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.auth.register}`
+        `${APP_CONSTANTS.URL}/${locale}${routes.auth.register}`
       ),
       buildOffer(
         SubscriptionPlanEnum.Standard,
         "COMPONENTS.PRICING.PACKAGES.STANDARD.TITLE",
         "COMPONENTS.PRICING.PACKAGES.STANDARD.DESCRIPTION",
-        `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.auth.register}`
+        `${APP_CONSTANTS.URL}/${locale}${routes.auth.register}`
       ),
       buildOffer(
         SubscriptionPlanEnum.Growth,
         "COMPONENTS.PRICING.PACKAGES.GROWTH.TITLE",
         "COMPONENTS.PRICING.PACKAGES.GROWTH.DESCRIPTION",
-        `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.auth.register}`
+        `${APP_CONSTANTS.URL}/${locale}${routes.auth.register}`
       ),
       buildOffer(
         SubscriptionPlanEnum.Enterprise,
         "COMPONENTS.PRICING.PACKAGES.ENTERPRISE.TITLE",
         "COMPONENTS.PRICING.PACKAGES.ENTERPRISE.DESCRIPTION",
-        `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.bookDiscoveryCall}`
+        `${APP_CONSTANTS.URL}/${locale}${routes.bookDiscoveryCall}`
       ),
     ],
   };

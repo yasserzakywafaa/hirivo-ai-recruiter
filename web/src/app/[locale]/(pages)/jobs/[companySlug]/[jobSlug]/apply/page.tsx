@@ -29,7 +29,7 @@ export const generateMetadata = async ({
       images: [company.logo ?? ""],
     },
     alternates: {
-      canonical: `${APP_CONSTANTS.APP_URL}/jobs/${companySlug}/${jobSlug}`,
+      canonical: `${APP_CONSTANTS.URL}/jobs/${companySlug}/${jobSlug}`,
     },
     robots: {
       index: true,
@@ -44,7 +44,7 @@ export const generateMetadata = async ({
     category: "jobs",
     authors: [{ name: company.name }],
     publisher: company.name,
-    metadataBase: toMetadataBase(APP_CONSTANTS.APP_URL),
+    metadataBase: toMetadataBase(APP_CONSTANTS.URL),
   };
 };
 

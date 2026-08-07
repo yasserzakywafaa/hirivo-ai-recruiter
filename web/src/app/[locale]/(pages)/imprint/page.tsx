@@ -17,13 +17,13 @@ export const generateMetadata = async ({
   const { locale } = storedParams;
   const t = await getTranslations({ locale });
   const siteName = t("APP_NAME");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.imprint}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.imprint}`;
   const title = t("PAGES.IMPRINT.META_DATA.TITLE");
   const description = t("PAGES.IMPRINT.META_DATA.DESCRIPTION");
   const keywords = t("PAGES.IMPRINT.META_DATA.KEYWORDS");
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -51,9 +51,9 @@ export const generateMetadata = async ({
     alternates: {
       canonical: url,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en${routes.imprint}`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de${routes.imprint}`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar${routes.imprint}`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en${routes.imprint}`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de${routes.imprint}`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar${routes.imprint}`,
       },
     },
     robots: {
@@ -74,8 +74,8 @@ const ImprintPage = async ({ params }: { params: tParams }) => {
     "@type": "Organization",
     name: "Hirivo",
     legalName: "Hirivo",
-    url: APP_CONSTANTS.MAIN_URL,
-    logo: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+    url: APP_CONSTANTS.URL,
+    logo: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     contactPoint: {
       "@type": "ContactPoint",
       email: "hello@hirivo.com",

@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
   ]);
 
   return {
-    host: APP_CONSTANTS.MAIN_URL,
+    host: APP_CONSTANTS.URL,
     rules: [
       {
         userAgent: "*",
@@ -25,6 +25,6 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: `${APP_CONSTANTS.MAIN_URL}/sitemaps/sitemap.xml`,
+    sitemap: `${APP_CONSTANTS.URL}/sitemaps/sitemap.xml`,
   };
 }

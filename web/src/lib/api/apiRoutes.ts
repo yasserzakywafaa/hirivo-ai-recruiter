@@ -16,15 +16,15 @@ export const NEXT_API_ROUTES = {
   // Absolute URLs (for server components)
   ABSOLUTE: {
     INTERVIEW: {
-      GET_ALL_INTERVIEWS: `${APP_CONSTANTS.MAIN_URL}/api/interviews`,
+      GET_ALL_INTERVIEWS: `${APP_CONSTANTS.URL}/api/interviews`,
       GET_INTERVIEW_BY_ID: (interviewId: string) =>
-        `${APP_CONSTANTS.MAIN_URL}/api/interviews/${interviewId}`,
+        `${APP_CONSTANTS.URL}/api/interviews/${interviewId}`,
       GET_INTERVIEW_WITH_DETAILS_BY_ID: (interviewId: string) =>
-        `${APP_CONSTANTS.MAIN_URL}/api/interviews/${interviewId}/details`,
+        `${APP_CONSTANTS.URL}/api/interviews/${interviewId}/details`,
       GET_CONVERSATION_TRANSCRIPT: (transcriptId: string) =>
-        `${APP_CONSTANTS.MAIN_URL}/api/interviews/transcript/${transcriptId}`,
+        `${APP_CONSTANTS.URL}/api/interviews/transcript/${transcriptId}`,
       GET_CONVERSATION_EVALUATION: (evaluationId: string) =>
-        `${APP_CONSTANTS.MAIN_URL}/api/interviews/evaluation/${evaluationId}`,
+        `${APP_CONSTANTS.URL}/api/interviews/evaluation/${evaluationId}`,
     },
   },
 };

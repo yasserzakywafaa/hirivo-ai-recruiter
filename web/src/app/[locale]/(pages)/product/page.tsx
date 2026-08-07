@@ -21,10 +21,10 @@ export const generateMetadata = async ({
   const title = t("PAGES.PRODUCT.META_DATA.TITLE");
   const description = t("PAGES.PRODUCT.META_DATA.DESCRIPTION");
   const keywords = t("PAGES.PRODUCT.META_DATA.KEYWORDS");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.product}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.product}`;
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -52,9 +52,9 @@ export const generateMetadata = async ({
     alternates: {
       canonical: url,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en${routes.product}`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de${routes.product}`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar${routes.product}`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en${routes.product}`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de${routes.product}`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar${routes.product}`,
       },
     },
     robots: {
@@ -94,7 +94,7 @@ const ProductPage = async ({ params }: { params: tParams }) => {
       price: "0",
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
-      url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.auth.register}`,
+      url: `${APP_CONSTANTS.URL}/${locale}${routes.auth.register}`,
     },
     aggregateRating: {
       "@type": "AggregateRating",
@@ -104,8 +104,8 @@ const ProductPage = async ({ params }: { params: tParams }) => {
       worstRating: "1",
     },
     description: t("PAGES.PRODUCT.META_DATA.DESCRIPTION"),
-    url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.product}`,
-    screenshot: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+    url: `${APP_CONSTANTS.URL}/${locale}${routes.product}`,
+    screenshot: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     featureList: [
       t(
         "PAGES.PRODUCT.SECTIONS.INTELLIGENT_EVOLUTION.FEATURES.AUTOMATION.TITLE"
@@ -125,8 +125,8 @@ const ProductPage = async ({ params }: { params: tParams }) => {
     publisher: {
       "@type": "Organization",
       name: t("APP_NAME"),
-      url: APP_CONSTANTS.MAIN_URL,
-      logo: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: APP_CONSTANTS.URL,
+      logo: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     },
     inLanguage: locale,
   };

@@ -52,24 +52,7 @@ axiosInstance.interceptors.request.use(
     const { isAuthenticated, user } = authState;
 
     if (isProtectedEndpoint(config.url)) {
-      console.log("🔍 axios interceptor: checking protected endpoint", {
-        url: config.url,
-        isAuthenticated,
-        hasUser: !!user,
-        hostname: window.location.hostname,
-        usingGlobalState: !!globalAuthState,
-      });
-
       if (!isAuthenticated || !user) {
-        console.log(
-          "🔍 axios interceptor: auth check failed, redirecting to login",
-          {
-            url: config.url,
-            isAuthenticated,
-            hasUser: !!user,
-            hostname: window.location.hostname,
-          }
-        );
         window.location.href = routes.auth.login;
         return Promise.reject("Not authenticated");
       }
@@ -88,11 +71,6 @@ axiosInstance.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    // Check if we're on app subdomain
-    const isAppSubdomain =
-      window.location.hostname.includes("-app") ||
-      window.location.hostname.startsWith("app.");
-
     // Don't redirect for auth endpoints
     const isAuthEndpoint =
       originalRequest.url?.includes(END_POINTS.AUTH.LOGIN) ||
@@ -101,30 +79,14 @@ axiosInstance.interceptors.response.use(
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
-      // If it's an auth endpoint, just reject the promise
       if (isAuthEndpoint) {
         return Promise.reject(error);
       }
 
-      // If we're on app subdomain, let the server handle auth
-      if (isAppSubdomain) {
-        console.log(
-          "🔍 axios response interceptor: on app subdomain, letting server handle 401",
-          {
-            url: originalRequest.url,
-            hostname: window.location.hostname,
-          }
-        );
-        return Promise.reject(error);
-      }
-
       try {
-        // Attempt to refresh token
         await axiosInstance.post(END_POINTS.AUTH.REFRESH_TOKEN);
-        // Retry original request
         return axiosInstance(originalRequest);
       } catch (refreshError) {
-        // If refresh fails, clear session and redirect
         removeSessionStorageAuthItems();
         window.location.href = routes.auth.login;
         return Promise.reject(refreshError);

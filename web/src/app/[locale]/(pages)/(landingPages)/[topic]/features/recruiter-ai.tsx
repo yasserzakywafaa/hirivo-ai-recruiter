@@ -21,10 +21,10 @@ export const generateMetadata = async (
   const title = t("LANDING_PAGES.RECRUITER_AI.META_DATA.TITLE");
   const description = t("LANDING_PAGES.RECRUITER_AI.META_DATA.DESCRIPTION");
   const keywords = t("LANDING_PAGES.RECRUITER_AI.META_DATA.KEYWORDS");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.landingPages.recruiterAi}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.landingPages.recruiterAi}`;
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },

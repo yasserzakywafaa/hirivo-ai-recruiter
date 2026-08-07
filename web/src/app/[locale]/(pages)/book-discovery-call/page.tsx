@@ -21,10 +21,10 @@ export const generateMetadata = async ({
   const title = t("BOOK_DISCOVERY_CALL.META_DATA.TITLE");
   const description = t("BOOK_DISCOVERY_CALL.META_DATA.DESCRIPTION");
   const keywords = t("BOOK_DISCOVERY_CALL.META_DATA.KEYWORDS");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.bookDiscoveryCall}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.bookDiscoveryCall}`;
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -52,9 +52,9 @@ export const generateMetadata = async ({
     alternates: {
       canonical: url,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en${routes.bookDiscoveryCall}`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de${routes.bookDiscoveryCall}`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar${routes.bookDiscoveryCall}`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en${routes.bookDiscoveryCall}`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de${routes.bookDiscoveryCall}`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar${routes.bookDiscoveryCall}`,
       },
     },
     robots: {
@@ -88,7 +88,7 @@ const BookDiscoveryCallPage = async ({ params }: { params: tParams }) => {
     "@type": "ContactPage",
     name: t("BOOK_DISCOVERY_CALL.TITLE"),
     description: t("BOOK_DISCOVERY_CALL.META_DATA.DESCRIPTION"),
-    url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.bookDiscoveryCall}`,
+    url: `${APP_CONSTANTS.URL}/${locale}${routes.bookDiscoveryCall}`,
     mainEntity: {
       "@type": "Organization",
       name: t("APP_NAME"),
@@ -110,8 +110,8 @@ const BookDiscoveryCallPage = async ({ params }: { params: tParams }) => {
     provider: {
       "@type": "Organization",
       name: t("APP_NAME"),
-      url: APP_CONSTANTS.MAIN_URL,
-      logo: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: APP_CONSTANTS.URL,
+      logo: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     },
     areaServed: "Worldwide",
     serviceType: "Consultation",
@@ -120,7 +120,7 @@ const BookDiscoveryCallPage = async ({ params }: { params: tParams }) => {
       price: "0",
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
-      url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.bookDiscoveryCall}`,
+      url: `${APP_CONSTANTS.URL}/${locale}${routes.bookDiscoveryCall}`,
     },
   };
 

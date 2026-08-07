@@ -115,7 +115,7 @@ const startServer = async () => {
     //     url,
     //     clientEmail: CONFIG.HOST_GOOGLE_CLOUD_CLIENT_EMAIL || "",
     //     privateKey: CONFIG.HOST_GOOGLE_CLOUD_PRIVATE_KEY || "",
-    //     propertyUrl: CONFIG.MAIN_URL || "",
+    //     propertyUrl: CONFIG.URL || "",
     //   });
     // }
 
@@ -124,8 +124,7 @@ const startServer = async () => {
         PORT,
         ENVIRONMENT: CONFIG.NODE_ENV,
         SERVER_URL: CONFIG.SERVER_URL,
-        APP_URL: CONFIG.APP_URL,
-        MAIN_URL: CONFIG.MAIN_URL,
+        URL: CONFIG.URL,
       });
     });
 

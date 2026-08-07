@@ -246,7 +246,7 @@ const InterviewPageContent = ({
     try {
       setIsLoading(true);
 
-      const interviewLink = `${APP_CONSTANTS.APP_URL}/${
+      const interviewLink = `${APP_CONSTANTS.URL}/${
         interviewLanguage || SupportedLanguages.en
       }${routes.jobs.interview(companySlug, jobSlug, jobApplicationId)}`;
 

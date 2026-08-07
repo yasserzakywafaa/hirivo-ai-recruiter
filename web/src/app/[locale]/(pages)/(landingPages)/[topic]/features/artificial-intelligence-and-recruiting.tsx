@@ -27,10 +27,10 @@ export const generateMetadata = async (
   const keywords = t(
     "LANDING_PAGES.ARTIFICIAL_INTELLIGENCE_AND_RECRUITING.META_DATA.KEYWORDS"
   );
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.landingPages.artificialIntelligenceAndRecruiting}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.landingPages.artificialIntelligenceAndRecruiting}`;
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },

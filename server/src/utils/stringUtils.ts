@@ -34,7 +34,7 @@ export const getSlugFromText = (text: string) => {
  * Helper function to append docs link to messages
  */
 export const appendDocsLink = (message: string): string => {
-  const API_DOCS_LINK = `${CONFIG.APP_URL}/documentation/api`;
+  const API_DOCS_LINK = `${CONFIG.URL}/documentation/api`;
 
   return `${message} See documentation for details: ${API_DOCS_LINK}`;
 };

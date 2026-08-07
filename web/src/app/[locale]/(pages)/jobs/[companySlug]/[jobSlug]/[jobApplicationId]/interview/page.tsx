@@ -33,7 +33,7 @@ export const generateMetadata = async (
     openGraph: {
       title: job.jobParams.title,
       description: job.jobParams.description.slice(0, 155),
-      url: `${APP_CONSTANTS.APP_URL}${routes.jobs.interview(
+      url: `${APP_CONSTANTS.URL}${routes.jobs.interview(
         companySlug,
         jobSlug,
         jobApplicationId
@@ -43,7 +43,7 @@ export const generateMetadata = async (
       siteName: company.name,
     },
     alternates: {
-      canonical: `${APP_CONSTANTS.APP_URL}${routes.jobs.interview(
+      canonical: `${APP_CONSTANTS.URL}${routes.jobs.interview(
         companySlug,
         jobSlug,
         jobApplicationId
@@ -62,7 +62,7 @@ export const generateMetadata = async (
     category: "jobs",
     authors: [{ name: company.name }],
     publisher: company.name,
-    metadataBase: toMetadataBase(APP_CONSTANTS.APP_URL),
+    metadataBase: toMetadataBase(APP_CONSTANTS.URL),
   };
 };
 

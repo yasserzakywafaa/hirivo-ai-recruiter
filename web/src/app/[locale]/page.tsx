@@ -30,7 +30,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}`;
   const siteName = t("APP_NAME");
   const title = t("META_DATA.TITLE");
   const description = t("META_DATA.DESCRIPTION");
@@ -38,7 +38,7 @@ export async function generateMetadata({
 
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -68,9 +68,9 @@ export async function generateMetadata({
     alternates: {
       canonical: url,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar`,
       },
     },
     robots: {
@@ -106,8 +106,8 @@ const LocalePage = async ({ params }: LocalePageProps) => {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: t("APP_NAME"),
-    url: APP_CONSTANTS.MAIN_URL,
-    logo: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+    url: APP_CONSTANTS.URL,
+    logo: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     description: t("META_DATA.DESCRIPTION"),
     sameAs: [
       routes.external.linkedin,

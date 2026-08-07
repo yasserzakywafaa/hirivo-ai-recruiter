@@ -50,7 +50,7 @@ async function fetchAllJobsForSitemap(): Promise<Job[]> {
 }
 
 export default async function jobsSitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = APP_CONSTANTS.MAIN_URL;
+  const baseUrl = APP_CONSTANTS.URL;
   const jobsSitemapEntries: MetadataRoute.Sitemap = [];
 
   try {

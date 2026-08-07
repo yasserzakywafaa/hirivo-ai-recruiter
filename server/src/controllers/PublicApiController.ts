@@ -172,7 +172,7 @@ export const publicApiCreateData = async (
       //     user,
       //     id: `${data?._id}`,
       //     title: `${data?.title}`,
-      //     url: `${CONFIG.APP_URL}/data/${data?.slug}`,
+      //     url: `${CONFIG.URL}/data/${data?.slug}`,
       //     isDev: CONFIG.IS_DEV,
       //     isProd: CONFIG.IS_PROD,
       //     creationSource: data.creationSource ?? CreationSourceEnum.API,

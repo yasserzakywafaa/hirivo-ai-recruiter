@@ -30,7 +30,7 @@ export const create = async (
         data: {
           id: ``,
           title: ``,
-          url: `${CONFIG.APP_URL}/`,
+          url: `${CONFIG.URL}/`,
           user: userInfo,
           isDev: CONFIG.IS_DEV,
           isProd: CONFIG.IS_PROD,

@@ -24,7 +24,7 @@ export default function Copyright(props: any) {
       ]}
     >
       {`${t("DASHBOARD.COPYRIGHT")} © `}
-      <Link color="inherit" href={withLocale(APP_CONSTANTS.APP_URL, locale)}>
+      <Link color="inherit" href={withLocale(APP_CONSTANTS.URL, locale)}>
         {t("COMPANY_NAME")}
       </Link>{" "}
       {new Date().getFullYear()}

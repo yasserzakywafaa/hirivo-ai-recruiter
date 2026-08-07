@@ -20,10 +20,10 @@ export const generateMetadata = async ({
   const title = t("AUTH.LOGIN_META_DATA.TITLE");
   const description = t("AUTH.LOGIN_META_DATA.DESCRIPTION");
   const keywords = t("AUTH.LOGIN_META_DATA.KEYWORDS");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.auth.login}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.auth.login}`;
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -51,9 +51,9 @@ export const generateMetadata = async ({
     alternates: {
       canonical: url,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en${routes.auth.login}`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de${routes.auth.login}`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar${routes.auth.login}`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en${routes.auth.login}`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de${routes.auth.login}`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar${routes.auth.login}`,
       },
     },
     robots: {

@@ -18,11 +18,11 @@ export const generateMetadata = async (
   const title = t("DEMO.META_DATA.TITLE");
   const description = t("DEMO.META_DATA.DESCRIPTION");
   const keywords = t("DEMO.META_DATA.KEYWORDS");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.tryDemo}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.tryDemo}`;
   const siteName = t("APP_NAME");
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -49,9 +49,9 @@ export const generateMetadata = async (
     alternates: {
       canonical: url,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en${routes.tryDemo}`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de${routes.tryDemo}`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar${routes.tryDemo}`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en${routes.tryDemo}`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de${routes.tryDemo}`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar${routes.tryDemo}`,
       },
     },
     robots: {
@@ -74,20 +74,20 @@ const DemoPage = async ({ params }: { params: tParams }) => {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web Browser",
     description: t("DEMO.META_DATA.DESCRIPTION"),
-    url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.tryDemo}`,
-    screenshot: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+    url: `${APP_CONSTANTS.URL}/${locale}${routes.tryDemo}`,
+    screenshot: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
-      url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.tryDemo}`,
+      url: `${APP_CONSTANTS.URL}/${locale}${routes.tryDemo}`,
     },
     publisher: {
       "@type": "Organization",
       name: t("APP_NAME"),
-      url: APP_CONSTANTS.MAIN_URL,
-      logo: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: APP_CONSTANTS.URL,
+      logo: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     },
     inLanguage: locale,
     featureList: [
@@ -107,8 +107,8 @@ const DemoPage = async ({ params }: { params: tParams }) => {
     provider: {
       "@type": "Organization",
       name: t("APP_NAME"),
-      url: APP_CONSTANTS.MAIN_URL,
-      logo: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: APP_CONSTANTS.URL,
+      logo: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     },
     areaServed: "Worldwide",
     serviceType: "Software Demo",
@@ -117,7 +117,7 @@ const DemoPage = async ({ params }: { params: tParams }) => {
       price: "0",
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
-      url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.tryDemo}`,
+      url: `${APP_CONSTANTS.URL}/${locale}${routes.tryDemo}`,
     },
   };
 

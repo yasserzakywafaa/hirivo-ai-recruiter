@@ -34,7 +34,7 @@ export const initiateMicrosoftAuth = async (
     console.log("🔧 Microsoft OAuth configuration:", {
       clientId: CONFIG.MICROSOFT_OAUTH_CLIENT_ID,
       nodeEnv: process.env.NODE_ENV,
-      clientUrl: CONFIG.APP_URL,
+      clientUrl: CONFIG.URL,
     });
 
     const authUrl = generateMicrosoftAuthUrl(
@@ -84,7 +84,7 @@ export const initiateMicrosoftAuth = async (
       });
     } else {
       response.redirect(
-        `${CONFIG.APP_URL}/dashboard/integrations?error=auth_failed`
+        `${CONFIG.URL}/dashboard/integrations?error=auth_failed`
       );
     }
     next({
@@ -110,7 +110,7 @@ export const handleMicrosoftCallback = async (
     if (error) {
       console.error("❌ Microsoft OAuth error:", error);
       // Try to extract callback URL from state if possible
-      let redirectUrl = `${CONFIG.APP_URL}/login`;
+      let redirectUrl = `${CONFIG.URL}/login`;
 
       if (stateStr) {
         try {
@@ -136,7 +136,7 @@ export const handleMicrosoftCallback = async (
     if (!code || !state) {
       console.error("❌ Missing code or state in OAuth callback");
       // Try to extract callback URL from state if possible
-      let redirectUrl = `${CONFIG.APP_URL}/login`;
+      let redirectUrl = `${CONFIG.URL}/login`;
 
       if (stateStr) {
         try {
@@ -171,7 +171,7 @@ export const handleMicrosoftCallback = async (
         authType,
         invitationCode,
       });
-      const redirectUrl = callbackUrl || `${CONFIG.APP_URL}/dashboard`;
+      const redirectUrl = callbackUrl || `${CONFIG.URL}/dashboard`;
 
       // Exchange code for tokens and get user info
       const microsoftUser = await exchangeCodeForAuthTokens(authCode);
@@ -199,7 +199,7 @@ export const handleMicrosoftCallback = async (
       console.log("🔧 Processing Microsoft Integration Callback");
       const [userId, customCallbackUrl] = stateParts;
       const redirectUrl =
-        customCallbackUrl || `${CONFIG.APP_URL}/dashboard/integrations`;
+        customCallbackUrl || `${CONFIG.URL}/dashboard/integrations`;
 
       console.log("🔧 Processing OAuth callback:", { userId });
 
@@ -249,7 +249,7 @@ export const handleMicrosoftCallback = async (
     }
   } catch (error: any) {
     // Determine redirect URL for error case
-    const defaultRedirect = `${CONFIG.APP_URL}/dashboard/integrations`;
+    const defaultRedirect = `${CONFIG.URL}/dashboard/integrations`;
     let redirectUrl = defaultRedirect;
 
     try {

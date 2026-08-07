@@ -31,10 +31,10 @@ export const generateMetadata = async (
   const title = t("META_DATA.TITLE");
   const description = t("META_DATA.DESCRIPTION");
   const keywords = t("META_DATA.KEYWORDS");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}`;
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -48,7 +48,7 @@ export const generateMetadata = async (
     },
     description,
     keywords,
-    metadataBase: toMetadataBase(APP_CONSTANTS.MAIN_URL),
+    metadataBase: toMetadataBase(APP_CONSTANTS.URL),
     openGraph: {
       title,
       description,
@@ -67,9 +67,9 @@ export const generateMetadata = async (
     alternates: {
       canonical: url,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar`,
       },
     },
     robots: {

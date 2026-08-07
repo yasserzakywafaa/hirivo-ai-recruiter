@@ -202,7 +202,7 @@ const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
           candidateName={selectedJobApplication.fullName}
           jobTitle={selectedJobApplication.jobTitle}
           companyName={selectedJobApplication.companyName}
-          interviewLink={`${APP_CONSTANTS.APP_URL}/${
+          interviewLink={`${APP_CONSTANTS.URL}/${
             selectedJobApplication.interviewLanguage || SupportedLanguages.en
           }${routes.jobs.interview(
             selectedJobApplication.companySlug,

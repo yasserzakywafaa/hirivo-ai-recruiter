@@ -24,17 +24,17 @@ export const generateMetadata = async (
       title: "Dashboard",
       description:
         "Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with Hirivo.",
-      url: `${APP_CONSTANTS.APP_URL}${routes.dashboard.root}`,
+      url: `${APP_CONSTANTS.URL}${routes.dashboard.root}`,
       type: "website",
       locale: locale,
       siteName: "Hirivo",
     },
     alternates: {
-      canonical: `${APP_CONSTANTS.APP_URL}${routes.dashboard.root}`,
+      canonical: `${APP_CONSTANTS.URL}${routes.dashboard.root}`,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.APP_URL}/en${routes.dashboard.root}`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.APP_URL}/de${routes.dashboard.root}`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.APP_URL}/ar${routes.dashboard.root}`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en${routes.dashboard.root}`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de${routes.dashboard.root}`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar${routes.dashboard.root}`,
       },
     },
     robots: {

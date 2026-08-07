@@ -4,7 +4,7 @@ import { LocaleCodeEnum } from "@/src/lib/types/locales";
 import { MetadataRoute } from "next";
 
 export default async function landingPagesSitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = APP_CONSTANTS.MAIN_URL;
+  const baseUrl = APP_CONSTANTS.URL;
   const landingPages = Object.values(LandingPagesEnum);
 
   const routes = Object.values(LocaleCodeEnum).flatMap((locale) =>

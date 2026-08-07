@@ -27,7 +27,7 @@ export const generateMetadata = async (
 ): Promise<Metadata> => {
   const t = await getTranslations({ locale });
   const siteName = t("APP_NAME");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.landingPages.aiAndRecruiting}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.landingPages.aiAndRecruiting}`;
   const title = t("LANDING_PAGES.AI_AND_RECRUITING.META_DATA.TITLE");
   const description = t(
     "LANDING_PAGES.AI_AND_RECRUITING.META_DATA.DESCRIPTION"
@@ -35,7 +35,7 @@ export const generateMetadata = async (
   const keywords = t("LANDING_PAGES.AI_AND_RECRUITING.META_DATA.KEYWORDS");
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },

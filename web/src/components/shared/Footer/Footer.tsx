@@ -253,7 +253,7 @@ const Footer = () => {
         >
           <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.6)" }}>
             © {new Date().getFullYear()}{" "}
-            <Link href={APP_CONSTANTS.APP_URL}>{t("APP_NAME")}</Link>
+            <Link href={APP_CONSTANTS.URL}>{t("APP_NAME")}</Link>
             {". "}
             {t("FOOTER.ALL_RIGHTS_RESERVED")}
           </Typography>

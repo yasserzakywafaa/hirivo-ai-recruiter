@@ -4,11 +4,9 @@ import { MetadataRoute } from "next";
 import routes from "@/src/lib/application/routes";
 
 export default async function staticPagesSitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = APP_CONSTANTS.MAIN_URL;
-  const appUrl = APP_CONSTANTS.APP_URL;
+  const baseUrl = APP_CONSTANTS.URL;
 
-  // Main website routes
-  const mainDomainRoutes = [
+  const publicRoutes = [
     "",
     routes.bookDiscoveryCall,
     routes.tryDemo,
@@ -17,30 +15,16 @@ export default async function staticPagesSitemap(): Promise<MetadataRoute.Sitema
     routes.privacyPolicy,
     routes.product,
     routes.termsAndConditions,
-  ];
-  const mainDomainEntries = Object.values(LocaleCodeEnum).flatMap((locale) =>
-    mainDomainRoutes.map((route) => ({
-      url: `${baseUrl}/${locale}${route}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as "weekly",
-      priority: route === "" ? 1 : 0.9,
-    }))
-  );
-
-  // App subdomain routes (dashboard and related)
-  const appSubdomainRoutes = [
-    routes.unauthorized,
     routes.auth.login,
     routes.auth.register,
   ];
-  const appSubdomainEntries = Object.values(LocaleCodeEnum).flatMap((locale) =>
-    appSubdomainRoutes.map((route) => ({
-      url: `${appUrl}/${locale}${route}`,
+
+  return Object.values(LocaleCodeEnum).flatMap((locale) =>
+    publicRoutes.map((route) => ({
+      url: `${baseUrl}/${locale}${route}`,
       lastModified: new Date(),
-      changeFrequency: "weekly" as "weekly",
-      priority: 0.8,
+      changeFrequency: "weekly" as const,
+      priority: route === "" ? 1 : 0.9,
     }))
   );
-
-  return [...mainDomainEntries, ...appSubdomainEntries];
 }

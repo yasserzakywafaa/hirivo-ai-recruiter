@@ -35,7 +35,7 @@ export const initiateGoogleAuth = async (
     console.log("🔧 Google OAuth configuration:", {
       clientId: CONFIG.GOOGLE_OAUTH_CLIENT_ID,
       nodeEnv: process.env.NODE_ENV,
-      clientUrl: CONFIG.APP_URL,
+      clientUrl: CONFIG.URL,
     });
 
     const authUrl = generateGoogleAuthUrl(
@@ -87,7 +87,7 @@ export const initiateGoogleAuth = async (
       });
     } else {
       response.redirect(
-        `${CONFIG.APP_URL}/dashboard/integrations?error=auth_failed`
+        `${CONFIG.URL}/dashboard/integrations?error=auth_failed`
       );
     }
     next({
@@ -113,14 +113,14 @@ export const handleGoogleCallback = async (
     if (error) {
       console.error("❌ Google OAuth error:", error);
       // Try to extract callback URL from state if possible, otherwise default
-      const defaultRedirect = `${CONFIG.APP_URL}/dashboard`;
+      const defaultRedirect = `${CONFIG.URL}/dashboard`;
       return response.redirect(`${defaultRedirect}?error=oauth_denied`);
     }
 
     if (!code || !state) {
       console.error("❌ Missing code or state in OAuth callback");
       return response.redirect(
-        `${CONFIG.APP_URL}/dashboard?error=missing_params`
+        `${CONFIG.URL}/dashboard?error=missing_params`
       );
     }
 
@@ -138,7 +138,7 @@ export const handleGoogleCallback = async (
         authType,
         invitationCode,
       });
-      const redirectUrl = callbackUrl || `${CONFIG.APP_URL}/dashboard`;
+      const redirectUrl = callbackUrl || `${CONFIG.URL}/dashboard`;
 
       // Exchange code for tokens and get user info
       const googleUser = await exchangeCodeForAuthTokens(authCode);
@@ -166,7 +166,7 @@ export const handleGoogleCallback = async (
       console.log("🔧 Processing Google Integration Callback");
       const [userId, customCallbackUrl, withGmailScope] = stateParts;
       const redirectUrl =
-        customCallbackUrl || `${CONFIG.APP_URL}/dashboard/integrations`;
+        customCallbackUrl || `${CONFIG.URL}/dashboard/integrations`;
 
       console.log("🔧 Processing OAuth callback:", { userId, withGmailScope });
 
@@ -217,7 +217,7 @@ export const handleGoogleCallback = async (
     }
   } catch (error: any) {
     // Determine redirect URL for error case
-    const defaultRedirect = `${CONFIG.APP_URL}/dashboard/integrations`;
+    const defaultRedirect = `${CONFIG.URL}/dashboard/integrations`;
     let redirectUrl = defaultRedirect;
 
     try {

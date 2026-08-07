@@ -36,25 +36,25 @@ export const generateMetadata = async ({
 
   const title = `${job.jobParams.title} | ${company.name}`;
   const description = job.jobParams.description.slice(0, 155);
-  const url = `${APP_CONSTANTS.APP_URL}/${locale}${routes.jobs.root}/${companySlug}/${jobSlug}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.jobs.root}/${companySlug}/${jobSlug}`;
   const siteName = t("APP_NAME");
   const images = [
     {
-      url: `${APP_CONSTANTS.APP_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
   ];
   const alternateLanguages = {
-    [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en${routes.jobs.job(
+    [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en${routes.jobs.job(
       companySlug,
       jobSlug
     )}`,
-    [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de${routes.jobs.job(
+    [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de${routes.jobs.job(
       companySlug,
       jobSlug
     )}`,
-    [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar${routes.jobs.job(
+    [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar${routes.jobs.job(
       companySlug,
       jobSlug
     )}`,
@@ -96,7 +96,7 @@ export const generateMetadata = async ({
     category: "jobs",
     authors: [{ name: company.name }],
     publisher: company.name,
-    metadataBase: toMetadataBase(APP_CONSTANTS.APP_URL),
+    metadataBase: toMetadataBase(APP_CONSTANTS.URL),
   };
 };
 
@@ -158,12 +158,12 @@ const JobDetailsPage = async ({ params }: { params: Params }) => {
     hiringOrganization: {
       "@type": "Organization",
       name: company.name,
-      sameAs: company.website || APP_CONSTANTS.MAIN_URL,
+      sameAs: company.website || APP_CONSTANTS.URL,
       logo:
         company.logo ||
-        `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+        `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     },
-    url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.jobs.job(
+    url: `${APP_CONSTANTS.URL}/${locale}${routes.jobs.job(
       decodedCompanySlug,
       decodedJobSlug
     )}`,

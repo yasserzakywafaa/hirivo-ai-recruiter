@@ -27,57 +27,24 @@ import CONFIG from "../config";
 import { ObjectId } from "mongodb";
 import axios from "axios";
 
-// Helper function to set authentication cookie properly
+const AUTH_COOKIE_OPTIONS: CookieOptions = {
+  httpOnly: true,
+  path: "/",
+  sameSite: "strict",
+  secure: CONFIG.IS_PROD,
+};
+
+// Host-only cookie on the API (same approach as TalePod — no Domain attribute)
 export const setAuthCookie = (
-  request: Request,
+  _request: Request,
   response: Response,
   token: string,
   maxAge: number
 ) => {
-  const cookieOptions: CookieOptions = {
-    httpOnly: true,
-    path: "/",
-    maxAge: maxAge * 1000, // Express maxAge is in milliseconds
-  };
-
-  const origin = request.headers.origin || "";
-  const host = request.headers.host || "";
-
-  if (CONFIG.IS_PROD) {
-    cookieOptions.secure = true;
-    cookieOptions.domain = `.${CONFIG.DOMAIN_FOR_COOKIE}`;
-    cookieOptions.sameSite = "strict";
-  } else if (CONFIG.IS_DEV) {
-    cookieOptions.secure = true;
-    const isLocalhostToDev =
-      origin.includes("localhost") && host.includes(CONFIG.DOMAIN_FOR_COOKIE);
-    if (isLocalhostToDev) {
-      // When FE is on localhost and BE is on dev server, we need SameSite=None
-      // The cookie will be scoped to the BE domain (e.g., api-dev.hirivo.yasserzaky.com)
-      cookieOptions.sameSite = "none";
-    } else {
-      // For requests between dev subdomains (e.g., dev-app to api-dev)
-      // or localhost to localhost in a dev setup.
-      cookieOptions.domain = host.includes("localhost")
-        ? "localhost"
-        : `.${CONFIG.DOMAIN_FOR_COOKIE}`;
-      cookieOptions.sameSite = "strict";
-    }
-  } else {
-    // For local-only development (not connecting to dev server)
-    cookieOptions.sameSite = "strict";
-    cookieOptions.domain = "localhost";
-  }
-
-  console.log("🍪 Setting auth cookie:", {
-    options: cookieOptions,
-    isProd: CONFIG.IS_PROD,
-    isDev: CONFIG.IS_DEV,
-    origin,
-    host,
+  response.cookie("token", token, {
+    ...AUTH_COOKIE_OPTIONS,
+    maxAge: maxAge * 1000,
   });
-
-  response.cookie("token", token, cookieOptions);
 };
 
 export const authByGoogle = async (
@@ -160,22 +127,8 @@ export const authByGoogle = async (
       user,
     });
 
-    const isProd = process.env.NODE_ENV === "production";
     const maxAge = 3 * 24 * 60 * 60;
-    const cookieParts = [
-      `token=${token}`,
-      "HttpOnly",
-      "SameSite=Strict",
-      "Path=/",
-      `Max-Age=${maxAge}`,
-    ];
-    if (isProd) {
-      cookieParts.push("Secure");
-      cookieParts.push(
-        `Domain=${process.env.COOKIE_DOMAIN || "hirivo.yasserzaky.com"}`
-      );
-    }
-    response.setHeader("Set-Cookie", [cookieParts.join("; ")]);
+    setAuthCookie(request, response, token, maxAge);
 
     response.status(200).json({ token, user });
   } catch (error: any) {
@@ -406,13 +359,8 @@ export const logout = async (request: Request, response: Response) => {
   try {
     console.log("🍪 Logged out successfully");
 
-    // Clear the token cookie
     response
-      .clearCookie("token", {
-        path: "/",
-        httpOnly: true,
-        sameSite: "strict" as const,
-      })
+      .clearCookie("token", AUTH_COOKIE_OPTIONS)
       .status(200)
       .json({ message: "🍪 Logged out successfully" });
   } catch (error: any) {

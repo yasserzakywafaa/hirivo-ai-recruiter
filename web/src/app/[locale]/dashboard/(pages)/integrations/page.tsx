@@ -21,7 +21,7 @@ export const generateMetadata = async ({
       title: "Integrations - Dashboard",
       description:
         "Integrations Dashboard: Streamline your hiring process with powerful AI automation and qualify candidates 20x faster with Hirivo.",
-      url: `${APP_CONSTANTS.APP_URL}${routes.dashboard.integrations}`,
+      url: `${APP_CONSTANTS.URL}${routes.dashboard.integrations}`,
       type: "website",
       locale: locale,
       siteName: "Hirivo",

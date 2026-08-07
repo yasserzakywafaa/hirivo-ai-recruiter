@@ -161,20 +161,12 @@ const CONFIG = {
       ? process.env.PUBLIC_URL_SERVER_DEV
       : process.env.PUBLIC_URL_SERVER_PROD),
 
-  //  Main URL (Marketing Pages)
-  MAIN_URL:
+  // Client site URL (single domain)
+  URL:
     process.env.LOCAL_CLIENT_URL ||
     (process.env.NODE_ENV === "development"
-      ? process.env.PUBLIC_DEV_MAIN_URL
-      : process.env.PUBLIC_PROD_MAIN_URL),
-
-  // App URL (Dashboard)
-  APP_URL:
-    process.env.LOCAL_CLIENT_URL ||
-    (process.env.NODE_ENV === "development"
-      ? process.env.PUBLIC_DEV_APP_URL
-      : process.env.PUBLIC_PROD_APP_URL),
-  DOMAIN_FOR_COOKIE: "hirivo.yasserzaky.com",
+      ? process.env.PUBLIC_DEV_URL
+      : process.env.PUBLIC_PROD_URL),
 
   // Google Indexing
   GOOGLE_INDEXING_DRY_RUN: process.env.GOOGLE_INDEXING_DRY_RUN,

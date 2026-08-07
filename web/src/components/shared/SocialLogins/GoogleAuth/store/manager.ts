@@ -35,7 +35,7 @@ export const useGoogleAuthManager = (
       // If authType is provided, we use the current location as callback to return to
       let callbackUrl = authType
         ? window.location.href
-        : `${APP_CONSTANTS.APP_URL}${routes.dashboard.integrations}`;
+        : `${APP_CONSTANTS.URL}${routes.dashboard.integrations}`;
 
       // Add invitation code to callback URL if provided
       if (invitationCode && authType) {

@@ -19,10 +19,10 @@ export const generateMetadata = async (
   const title = t("PAGES.PRIVACY_POLICY.META_DATA.TITLE");
   const description = t("PAGES.PRIVACY_POLICY.META_DATA.DESCRIPTION");
   const keywords = t("PAGES.PRIVACY_POLICY.META_DATA.KEYWORDS");
-  const url = `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.privacyPolicy}`;
+  const url = `${APP_CONSTANTS.URL}/${locale}${routes.privacyPolicy}`;
   const images = [
     {
-      url: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
       width: 921,
       height: 219,
     },
@@ -49,9 +49,9 @@ export const generateMetadata = async (
     alternates: {
       canonical: url,
       languages: {
-        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.MAIN_URL}/en${routes.privacyPolicy}`,
-        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.MAIN_URL}/de${routes.privacyPolicy}`,
-        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.MAIN_URL}/ar${routes.privacyPolicy}`,
+        [LocaleCodeEnum.ENGLISH]: `${APP_CONSTANTS.URL}/en${routes.privacyPolicy}`,
+        [LocaleCodeEnum.GERMAN]: `${APP_CONSTANTS.URL}/de${routes.privacyPolicy}`,
+        [LocaleCodeEnum.ARABIC]: `${APP_CONSTANTS.URL}/ar${routes.privacyPolicy}`,
       },
     },
     robots: {
@@ -72,7 +72,7 @@ const PrivacyPage = async ({ params }: { params: tParams }) => {
     "@type": "WebPage",
     name: t("PAGES.PRIVACY_POLICY.META_DATA.TITLE"),
     description: t("PAGES.PRIVACY_POLICY.META_DATA.DESCRIPTION"),
-    url: `${APP_CONSTANTS.MAIN_URL}/${locale}${routes.privacyPolicy}`,
+    url: `${APP_CONSTANTS.URL}/${locale}${routes.privacyPolicy}`,
     about: {
       "@type": "Thing",
       name: "Privacy Policy",
@@ -81,14 +81,14 @@ const PrivacyPage = async ({ params }: { params: tParams }) => {
     publisher: {
       "@type": "Organization",
       name: t("APP_NAME"),
-      url: APP_CONSTANTS.MAIN_URL,
-      logo: `${APP_CONSTANTS.MAIN_URL}/images/hirivo_og.svg`,
+      url: APP_CONSTANTS.URL,
+      logo: `${APP_CONSTANTS.URL}/images/hirivo_og.svg`,
     },
     inLanguage: locale,
     isPartOf: {
       "@type": "WebSite",
       name: t("APP_NAME"),
-      url: APP_CONSTANTS.MAIN_URL,
+      url: APP_CONSTANTS.URL,
     },
   };
 
