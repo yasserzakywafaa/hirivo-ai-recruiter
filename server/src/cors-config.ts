@@ -1,65 +1,58 @@
-import cors, { CorsOptions } from "cors";
-
 import CONFIG from "./config";
 import { Express } from "express";
+import { createCors } from "@yasserzakywafaa/server-core";
 
 export const getAllowedOrigins = (): string[] => {
-  const { IS_DEV, PUBLIC_URLS_CLIENT_DEV, IS_PROD, PUBLIC_URLS_CLIENT_PROD } =
-    CONFIG;
-  if (IS_DEV && PUBLIC_URLS_CLIENT_DEV) {
+  const {
+    IS_LOCAL,
+    IS_DEV,
+    PUBLIC_URLS_CLIENT_DEV,
+    IS_PROD,
+    PUBLIC_URLS_CLIENT_PROD,
+  } = CONFIG;
+
+  if ((IS_LOCAL || IS_DEV) && PUBLIC_URLS_CLIENT_DEV) {
     return PUBLIC_URLS_CLIENT_DEV.split(", ");
   }
   if (IS_PROD && PUBLIC_URLS_CLIENT_PROD) {
     return PUBLIC_URLS_CLIENT_PROD.split(", ");
   }
 
-  return [];
+  return ["https://hirivo.yasserzaky.com"];
 };
 
-const corsOptions: CorsOptions = {
-  origin: (origin: string, callback: Function) => {
-    const allowedOrigins = getAllowedOrigins();
-
-    // In development, allow localhost origins and all subdomains
-    if (CONFIG.IS_DEV) {
-      if (
-        !origin ||
-        origin.startsWith("http://localhost:") ||
-        allowedOrigins.indexOf(origin) !== -1
-      ) {
-        callback(null, true);
-        console.log(`🔍 CORS origin: ${origin}`);
-      } else {
-        console.error(`❌ Not allowed by CORS: ${origin}`);
-        callback(new Error("❌ Not allowed by CORS"));
-      }
-    } else {
-      // Production behavior
-      if (!origin || allowedOrigins.indexOf(origin) !== -1) {
-        callback(null, true);
-      } else {
-        console.error(`❌ Not allowed by CORS: ${origin}`);
-        callback(new Error("❌ Not allowed by CORS"));
-      }
-    }
+const corsConfig = createCors({
+  allowedOrigins: getAllowedOrigins(),
+  allowRequestsWithoutOrigin: true,
+  vercelPreview: {
+    enabled: true,
+    hostnameSuffix: ".vercel.app",
+    secret: process.env.PREVIEW_SECRET,
+    secretHeader: "x-preview-secret",
+    requireSecret: true,
   },
-  // origin: "*",
-  exposedHeaders: ["Set-Cookie"],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: [
     "Content-Type",
     "Authorization",
     "X-Custom-Header",
     "X-Requested-With",
+    "X-Preview-Secret",
   ],
-  credentials: true, // Allow credentials (cookies, authorization headers)
+  exposedHeaders: ["Set-Cookie"],
+  credentials: true,
   optionsSuccessStatus: 204,
-  maxAge: 86400, // 24 hours
-};
+  onDeniedOrigin: (origin) => {
+    console.error(`❌ Not allowed by CORS: ${origin}`);
+  },
+});
 
-const handleCorsConfig = (expressApp: Express) => {
-  expressApp.use(cors(corsOptions));
-  expressApp.options("*", cors(corsOptions));
+export const verifyPreviewSecret = corsConfig.verifyPreviewSecret;
+
+const handleCorsConfig = (expressApp: Express): void => {
+  expressApp.use(corsConfig.middleware);
+  expressApp.options("*", corsConfig.preflightMiddleware);
+  expressApp.use(corsConfig.verifyPreviewSecret);
 };
 
 export default handleCorsConfig;

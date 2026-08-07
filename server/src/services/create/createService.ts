@@ -13,7 +13,7 @@ import {
 
 import CONFIG from "../../config";
 import { ObjectId } from "mongodb";
-import OpenAi from "openai";
+import { handleOpenRouterAIRequest } from "../../utils/openRouterClient";
 import getUserType from "../../utils/getUserType";
 import { updateDocument } from "../../models/mongoDb/crudOperations";
 
@@ -25,8 +25,11 @@ export const handleCreateRequest = async (
   try {
     console.log("🛠️  Sending Request to AI to Create  🛠️");
 
-    const createRequest = await new OpenAi().chat.completions.create({
-      messages: [
+    const createRequest = await handleOpenRouterAIRequest(
+      CONFIG.OPENROUTER_DEFAULT_MODEL_NAME ||
+        CONFIG.OPENAI_MODEL_NAME ||
+        "openai/gpt-4o",
+      [
         {
           role: "system",
           content: ``,
@@ -36,14 +39,13 @@ export const handleCreateRequest = async (
           content: prompt,
         },
       ],
-      model: CONFIG.OPENAI_MODEL_NAME ?? "gpt-4o",
-      n: 1,
-      max_tokens: maxPromptTokens,
-      temperature: 1,
-      response_format: {
-        type: "json_object",
-      },
-    });
+      {
+        max_tokens: maxPromptTokens,
+        response_format: {
+          type: "json_object",
+        },
+      }
+    );
 
     const finishReason = createRequest.choices[0].finish_reason;
     const response = createRequest.choices[0].message.content;

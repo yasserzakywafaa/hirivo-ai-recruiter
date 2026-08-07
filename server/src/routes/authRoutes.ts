@@ -33,6 +33,10 @@ authRouter.post(
 
 authRouter.post(END_POINTS.AUTH.LOGOUT, AuthController.logout);
 
+authRouter.post(END_POINTS.AUTH.REFRESH_TOKEN, AuthController.refreshToken);
+
+authRouter.get(END_POINTS.AUTH.VERIFY_TOKEN, AuthController.verifyToken);
+
 // Protected routes
 authRouter.get(
   END_POINTS.AUTH.USER_INFO,

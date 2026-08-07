@@ -67,7 +67,8 @@ const APP_CONSTANTS = {
     COOKIE_POLICY_VALUE_ACCEPTED: "cookiePolicyAccepted",
     COOKIE_POLICY_VALUE_REJECTED: "cookiePolicyRejected",
     COOKIE_NEXT_LOCALE: "NEXT_LOCALE",
-    TOKEN: "token",
+    ACCESS_TOKEN: "accessToken",
+    REFRESH_TOKEN: "refreshToken",
   },
   APP_THEME_CLASS: {
     DARK: "dark",

@@ -17,7 +17,7 @@ import { ObjectId } from "mongodb";
 import { User } from "../models/types";
 import { handleGoogleLoginOrRegister } from "../services/auth/auth";
 import { sendInterviewLinkEmail } from "../services/emailService";
-import { setAuthCookie } from "./AuthController";
+import { issueAuthSession } from "../utils/authSession";
 
 // OAuth initiate - redirect user to Google
 export const initiateGoogleAuth = async (
@@ -144,14 +144,12 @@ export const handleGoogleCallback = async (
       const googleUser = await exchangeCodeForAuthTokens(authCode);
 
       // Login or register user
-      const { token, user, isNewUser } = await handleGoogleLoginOrRegister(
+      const { user, isNewUser } = await handleGoogleLoginOrRegister(
         googleUser,
         invitationCode
       );
 
-      // Set auth cookie
-      const maxAge = 7 * 24 * 60 * 60; // 7 days
-      setAuthCookie(request, response, token, maxAge);
+      const accessToken = issueAuthSession(response, user as User);
 
       console.log("✅ Google Auth successful:", {
         email: user.email,
@@ -159,8 +157,7 @@ export const handleGoogleCallback = async (
       });
 
       const separator = redirectUrl.includes("?") ? "&" : "?";
-      // Redirect with token
-      return response.redirect(`${redirectUrl}${separator}token=${token}`);
+      return response.redirect(`${redirectUrl}${separator}token=${accessToken}`);
     } else {
       // Integration flow
       console.log("🔧 Processing Google Integration Callback");

@@ -1,4 +1,4 @@
-import { CookieOptions, NextFunction, Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import {
   DBCollectionsEnum,
   getDocumentByFieldFromDb,
@@ -15,37 +15,18 @@ import {
   handleChangePassword,
   handleCheckUserExists,
   handleLoginUser,
-  handleRefreshToken,
   handleRegisterUser,
   handleUpdateUserInfo,
   handleUploadUserProfilePicture,
-  handleVerifyToken,
+  stripPasswordFromUser,
 } from "../services/auth/auth";
-import jwt, { JwtPayload } from "jsonwebtoken";
+import { JwtPayload } from "jsonwebtoken";
 
 import CONFIG from "../config";
 import { ObjectId } from "mongodb";
 import axios from "axios";
-
-const AUTH_COOKIE_OPTIONS: CookieOptions = {
-  httpOnly: true,
-  path: "/",
-  sameSite: "strict",
-  secure: CONFIG.IS_PROD,
-};
-
-// Host-only cookie on the API (same approach as TalePod — no Domain attribute)
-export const setAuthCookie = (
-  _request: Request,
-  response: Response,
-  token: string,
-  maxAge: number
-) => {
-  response.cookie("token", token, {
-    ...AUTH_COOKIE_OPTIONS,
-    maxAge: maxAge * 1000,
-  });
-};
+import { TokenService } from "../services/tokenService";
+import { issueAuthSession } from "../utils/authSession";
 
 export const authByGoogle = async (
   request: Request,
@@ -59,7 +40,6 @@ export const authByGoogle = async (
   }
 
   try {
-    // Verify the ID token with Google
     const verifyResponse = await axios.get(
       `https://oauth2.googleapis.com/tokeninfo?id_token=${idToken}`
     );
@@ -94,14 +74,12 @@ export const authByGoogle = async (
     };
 
     try {
-      // Check if the user exists
       const userDocument = await getDocumentByFieldFromDb(
         "userId",
         userId,
         DBCollectionsEnum.users
       );
       if (!userDocument) {
-        // If user doesn't exist, create a new user record
         const newUserId = await saveUserDataToDb(user);
         user = {
           ...user,
@@ -117,20 +95,15 @@ export const authByGoogle = async (
       });
     }
 
-    // Generate a JWT for the session
-    const token = jwt.sign(user, CONFIG.JWT_SECRET!, {
-      expiresIn: "1h",
-    });
+    const accessToken = issueAuthSession(response, user);
+    const userWithoutPassword = stripPasswordFromUser(user);
+
     console.log("ℹ️  authByGoogle", {
       userName: `${user.name.givenName} ${user.name.familyName}`,
       userEmail: user.email,
-      user,
     });
 
-    const maxAge = 3 * 24 * 60 * 60;
-    setAuthCookie(request, response, token, maxAge);
-
-    response.status(200).json({ token, user });
+    response.status(200).json({ token: accessToken, user: userWithoutPassword });
   } catch (error: any) {
     next({
       message: `❌ Failed to authenticate with Google:>>> ${error.message}`,
@@ -142,7 +115,7 @@ export const authByGoogle = async (
 export const getUserInfo = async (
   request: Request,
   response: Response,
-  next: NextFunction
+  _next: NextFunction
 ) => {
   console.log("⌛︎ Getting User Info...", {
     request: decodeURIComponent(request.path),
@@ -165,10 +138,7 @@ export const getUserInfo = async (
       userName: `${userDocument.name.givenName} ${userDocument.name.familyName}`,
     });
 
-    // Remove password from response
-    const { password: _, ...userWithoutPassword } = userDocument;
-
-    response.status(200).json(userWithoutPassword);
+    response.status(200).json(stripPasswordFromUser(userDocument));
   } catch (error) {
     response
       .status(500)
@@ -179,13 +149,12 @@ export const getUserInfo = async (
 export const updateUserInfo = async (
   request: Request,
   response: Response,
-  next: NextFunction
+  _next: NextFunction
 ) => {
   const { userId } = request.params;
   const { pictureOperation, givenName, familyName, ...updateData } =
     request.body;
 
-  // Reconstruct name object if name fields are provided
   if (givenName || familyName) {
     updateData.name = {
       givenName: givenName || "",
@@ -197,14 +166,12 @@ export const updateUserInfo = async (
     let shouldUpdatePicture = false;
     let pictureUrl: string | null | undefined;
 
-    // Handle profile picture upload if file is provided
     const files = request.files as
       | { [fieldname: string]: Express.Multer.File[] }
       | undefined;
     const pictureFile = files?.[CONFIG.REQUEST_FILE_NAME]?.[0];
 
     if (pictureOperation === "update" && pictureFile) {
-      // Validate file type
       const allowedTypes = [
         "image/jpeg",
         "image/png",
@@ -219,8 +186,7 @@ export const updateUserInfo = async (
         return;
       }
 
-      // Validate file size (max 5MB)
-      const maxSize = 5 * 1024 * 1024; // 5MB
+      const maxSize = 5 * 1024 * 1024;
       if (pictureFile.size > maxSize) {
         response.status(400).json({
           message: "❌ File size too large. Maximum size is 5MB.",
@@ -228,7 +194,6 @@ export const updateUserInfo = async (
         return;
       }
 
-      // Upload profile picture and get URL
       pictureUrl = await handleUploadUserProfilePicture(userId, pictureFile);
       shouldUpdatePicture = true;
     } else if (pictureOperation === "remove") {
@@ -278,8 +243,7 @@ export const register = async (
   }
 
   try {
-    const maxAge = 3 * 24 * 60 * 60;
-    const { isAuthenticated, token, user } = await handleRegisterUser({
+    const { isAuthenticated, user } = await handleRegisterUser({
       firstName,
       lastName,
       email,
@@ -288,9 +252,7 @@ export const register = async (
       invitationCode,
     });
 
-    if (token) {
-      setAuthCookie(request, response, token, maxAge);
-    }
+    const token = user ? issueAuthSession(response, user as User) : null;
 
     response.status(201).json({ isAuthenticated, token, user });
   } catch (error: any) {
@@ -320,19 +282,15 @@ export const login = async (
   }
 
   try {
-    const { isAuthenticated, token, user } = await handleLoginUser({
+    const { isAuthenticated, user } = await handleLoginUser({
       email,
       password,
     });
-    const maxAge = 7 * 24 * 60 * 60; // 7 days
 
-    if (token) {
-      setAuthCookie(request, response, token, maxAge);
-    }
+    const token = user ? issueAuthSession(response, user as User) : null;
 
     console.log("🍪 Login successful", {
       isAuthenticated,
-      // token,
       userName: `${user.name.givenName} ${user.name.familyName}`,
       userEmail: user.email,
     });
@@ -340,7 +298,6 @@ export const login = async (
     response.status(200).json({ isAuthenticated, token, user });
   } catch (error: any) {
     if (error instanceof Error) {
-      // Check if it's a blocked user error
       if (error.message.includes("blocked")) {
         response.status(403).json({ message: error.message });
       } else {
@@ -355,14 +312,10 @@ export const login = async (
   }
 };
 
-export const logout = async (request: Request, response: Response) => {
+export const logout = async (_request: Request, response: Response) => {
   try {
-    console.log("🍪 Logged out successfully");
-
-    response
-      .clearCookie("token", AUTH_COOKIE_OPTIONS)
-      .status(200)
-      .json({ message: "🍪 Logged out successfully" });
+    TokenService.clearTokenCookies(response);
+    response.status(200).json({ message: "🍪 Logged out successfully" });
   } catch (error: any) {
     console.error("❌ Logout error:", {
       errorMessage: error.message,
@@ -375,24 +328,18 @@ export const logout = async (request: Request, response: Response) => {
 export const verifyToken = async (
   request: Request,
   response: Response,
-  next: NextFunction
+  _next: NextFunction
 ) => {
-  const token = request.cookies.token;
+  const { accessToken } = TokenService.extractTokenFromCookies(request);
 
-  if (!token) {
+  if (!accessToken) {
     response.status(401).json({ message: "❌ No token provided" });
     return;
   }
 
   try {
-    const { token: verifiedToken, message } = await handleVerifyToken(token);
-
-    if (!verifiedToken) {
-      response.status(401).json({ message });
-      return;
-    }
-
-    response.status(200).json({ message });
+    TokenService.verifyAccessToken(accessToken);
+    response.status(200).json({ message: "✅ Token is valid" });
   } catch (error: any) {
     response.status(401).json({
       message: "❌ Invalid token",
@@ -405,38 +352,40 @@ export const verifyToken = async (
 export const refreshToken = async (
   request: Request,
   response: Response,
-  next: NextFunction
+  _next: NextFunction
 ) => {
-  const token = request.cookies.token;
+  const refreshTokenValue = TokenService.extractRefreshToken(request);
 
-  console.log("ℹ️  refreshToken", { token });
-
-  if (!token) {
-    response.status(401).json({ message: "❌ No token provided" });
+  if (!refreshTokenValue) {
+    response.status(401).json({ message: "❌ No refresh token provided" });
     return;
   }
 
   try {
-    const result = await handleRefreshToken(token);
-    if (result.token) {
-      // Set new token in cookies
-      setAuthCookie(request, response, result.token, 7 * 24 * 60 * 60);
+    const decoded = TokenService.verifyRefreshToken(refreshTokenValue);
+    const tokenPair = TokenService.generateTokenPair(
+      {
+        userId: decoded.userId,
+        email: decoded.email,
+      },
+      decoded.tokenVersion
+    );
 
-      response.status(200).json({ message: "🍪 Token refreshed successfully" });
+    TokenService.setTokenCookies(response, tokenPair);
 
-      return response.status(200).json({ token: result.token });
-    } else {
-      return response.status(401).json({ message: result.message });
-    }
+    response.status(200).json({
+      message: "🍪 Token refreshed successfully",
+      token: tokenPair.accessToken,
+    });
   } catch (error) {
-    return response.status(401).json({ message: "❌ Token refresh failed" });
+    response.status(401).json({ message: "❌ Token refresh failed" });
   }
 };
 
 export const changePassword = async (
   request: Request,
   response: Response,
-  next: NextFunction
+  _next: NextFunction
 ) => {
   const { userId } = request.params;
   const { newPassword, confirmPassword } = request.body;
@@ -479,7 +428,7 @@ export const changePassword = async (
 export const checkUserExists = async (
   request: Request,
   response: Response,
-  next: NextFunction
+  _next: NextFunction
 ) => {
   const { email } = request.query;
 
@@ -511,7 +460,6 @@ export const checkUserExists = async (
 };
 
 const AuthController = {
-  setAuthCookie,
   authByGoogle,
   getUserInfo,
   updateUserInfo,

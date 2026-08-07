@@ -1,5 +1,6 @@
 import CONFIG from "../../config";
 import OpenAI from "openai";
+import { handleOpenRouterAIRequest } from "../../utils/openRouterClient";
 
 interface GetOpenAICompletionArgs<TResponse> {
   prompt: string;
@@ -18,30 +19,27 @@ interface GetOpenAIFileExtractionArgs {
 
 export const getOpenAIChatCompletion = async <TResponse>({
   prompt,
-  model = CONFIG.OPENAI_MODEL_NAME || CONFIG.DEFAULT_OPENAI_MODEL_NAME,
+  model = CONFIG.OPENROUTER_DEFAULT_MODEL_NAME ||
+    CONFIG.OPENAI_MODEL_NAME ||
+    CONFIG.DEFAULT_OPENAI_MODEL_NAME,
   temperature = 1,
   responseFormat = { type: "json_object" },
 }: GetOpenAICompletionArgs<TResponse>): Promise<TResponse> => {
-  const openai = new OpenAI({
-    apiKey: CONFIG.OPENAI_API_KEY,
-  });
+  console.log("🤖 Sending prompt to OpenRouter via reusable service...");
 
-  console.log("🤖 Sending prompt to OpenAI via reusable service...");
-
-  const openaiResponse = await openai.chat.completions.create({
-    model,
-    messages: [{ role: "user", content: prompt }],
+  const openaiResponse = await handleOpenRouterAIRequest(model, [
+    { role: "user", content: prompt },
+  ], {
     response_format: responseFormat,
-    temperature,
   });
 
   const openaiResponseContent = openaiResponse.choices[0]?.message?.content;
 
-  console.log("✅ OpenAI response received.");
+  console.log("✅ OpenRouter response received.");
 
   if (!openaiResponseContent) {
-    console.error("❌ OpenAI returned an empty response content.");
-    throw new Error("OpenAI returned an empty response.");
+    console.error("❌ OpenRouter returned an empty response content.");
+    throw new Error("OpenRouter returned an empty response.");
   }
 
   return JSON.parse(openaiResponseContent) as TResponse;
@@ -65,22 +63,19 @@ export const getOpenAIFileTextExtraction = async ({
   console.log("🤖 Uploading file to OpenAI for text extraction...");
 
   try {
-    // Create a File object from the buffer
     const file = new File([fileBuffer as unknown as BlobPart], fileName, {
       type: fileName.endsWith(".pdf")
         ? "application/pdf"
         : "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     });
 
-    // Upload the file to OpenAI
     const uploadedFile = await openai.files.create({
       file: file,
-      purpose: "assistants", // or "vision" depending on your use case
+      purpose: "assistants",
     });
 
     console.log(`📁 File uploaded successfully: ${uploadedFile.id}`);
 
-    // Use the file in a chat completion
     const response = await openai.chat.completions.create({
       model,
       messages: [
@@ -111,7 +106,6 @@ export const getOpenAIFileTextExtraction = async ({
 
     console.log("✅ OpenAI File text extraction successful!");
 
-    // Clean up: delete the uploaded file
     try {
       await openai.files.delete(uploadedFile.id);
       console.log("🗑️ Uploaded file cleaned up successfully");
@@ -125,7 +119,7 @@ export const getOpenAIFileTextExtraction = async ({
     throw new Error(
       `OpenAI File API failed: ${
         error instanceof Error ? error.message : "Unknown error"
-      }`,
+      }`
     );
   }
 };

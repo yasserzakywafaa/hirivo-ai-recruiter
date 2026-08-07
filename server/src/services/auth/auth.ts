@@ -23,7 +23,6 @@ import CONFIG from "../../config";
 import { ObjectId } from "mongodb";
 import bcrypt from "bcryptjs";
 import { createTempFileFromBuffer } from "../../utils/fileSystem";
-import jwt from "jsonwebtoken";
 import path from "path";
 
 interface RegisterData {
@@ -167,50 +166,9 @@ export const handleUploadUserProfilePicture = async (
   }
 };
 
-export const handleVerifyToken = (token: string) => {
-  if (!token) {
-    return { message: "❌ No token provided" };
-  }
-
-  try {
-    const decoded = jwt.verify(token, CONFIG.JWT_SECRET!) as User & {
-      _id: ObjectId;
-      exp: number;
-    };
-    // Add expiration check
-    if (decoded.exp && decoded.exp < Date.now() / 1000) {
-      return { message: "❌ Token expired" };
-    }
-
-    return { token: decoded };
-  } catch (error) {
-    return { message: "❌ Invalid token" };
-  }
-};
-
-export const handleRefreshToken = async (token: string) => {
-  if (!token) {
-    return { message: "❌ No token provided" };
-  }
-
-  try {
-    const decoded = jwt.verify(token, CONFIG.JWT_SECRET!) as User & {
-      _id: ObjectId;
-      tokenVersion: number;
-    };
-    // Add token rotation logic
-    const newToken = jwt.sign(
-      {
-        userId: decoded.userId,
-        tokenVersion: decoded.tokenVersion + 1,
-      },
-      CONFIG.JWT_SECRET!,
-      { expiresIn: "7h" }
-    );
-    return { token: newToken };
-  } catch (error) {
-    return { message: "❌ Invalid token" };
-  }
+export const stripPasswordFromUser = (user: User) => {
+  const { password: _, ...userWithoutPassword } = user;
+  return userWithoutPassword;
 };
 
 export const handleRegisterUser = async (
@@ -298,13 +256,7 @@ export const handleRegisterUser = async (
       userId: userWithId.userId,
     });
 
-    // Generate JWT
-    const token = jwt.sign(userWithId, CONFIG.JWT_SECRET!, {
-      expiresIn: "1h",
-    });
-
-    // Remove password from response
-    const { password: _, ...userWithoutPassword } = userWithId;
+    const userWithoutPassword = stripPasswordFromUser(userWithId);
 
     console.log("✅ User registered successfully 🔐", {
       user: `${userWithoutPassword.name.givenName} ${userWithoutPassword.name.familyName}`,
@@ -316,7 +268,6 @@ export const handleRegisterUser = async (
     });
 
     return {
-      token,
       user: userWithoutPassword,
       isAuthenticated: true,
     };
@@ -358,28 +309,9 @@ export const handleLoginUser = async (data: LoginData) => {
     lastLogin: new Date(),
   });
 
-  // Create a minimal payload for JWT (only essential data)
-  const jwtPayload = {
-    _id: user._id,
-    userId: user.userId,
-    email: user.email,
-    name: user.name,
-    picture: user.picture,
-    role: user.roles,
-    companyId: user.companyId,
-    status: user.status,
-  };
-
-  // Generate JWT
-  const token = jwt.sign(jwtPayload, CONFIG.JWT_SECRET!, {
-    expiresIn: "24h",
-  });
-
-  // Remove password from response
-  const { password: _, ...userWithoutPassword } = user;
+  const userWithoutPassword = stripPasswordFromUser(user);
 
   return {
-    token,
     user: userWithoutPassword,
     isAuthenticated: true,
   };
@@ -419,28 +351,9 @@ export const handleGoogleLoginOrRegister = async (
       });
     }
 
-    // Create a minimal payload for JWT
-    const jwtPayload = {
-      _id: user._id,
-      userId: user.userId,
-      email: user.email,
-      name: user.name,
-      picture: user.picture,
-      role: user.roles,
-      companyId: user.companyId,
-      status: user.status,
-    };
-
-    // Generate JWT
-    const token = jwt.sign(jwtPayload, CONFIG.JWT_SECRET!, {
-      expiresIn: "24h",
-    });
-
-    // Remove password from response
-    const { password: _, ...userWithoutPassword } = user;
+    const userWithoutPassword = stripPasswordFromUser(user);
 
     return {
-      token,
       user: userWithoutPassword,
       isAuthenticated: true,
       isNewUser: false,
@@ -493,13 +406,7 @@ export const handleGoogleLoginOrRegister = async (
         userId: userWithId.userId,
       });
 
-      // Generate JWT
-      const token = jwt.sign(userWithId, CONFIG.JWT_SECRET!, {
-        expiresIn: "1h",
-      });
-
-      // Remove password from response
-      const { password: _, ...userWithoutPassword } = userWithId;
+      const userWithoutPassword = stripPasswordFromUser(userWithId);
 
       console.log("✅ User registered successfully via Google 🔐", {
         user: `${userWithoutPassword.name.givenName} ${userWithoutPassword.name.familyName}`,
@@ -509,7 +416,6 @@ export const handleGoogleLoginOrRegister = async (
       });
 
       return {
-        token,
         user: userWithoutPassword,
         isAuthenticated: true,
         isNewUser: true,
@@ -554,28 +460,9 @@ export const handleMicrosoftLoginOrRegister = async (
       });
     }
 
-    // Create a minimal payload for JWT
-    const jwtPayload = {
-      _id: user._id,
-      userId: user.userId,
-      email: user.email,
-      name: user.name,
-      picture: user.picture,
-      role: user.roles,
-      companyId: user.companyId,
-      status: user.status,
-    };
-
-    // Generate JWT
-    const token = jwt.sign(jwtPayload, CONFIG.JWT_SECRET!, {
-      expiresIn: "24h",
-    });
-
-    // Remove password from response
-    const { password: _, ...userWithoutPassword } = user;
+    const userWithoutPassword = stripPasswordFromUser(user);
 
     return {
-      token,
       user: userWithoutPassword,
       isAuthenticated: true,
       isNewUser: false,
@@ -628,13 +515,7 @@ export const handleMicrosoftLoginOrRegister = async (
         userId: userWithId.userId,
       });
 
-      // Generate JWT
-      const token = jwt.sign(userWithId, CONFIG.JWT_SECRET!, {
-        expiresIn: "1h",
-      });
-
-      // Remove password from response
-      const { password: _, ...userWithoutPassword } = userWithId;
+      const userWithoutPassword = stripPasswordFromUser(userWithId);
 
       console.log("✅ User registered successfully via Microsoft 🔐", {
         user: `${userWithoutPassword.name.givenName} ${userWithoutPassword.name.familyName}`,
@@ -644,7 +525,6 @@ export const handleMicrosoftLoginOrRegister = async (
       });
 
       return {
-        token,
         user: userWithoutPassword,
         isAuthenticated: true,
         isNewUser: true,

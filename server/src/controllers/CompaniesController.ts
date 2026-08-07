@@ -10,13 +10,12 @@ import {
   handleUploadCompanyLogo,
 } from "../services/companies";
 
-import AuthController from "./AuthController";
-import CONFIG from "../config";
 import { CompanyJoinStatus } from "../models/types/company";
-import { UserRoleEnum } from "../models/types/user";
+import { User, UserRoleEnum } from "../models/types/user";
 import { findCompanyAdminUser } from "../services/interview/billingService";
-import jwt from "jsonwebtoken";
+import { issueAuthSession } from "../utils/authSession";
 import { updateUserInDb } from "../models/mongoDb";
+import CONFIG from "../config";
 
 const createCompany = async (req: Request, res: Response): Promise<void> => {
   const user = req.user; // From authentication middleware
@@ -104,12 +103,7 @@ const createCompany = async (req: Request, res: Response): Promise<void> => {
       throw new Error("❌ Failed to fetch updated user data");
     }
 
-    // Generate a new JWT token with the updated user data (including companyId)
-    const newToken = jwt.sign(updatedUser, CONFIG.JWT_SECRET!, {
-      expiresIn: "7h",
-    });
-
-    AuthController.setAuthCookie(req, res, newToken, 7 * 24 * 60 * 60);
+    issueAuthSession(res, updatedUser as User);
 
     res.status(200).json({
       message: result.message,

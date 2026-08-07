@@ -25,6 +25,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { handleRegisterService } from "@/src/lib/services/auth/authService";
 import routes from "@/src/lib/application/routes";
+import { getUserIdFromAccessToken } from "@/src/lib/utils/decodeAccessToken";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useEffect } from "react";
 import { useLoginModalContext } from "../../Modals/LoginModal/store/Provider";
@@ -77,7 +78,7 @@ const RegisterForm = (props: RegisterFormProps) => {
   } = useLoginModalContext();
 
   const {
-    manager: { handleSetAuthInfo },
+    manager: { handleSetAuthInfo, handleFetchUserInfo },
   } = useApplicationContext();
 
   useEffect(() => {
@@ -86,14 +87,12 @@ const RegisterForm = (props: RegisterFormProps) => {
     const provider = searchParams.get("provider") || "Google";
 
     if (error) {
-      // Only show notification if we're on the register page to avoid infinite loops
       if (isRegisterPage) {
         Notify({
           type: "error",
           content: `${provider} registration failed`,
         });
       }
-      // Remove error from URL to prevent re-triggering
       if (error && isRegisterPage) {
         const newSearchParams = new URLSearchParams(searchParams.toString());
         newSearchParams.delete("error");
@@ -101,41 +100,37 @@ const RegisterForm = (props: RegisterFormProps) => {
         router.replace(`${pathname}?${newSearchParams.toString()}`);
       }
     } else if (token) {
-      try {
-        const base64Url = token.split(".")[1];
-        const base64 = base64Url?.replace(/-/g, "+").replace(/_/g, "/");
-        const jsonPayload = base64
-          ? decodeURIComponent(
-              window
-                .atob(base64)
-                .split("")
-                .map(function (c) {
-                  return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
-                })
-                .join("")
-            )
-          : "";
-        const user = JSON.parse(jsonPayload);
+      const completeOAuthRegistration = async () => {
+        try {
+          const userId = getUserIdFromAccessToken(token);
+          if (!userId) {
+            throw new Error("Missing user id in access token");
+          }
 
-        handleSetAuthInfo({
-          isAuthenticated: true,
-          user,
-        });
-        Notify({
-          type: "success",
-          content: `Welcome ${user?.name?.givenName || ""}! 👋🏻`,
-        });
+          const user = await handleFetchUserInfo(userId);
 
-        setTimeout(() => {
-          router.push(routes.dashboard.root);
-        }, 100);
-      } catch (error) {
-        console.error("Failed to process Google registration:", error);
-        Notify({
-          type: "error",
-          content: "Failed to process Google registration",
-        });
-      }
+          handleSetAuthInfo({
+            isAuthenticated: true,
+            user,
+          });
+          Notify({
+            type: "success",
+            content: `Welcome ${user?.name?.givenName || ""}! 👋🏻`,
+          });
+
+          setTimeout(() => {
+            router.push(routes.dashboard.root);
+          }, 100);
+        } catch (error) {
+          console.error("Failed to process OAuth registration:", error);
+          Notify({
+            type: "error",
+            content: "Failed to process OAuth registration",
+          });
+        }
+      };
+
+      void completeOAuthRegistration();
     }
   }, [searchParams]);
 

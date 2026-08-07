@@ -14,8 +14,9 @@ import { NextFunction, Request, Response } from "express";
 
 import CONFIG from "../config";
 import { ObjectId } from "mongodb";
+import { User } from "../models/types/user";
 import { handleMicrosoftLoginOrRegister } from "../services/auth/auth";
-import { setAuthCookie } from "./AuthController";
+import { issueAuthSession } from "../utils/authSession";
 
 // OAuth initiate - redirect user to Microsoft
 export const initiateMicrosoftAuth = async (
@@ -177,14 +178,12 @@ export const handleMicrosoftCallback = async (
       const microsoftUser = await exchangeCodeForAuthTokens(authCode);
 
       // Login or register user
-      const { token, user, isNewUser } = await handleMicrosoftLoginOrRegister(
+      const { user, isNewUser } = await handleMicrosoftLoginOrRegister(
         microsoftUser,
         invitationCode
       );
 
-      // Set auth cookie
-      const maxAge = 7 * 24 * 60 * 60; // 7 days
-      setAuthCookie(request, response, token, maxAge);
+      const accessToken = issueAuthSession(response, user as User);
 
       console.log("✅ Microsoft Auth successful:", {
         email: user.email,
@@ -192,8 +191,7 @@ export const handleMicrosoftCallback = async (
       });
 
       const separator = redirectUrl.includes("?") ? "&" : "?";
-      // Redirect with token
-      return response.redirect(`${redirectUrl}${separator}token=${token}`);
+      return response.redirect(`${redirectUrl}${separator}token=${accessToken}`);
     } else {
       // Integration flow
       console.log("🔧 Processing Microsoft Integration Callback");

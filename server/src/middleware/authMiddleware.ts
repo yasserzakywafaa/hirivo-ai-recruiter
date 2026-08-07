@@ -1,11 +1,15 @@
-import { NextFunction, Request, Response } from "express";
+import { DBCollectionsEnum, getDocumentFromDb } from "../models/mongoDb";
+import { RequestHandler } from "express";
 
-import AuthController from "../controllers/AuthController";
-import CONFIG from "../config";
 import { ObjectId } from "mongodb";
+import { TokenService } from "../services/tokenService";
 import { User } from "../models/types/user";
-import { handleRefreshToken } from "../services/auth/auth";
-import jwt from "jsonwebtoken";
+import {
+  createCookieAuthMiddleware,
+  TokenPayload,
+} from "@yasserzakywafaa/server-core";
+
+export type RequestUser = User & { _id: ObjectId };
 
 declare global {
   namespace Express {
@@ -15,82 +19,30 @@ declare global {
   }
 }
 
-export type RequestUser = User & { _id: ObjectId };
+const coreAuthMiddleware = createCookieAuthMiddleware<User, TokenPayload>({
+  tokenService: TokenService,
+  resolveUser: async (decoded) =>
+    (await getDocumentFromDb(
+      new ObjectId(decoded.userId),
+      DBCollectionsEnum.users
+    )) as User,
+  messages: {
+    missingToken: "No access token provided",
+    invalidToken: "Invalid access token",
+    userNotFound: "User not found",
+  },
+  clearCookiesOnFailure: false,
+  resolverErrors: "unauthorized",
+});
 
-export const authenticateToken = async (
-  request: Request,
-  response: Response,
-  next: NextFunction
-) => {
-  let token: string | undefined;
-  const authHeader = request.headers["authorization"];
+export const authenticateToken: RequestHandler = (request, response, next) => {
+  const { accessToken } = TokenService.extractTokenFromCookies(request);
 
-  if (authHeader && authHeader.startsWith("Bearer ")) {
-    token = authHeader.split(" ")[1];
-  } else if (request.cookies.token) {
-    token = request.cookies.token;
+  if (!accessToken) {
+    TokenService.clearTokenCookies(response);
+    response.status(401).json({ message: "No access token provided" });
+    return;
   }
 
-  // console.log("🍪 authenticateToken:>>>", {
-  //   // token: token?.slice(0, 15),
-  //   // authHeader,
-  //   // cookies: request.cookies,
-  //   origin: request.headers.origin,
-  //   host: request.headers.host,
-  // });
-
-  if (!token) {
-    console.error("❌ No token provided!");
-    return response.status(401).json({ message: "❌ No token provided!" });
-  }
-
-  try {
-    const decoded = jwt.verify(token, CONFIG.JWT_SECRET!) as User & {
-      _id: ObjectId;
-    };
-    if (!decoded._id) {
-      console.error("❌ Invalid token format!");
-      return response.status(403).json({ message: "❌ Invalid token format!" });
-    }
-    request.user = decoded;
-    return next();
-  } catch (error: any) {
-    if (error instanceof jwt.TokenExpiredError) {
-      console.log("🔄 Token expired, attempting refresh...");
-
-      try {
-        const refreshResult = await handleRefreshToken(token);
-        if (refreshResult.token) {
-          const maxAge = 7 * 24 * 60 * 60; // 7 days
-          AuthController.setAuthCookie(
-            request,
-            response,
-            refreshResult.token,
-            maxAge
-          );
-
-          const newDecoded = jwt.verify(
-            refreshResult.token,
-            CONFIG.JWT_SECRET!
-          ) as User & {
-            _id: ObjectId;
-          };
-          request.user = newDecoded;
-          return next();
-        }
-      } catch (refreshError: any) {
-        console.error("❌ Token refresh failed!", {
-          errorMessage: refreshError.message,
-          errorName: refreshError.name,
-        });
-        return response.status(403).json({ message: "❌ Invalid token!" });
-      }
-    }
-
-    console.error("❌ Invalid token!", {
-      errorMessage: error.message,
-      errorName: error.name,
-    });
-    return response.status(403).json({ message: "❌ Invalid token!" });
-  }
+  coreAuthMiddleware(request, response, next);
 };

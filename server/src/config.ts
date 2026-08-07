@@ -30,7 +30,16 @@ const CONFIG = {
   SERVER_UPLOADED_FILES_ABSOLUTE_PATH: path.resolve("./assets/uploadedFiles"),
 
   // APIs keys for AI
-  // Openai
+  OPENROUTER_API_KEY:
+    process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY,
+  OPENROUTER_DEFAULT_MODEL_NAME:
+    process.env.OPENROUTER_DEFAULT_MODEL_NAME ||
+    process.env.OPENAI_MODEL_NAME ||
+    "openai/gpt-5-mini",
+  AI_MAX_TOKENS: {
+    DEFAULT: Number(process.env.AI_MAX_TOKENS_DEFAULT) || 4000,
+  },
+  // Openai (legacy env names — kept for file extraction and fallbacks)
   OPENAI_MODEL_NAME: process.env.OPENAI_MODEL_NAME,
   OPENAI_API_KEY: process.env.OPENAI_API_KEY,
   OPENAI_BASE_URL: process.env.OPENAI_BASE_URL,
