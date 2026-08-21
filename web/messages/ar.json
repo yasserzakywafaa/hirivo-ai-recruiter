@@ -8,7 +8,8 @@
   },
   "COMMON": {
     "YES": "نعم",
-    "NO": "لا"
+    "NO": "لا",
+    "ACCOUNT": "الحساب"
   },
   "SETTINGS": {
     "THEME": "المظهر",

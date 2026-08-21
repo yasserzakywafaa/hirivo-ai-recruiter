@@ -19,6 +19,7 @@ import routes from "@/src/lib/application/routes";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { getUserDisplayName } from "@/src/lib/utils/getUserDisplayName";
 
 interface UserAccountMenuButtonProps {
   user: User;
@@ -55,7 +56,7 @@ const UserAccountMenuButton = (props: UserAccountMenuButtonProps) => {
 
   if (!user) return null;
 
-  const userFullName = `${user.name.givenName} ${user.name.familyName.charAt(0)}.`;
+  const userFullName = getUserDisplayName(user, t("COMMON.ACCOUNT"));
 
   const handleMenuButtonClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);

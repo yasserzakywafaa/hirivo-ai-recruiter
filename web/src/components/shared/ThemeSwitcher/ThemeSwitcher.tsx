@@ -17,16 +17,19 @@ import {
 } from "@mui/icons-material";
 import { useTranslations } from "next-intl";
 
-import type { ThemePreference } from "@yasserzakywafaa/client-core";
+import {
+  THEME_PREFERENCE_OPTIONS,
+  type ThemePreference,
+} from "@yasserzakywafaa/client-core";
 
-const THEME_OPTIONS: {
-  value: ThemePreference;
-  labelKey: "THEME_SYSTEM" | "THEME_LIGHT" | "THEME_DARK";
-}[] = [
-  { value: "system", labelKey: "THEME_SYSTEM" },
-  { value: "light", labelKey: "THEME_LIGHT" },
-  { value: "dark", labelKey: "THEME_DARK" },
-];
+const THEME_LABEL_KEYS: Record<
+  ThemePreference,
+  "THEME_SYSTEM" | "THEME_LIGHT" | "THEME_DARK"
+> = {
+  system: "THEME_SYSTEM",
+  light: "THEME_LIGHT",
+  dark: "THEME_DARK",
+};
 
 const WEB_THEME_ICONS: Record<ThemePreference, SvgIconComponent> = {
   system: SettingsBrightnessOutlined,
@@ -132,13 +135,13 @@ const ThemeSwitcher = ({
           },
         }}
       >
-        {THEME_OPTIONS.map((opt) => {
+        {THEME_PREFERENCE_OPTIONS.map((opt) => {
           const Icon = WEB_THEME_ICONS[opt.value];
           return (
             <ToggleButton
               key={opt.value}
               value={opt.value}
-              aria-label={t(opt.labelKey)}
+              aria-label={t(THEME_LABEL_KEYS[opt.value])}
             >
               <Icon sx={{ fontSize: 16 }} />
             </ToggleButton>

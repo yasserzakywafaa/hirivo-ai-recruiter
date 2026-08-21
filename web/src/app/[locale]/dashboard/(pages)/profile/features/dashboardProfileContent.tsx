@@ -7,6 +7,7 @@ import {
   EditRounded,
   EmailRounded,
   LocationOnRounded,
+  PersonOutlined,
   VerifiedRounded,
   WorkspacePremiumRounded,
 } from "@mui/icons-material";
@@ -32,9 +33,14 @@ import { formatDate } from "@/src/lib/utils/formatDate";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useDashboardProfileContext } from "../store/Provider";
 import { useTranslations } from "next-intl";
+import {
+  getUserAvatarInitials,
+  getUserFullName,
+} from "@/src/lib/utils/getUserDisplayName";
 
 const DashboardProfileContent = () => {
   const t = useTranslations("DASHBOARD.PAGES.PROFILE");
+  const tCommon = useTranslations("COMMON");
   const theme = useTheme();
   const {
     store: {
@@ -74,6 +80,8 @@ const DashboardProfileContent = () => {
   }
 
   const isSocialLoginUser = user.isGoogleAuth || user.isMicrosoftAuth;
+  const initials = getUserAvatarInitials(user);
+  const fullName = getUserFullName(user, tCommon("ACCOUNT"));
 
   return (
     <Box sx={{ p: 3, maxWidth: 1200, mx: "auto" }}>
@@ -124,8 +132,9 @@ const DashboardProfileContent = () => {
                       fontSize: "3rem",
                     }}
                   >
-                    {user.name.givenName.charAt(0)}
-                    {user.name.familyName.charAt(0)}
+                    {initials || (
+                      <PersonOutlined sx={{ fontSize: "3rem" }} />
+                    )}
                   </Avatar>
                 )}
               </Box>
@@ -145,7 +154,7 @@ const DashboardProfileContent = () => {
                   />
                 )}
                 <Typography variant="h3" fontWeight="bold">
-                  {user.name.givenName} {user.name.familyName}
+                  {fullName}
                 </Typography>
               </Stack>
             </Grid>

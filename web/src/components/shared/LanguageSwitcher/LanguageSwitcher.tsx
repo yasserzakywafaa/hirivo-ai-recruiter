@@ -15,11 +15,10 @@ import {
 import { useLocale } from "next-intl";
 import { useState } from "react";
 
-import { LANGUAGE_OPTIONS } from "@/src/lib/i18n/languageOptions";
+import { LANGUAGE_OPTIONS } from "@yasserzakywafaa/client-core/web/language-options";
 import { useChangeLocale } from "@/src/lib/i18n/useChangeLocale";
 import { LocaleCodeEnum } from "@/src/lib/types/locales";
 import useLocalDirection from "@/src/lib/hooks/useLocalDirection";
-import Image from "next/image";
 
 export interface LanguageSwitcherProps {
   onLanguageChange?: (lang: LocaleCodeEnum) => void | Promise<void>;
@@ -27,6 +26,13 @@ export interface LanguageSwitcherProps {
   /** Render as a dashboard sidebar list row instead of a settings menu item. */
   variant?: "menu" | "list";
 }
+
+const flagTriggerSx = {
+  width: 18,
+  objectFit: "cover",
+  borderRadius: 0.5,
+  mr: 1.5,
+} as const;
 
 const LanguageSwitcher = ({
   onLanguageChange,
@@ -42,6 +48,7 @@ const LanguageSwitcher = ({
   const currentOption =
     LANGUAGE_OPTIONS.find((option) => option.value === locale) ??
     LANGUAGE_OPTIONS[0]!;
+  const currentLabel = currentOption.label;
 
   const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -75,11 +82,11 @@ const LanguageSwitcher = ({
       anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
       transformOrigin={{ vertical: "top", horizontal: "right" }}
     >
-      {LANGUAGE_OPTIONS.map((option) => (
+      {LANGUAGE_OPTIONS.map((opt) => (
         <MenuItem
-          key={option.value}
-          onClick={() => handleSelect(option.value)}
-          selected={locale === option.value}
+          key={opt.value}
+          onClick={() => handleSelect(opt.value as LocaleCodeEnum)}
+          selected={locale === opt.value}
           sx={{
             display: "flex",
             alignItems: "center",
@@ -97,24 +104,18 @@ const LanguageSwitcher = ({
               justifyContent: "flex-start",
             }}
           >
-            <Image
-              src={option.image}
-              alt={option.label}
-              width={20}
-              height={20}
+            <img
+              src={opt.image}
+              alt={opt.label}
               style={{
+                width: 20,
                 objectFit: "cover",
                 display: "block",
-                borderRadius: "50%",
               }}
             />
           </Box>
-          <Typography
-            variant="body2"
-            component="span"
-            sx={{ flex: "1 1 auto" }}
-          >
-            {option.label}
+          <Typography variant="body2" component="span" sx={{ flex: "1 1 auto" }}>
+            {opt.label}
           </Typography>
         </MenuItem>
       ))}
@@ -127,16 +128,19 @@ const LanguageSwitcher = ({
         <ListItem disablePadding sx={{ display: "block" }}>
           <ListItemButton onClick={handleOpen}>
             <ListItemIcon sx={{ color: "unset", minWidth: 45 }}>
-              <Image
+              <Box
+                component="img"
                 src={currentOption.image}
-                alt={currentOption.label}
-                width={20}
-                height={20}
-                style={{ borderRadius: "50%" }}
+                alt={currentLabel}
+                sx={{
+                  width: 18,
+                  objectFit: "cover",
+                  borderRadius: 0.5,
+                }}
               />
             </ListItemIcon>
             <ListItemText
-              primary={currentOption.label}
+              primary={currentLabel}
               sx={{ textAlign: hasRTL ? "right" : "left" }}
             />
           </ListItemButton>
@@ -150,15 +154,14 @@ const LanguageSwitcher = ({
     <>
       <MenuItem sx={styles} onClick={handleOpen}>
         <ListItemIcon sx={{ minWidth: 40 }}>
-          <Image
+          <Box
+            component="img"
             src={currentOption.image}
-            alt={currentOption.label}
-            width={18}
-            height={18}
-            style={{ objectFit: "cover", borderRadius: 2, marginRight: 12 }}
+            alt={currentLabel}
+            sx={flagTriggerSx}
           />
         </ListItemIcon>
-        <Typography variant="body1">{currentOption.label}</Typography>
+        <Typography variant="body1">{currentLabel}</Typography>
       </MenuItem>
       {languageMenu}
     </>

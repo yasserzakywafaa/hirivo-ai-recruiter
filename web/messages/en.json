@@ -8,7 +8,8 @@
   },
   "COMMON": {
     "YES": "Yes",
-    "NO": "No"
+    "NO": "No",
+    "ACCOUNT": "Account"
   },
   "SETTINGS": {
     "THEME": "Theme",

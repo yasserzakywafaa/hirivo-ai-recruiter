@@ -1,7 +1,9 @@
 import { Avatar, Badge } from "@mui/material";
+import { PersonOutlined } from "@mui/icons-material";
 
 import { User } from "@/src/lib/types/user";
 import { VerifiedBadge } from "./VerifiedBadge";
+import { getUserAvatarInitials } from "@/src/lib/utils/getUserDisplayName";
 
 export interface ProfileAvatarProps {
   user: User;
@@ -14,6 +16,8 @@ const ProfileAvatar = (props: ProfileAvatarProps) => {
   const { user, avatarSize, withBadge = false, verifiedBadgeSize } = props;
 
   if (!user) return <></>;
+
+  const initials = getUserAvatarInitials(user);
 
   return (
     <Badge
@@ -39,8 +43,11 @@ const ProfileAvatar = (props: ProfileAvatarProps) => {
             height: avatarSize.height,
           }}
         >
-          {user.name.givenName.charAt(0)}
-          {user.name.familyName.charAt(0)}
+          {initials || (
+            <PersonOutlined
+              sx={{ fontSize: Math.max(14, avatarSize.width * 0.55) }}
+            />
+          )}
         </Avatar>
       )}
     </Badge>
