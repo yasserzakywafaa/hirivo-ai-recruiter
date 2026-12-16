@@ -2,6 +2,7 @@ import { Metadata, ResolvingMetadata } from "next";
 import { localPrimaryFont, localSecondaryFont } from "../lib/utils/fonts";
 
 import APP_CONSTANTS from "../lib/application/shared/app_constants";
+import { Analytics } from "@yasserzakywafaa/client-core/web/analytics";
 import { LocaleCodeEnum } from "../lib/types/locales";
 import Script from "next/script";
 import { cookies } from "next/headers";
@@ -13,6 +14,16 @@ export type RootLayoutProps = {
 };
 
 type tParams = Promise<{ locale: LocaleCodeEnum }>;
+
+/** Production hostnames GA may load on (from the app URL, with and without www). */
+const GA4_HOSTS = (() => {
+  try {
+    const host = new URL(APP_CONSTANTS.URL ?? "").hostname.replace(/^www\./, "");
+    return host ? [host, `www.${host}`] : [];
+  } catch {
+    return [];
+  }
+})();
 
 export const generateStaticParams = async () => {
   return Object.values(LocaleCodeEnum).map((locale) => ({
@@ -96,22 +107,6 @@ const RootLayout = async (props: Readonly<RootLayoutProps>) => {
 
   return (
     <html lang={locale} dir={locale === LocaleCodeEnum.ARABIC ? "rtl" : "ltr"}>
-      {/* Google Analytics (gtag.js) - Production Only */}
-      {APP_CONSTANTS.IS_PROD && APP_CONSTANTS.GOOGLE_ANALYTICS_ID && (
-        <Script
-          id="gtag-script"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${APP_CONSTANTS.GOOGLE_ANALYTICS_ID}');
-            `,
-          }}
-        />
-      )}
-      {/* End Google Analytics (gtag.js) */}
 
       {/* Google Tag Manager - Script - Production Only */}
       {APP_CONSTANTS.IS_PROD && APP_CONSTANTS.GOOGLE_TAG_MANAGER_ID && (
@@ -146,6 +141,13 @@ const RootLayout = async (props: Readonly<RootLayoutProps>) => {
           </noscript>
         )}
         {/* End Google Tag Manager (noscript) */}
+
+        {/* GA4: real visitors on the production host only (no bots, headless browsers or team browsers). */}
+        <Analytics
+          measurementId={APP_CONSTANTS.GOOGLE_ANALYTICS_ID}
+          enabled={APP_CONSTANTS.IS_PROD}
+          allowedHosts={GA4_HOSTS}
+        />
 
         {children}
       </body>
