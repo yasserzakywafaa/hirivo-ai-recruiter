@@ -45,7 +45,6 @@ const APP_CONSTANTS = {
 
   // Tracking
   GOOGLE_ANALYTICS_ID: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,
-  GOOGLE_TAG_MANAGER_ID: process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID,
 
   // Auth
   GOOGLE_OAUTH_CLIENT_ID: process.env.NEXT_PUBLIC_GOOGLE_OAUTH_CLIENT_ID,
@@ -109,7 +108,7 @@ const APP_CONSTANTS = {
   MAX_CANDIDATES_LIMIT_ENTERPRISE: 400,
   REQUEST_FILE_NAME: "uploadedFile",
   // Same video used for every locale.
-  HERO_VIDEO: "https://hirivo.s3.eu-west-2.amazonaws.com/olivia_character.mp4",
+  HERO_VIDEO: "https://swisslii-hirivo.s3.eu-central-1.amazonaws.com/hirivo/assets/olivia_character.mp4",
 
   // Client site URL (single domain)
   URL:
