@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import APP_CONSTANTS from "@/src/lib/application/shared/app_constants";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useTranslations } from "next-intl";
+import { readGa4ConsentChoice, setGa4Consent } from "@yasserzakywafaa/client-core/web/analytics";
 
 const CookiePolicy = () => {
   const t = useTranslations();
@@ -27,6 +28,11 @@ const CookiePolicy = () => {
   useEffect(() => {
     const consentGiven = getCookie(COOKIE_POLICY_KEY);
 
+    // Visitors who chose before Consent Mode v2: carry the cookie choice over to GA.
+    if (consentGiven && !readGa4ConsentChoice()) {
+      setGa4Consent(consentGiven === COOKIE_POLICY_VALUE_REJECTED ? "declined" : "accepted");
+    }
+
     if (consentGiven) {
       setVisible(false);
     } else if (!showCookieBanner) {
@@ -42,6 +48,7 @@ const CookiePolicy = () => {
       COOKIE_POLICY_VALUE_ACCEPTED,
       365 // Store cookie for 365 days
     );
+    setGa4Consent("accepted");
     setVisible(false);
   };
 
@@ -51,8 +58,9 @@ const CookiePolicy = () => {
       COOKIE_POLICY_VALUE_REJECTED,
       365 // Store cookie for 365 days
     );
+    // Google Consent Mode v2 (client-core): analytics_storage denied from now on.
+    setGa4Consent("declined");
     setVisible(false);
-    // Optionally disable analytics/tracking here
   };
 
   return (

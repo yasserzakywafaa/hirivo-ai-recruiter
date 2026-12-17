@@ -4,7 +4,6 @@ import { localPrimaryFont, localSecondaryFont } from "../lib/utils/fonts";
 import APP_CONSTANTS from "../lib/application/shared/app_constants";
 import { Analytics } from "@yasserzakywafaa/client-core/web/analytics";
 import { LocaleCodeEnum } from "../lib/types/locales";
-import Script from "next/script";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { toMetadataBase } from "../lib/utils/url";
@@ -108,41 +107,12 @@ const RootLayout = async (props: Readonly<RootLayoutProps>) => {
   return (
     <html lang={locale} dir={locale === LocaleCodeEnum.ARABIC ? "rtl" : "ltr"}>
 
-      {/* Google Tag Manager - Script - Production Only */}
-      {APP_CONSTANTS.IS_PROD && APP_CONSTANTS.GOOGLE_TAG_MANAGER_ID && (
-        <Script
-          id="gtm-script"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','${APP_CONSTANTS.GOOGLE_TAG_MANAGER_ID}');
-          `,
-          }}
-        />
-      )}
-      {/* End Google Tag Manager */}
 
       <body
         className={`${localPrimaryFont.variable} ${localSecondaryFont.variable}  antialiased`}
       >
-        {/* Google Tag Manager (noscript) - Production Only */}
-        {APP_CONSTANTS.IS_PROD && APP_CONSTANTS.GOOGLE_TAG_MANAGER_ID && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${APP_CONSTANTS.GOOGLE_TAG_MANAGER_ID}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-            ></iframe>
-          </noscript>
-        )}
-        {/* End Google Tag Manager (noscript) */}
 
-        {/* GA4: real visitors on the production host only (no bots, headless browsers or team browsers). */}
+        {/* GA4 + Consent Mode v2 (client-core): real visitors on the production host only. The only Google tag: no GTM, so nothing is counted twice. */}
         <Analytics
           measurementId={APP_CONSTANTS.GOOGLE_ANALYTICS_ID}
           enabled={APP_CONSTANTS.IS_PROD}
