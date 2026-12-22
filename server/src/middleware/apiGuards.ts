@@ -6,7 +6,7 @@
 import { UserRoleEnum } from "../models/types/user";
 import { authenticateToken } from "./authMiddleware";
 import { requireAnyRole, requirePlatformAdmin } from "./companyAccess";
-import { createPrefixGuard } from "./routeGuards";
+import { createPrefixGuard } from "@yasserzakywafaa/server-core";
 
 export const apiGuard = createPrefixGuard([
   // Candidate records, resumes and applications: recruiters only.
