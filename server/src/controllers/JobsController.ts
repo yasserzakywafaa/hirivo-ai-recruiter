@@ -463,13 +463,18 @@ export const interviewForJobApplication = async (
   // Public route: only a draft created by saveSessionData for this very
   // application, not started yet. Job, candidate and company come from that
   // draft (set on the server), never from the request body.
-  const draft =
-    typeof interviewId === "string" && ObjectId.isValid(interviewId)
-      ? ((await getDocumentFromDb(
-          new ObjectId(interviewId),
-          DBCollectionsEnum.interviews
-        )) as unknown as SessionInterview | null)
-      : null;
+  let draft: SessionInterview | null = null;
+  try {
+    draft =
+      typeof interviewId === "string" && ObjectId.isValid(interviewId)
+        ? ((await getDocumentFromDb(
+            new ObjectId(interviewId),
+            DBCollectionsEnum.interviews
+          )) as unknown as SessionInterview | null)
+        : null;
+  } catch (error) {
+    return next(error);
+  }
   if (
     !draft ||
     !jobApplicationId ||
