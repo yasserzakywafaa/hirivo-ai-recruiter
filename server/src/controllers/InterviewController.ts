@@ -48,7 +48,9 @@ export const saveSessionData = async (
   response: Response,
   next: NextFunction
 ) => {
-  const sessionData = request.body.sessionData as SessionInterview;
+  // Form fields only: ownership and transcript/evaluation links are
+  // server-owned (they decide who may read the results).
+  const sessionData = pickSessionUpdate(request.body?.sessionData) as unknown as SessionInterview;
 
   try {
     const newInterviewId = await handleStartRecruiterSession(sessionData);
@@ -103,6 +105,9 @@ export const updateSessionData = async (
     return response
       .status(400)
       .json({ error: "⚠️  Interview ID is required for update." });
+  }
+  if (Object.keys(sessionDataToUpdate).length === 0) {
+    return response.status(400).json({ error: "⚠️  Nothing to update." });
   }
 
   try {

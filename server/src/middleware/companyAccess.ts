@@ -136,7 +136,7 @@ const loadById = async (id: string, collection: DBCollectionsEnum) =>
 const hasApplicationFromCompany = async (candidateId: string, companyId: unknown) => {
   const company = str(companyId);
   if (!company) return false;
-  const [application] = await getDocumentsByQueryFromDb(
+  const applications = (await getDocumentsByQueryFromDb(
     {
       $and: [
         { $or: [{ candidateId }, { candidateId: new ObjectId(candidateId) }] },
@@ -144,8 +144,14 @@ const hasApplicationFromCompany = async (candidateId: string, companyId: unknown
       ],
     },
     DBCollectionsEnum.jobs_applications,
-  );
-  return !!application;
+  )) as Array<{ jobId?: unknown }>;
+  // Older applications stored a client-sent companyId: trust the job's company.
+  for (const application of applications) {
+    const jobId = str(application.jobId);
+    const job = jobId ? await loadById(jobId, DBCollectionsEnum.jobs) : null;
+    if (job && str(job.companyId) === company) return true;
+  }
+  return false;
 };
 
 /**

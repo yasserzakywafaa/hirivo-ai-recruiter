@@ -153,10 +153,15 @@ export const handleUpdateRecruiterSession = async (
       interviewId,
       {
         ...session,
-        candidateInfo: {
-          ...session.candidateInfo,
-          resumeParsedText: sessionFromDb?.candidateInfo.resumeParsedText,
-        },
+        // Only touch candidateInfo when the update carries it.
+        ...(session.candidateInfo
+          ? {
+              candidateInfo: {
+                ...session.candidateInfo,
+                resumeParsedText: sessionFromDb?.candidateInfo?.resumeParsedText,
+              },
+            }
+          : {}),
       },
       DBCollectionsEnum.interviews
     );

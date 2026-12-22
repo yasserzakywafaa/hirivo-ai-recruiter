@@ -1,3 +1,4 @@
+import { downloadWithAuth } from "@/src/lib/utils/downloadWithAuth";
 import {
   Avatar,
   Box,
@@ -195,11 +196,14 @@ const CandidateInfo = (props: CandidateInfoProps) => {
               {candidate.candidateResume.resumeUrl ? (
                 <Button
                   fullWidth
-                  component="a"
                   variant="contained"
                   startIcon={<FileDownload />}
-                  href={END_POINTS.CANDIDATE.DOWNLOAD_RESUME(candidate._id!)}
-                  download={`${candidate.firstName}-${candidate.lastName}__${candidate.candidateResume.resumeOriginalName}`}
+                  onClick={() =>
+                    downloadWithAuth(
+                      END_POINTS.CANDIDATE.DOWNLOAD_RESUME(candidate._id!),
+                      `${candidate.firstName}-${candidate.lastName}__${candidate.candidateResume.resumeOriginalName}`
+                    ).catch((error) => console.error("❌ Resume download failed", error))
+                  }
                 >
                   {t(
                     "DASHBOARD.PAGES.CANDIDATES.CANDIDATE_INFO.DOWNLOAD_RESUME"

@@ -279,7 +279,6 @@ export const applyForJob = async (
   }
   const {
     jobId,
-    companyId,
     firstName,
     lastName,
     email,
@@ -298,6 +297,11 @@ export const applyForJob = async (
     new ObjectId(request.body.jobId),
     DBCollectionsEnum.jobs
   )) as unknown as Job;
+  if (!job) {
+    response.status(404).json({ message: "❌ Job not found" });
+    return;
+  }
+  const jobCompanyId = String(job.companyId ?? "");
   // Prevent applying if job is paused
   if (job && job.status === JobStatus.PAUSED) {
     console.log("❌ Job is not receiving applications at the moment", {
@@ -342,7 +346,9 @@ export const applyForJob = async (
 
     const applicationData: CreateJobApplicationInput = {
       jobId,
-      companyId,
+      // From the job, never the request body: it decides which company can
+      // read this applicant.
+      companyId: jobCompanyId,
       firstName,
       lastName,
       email,
@@ -370,7 +376,7 @@ export const applyForJob = async (
       resumeParsedText: resumeParsedText || "",
       resumeUrl,
       resumeOriginalName,
-      companyId,
+      companyId: jobCompanyId,
       candidateRelevancy: {
         isRelevant: relevancyResult.isRelevant,
         reason: relevancyResult.reason,

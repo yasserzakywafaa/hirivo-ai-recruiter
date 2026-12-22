@@ -1,3 +1,4 @@
+import { downloadWithAuth } from "@/src/lib/utils/downloadWithAuth";
 import { Avatar, Box, Button, Card, Grid, Typography } from "@mui/material";
 import { ChatBubble, FileDownload } from "@mui/icons-material";
 
@@ -110,13 +111,14 @@ const JobApplicationOverview = ({
             }}
           >
             <Button
-              component="a"
               variant="outlined"
               startIcon={<FileDownload />}
-              href={END_POINTS.CANDIDATE.DOWNLOAD_RESUME(
-                jobApplication.candidateId
-              )}
-              download={`${jobApplication.firstName}-${jobApplication.lastName}__${jobApplication.resumeOriginalName}`}
+              onClick={() =>
+                downloadWithAuth(
+                  END_POINTS.CANDIDATE.DOWNLOAD_RESUME(jobApplication.candidateId),
+                  `${jobApplication.firstName}-${jobApplication.lastName}__${jobApplication.resumeOriginalName}`
+                ).catch((error) => console.error("❌ Resume download failed", error))
+              }
             >
               {t("DOWNLOAD_RESUME")}
             </Button>
