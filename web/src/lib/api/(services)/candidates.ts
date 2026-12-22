@@ -1,18 +1,16 @@
 import END_POINTS from "../../application/shared/endpoints";
 import { Candidate } from "../../types/candidate";
+import axiosInstance from "../axiosInstance";
 
 export const getCandidateById = async (
   candidateId: string
 ): Promise<Candidate> => {
   try {
-    const response = await fetch(
+    // axiosInstance sends the session cookie and refreshes it on 401.
+    const response = await axiosInstance.get<{ results: Candidate }>(
       END_POINTS.CANDIDATE.GET_CANDIDATE_BY_ID(candidateId)
     );
-    if (!response.ok) {
-      throw new Error("❌ Failed to fetch candidate!");
-    }
-    const results = await response.json();
-    return results.results;
+    return response.data.results;
   } catch (error) {
     console.error(`❌ Error fetching candidate by Id:`, error);
 

@@ -1,3 +1,4 @@
+import { pickProfileUpdate } from "../utils/profileUpdate";
 import { NextFunction, Request, Response } from "express";
 import {
   DBCollectionsEnum,
@@ -152,8 +153,22 @@ export const updateUserInfo = async (
   _next: NextFunction
 ) => {
   const { userId } = request.params;
-  const { pictureOperation, givenName, familyName, ...updateData } =
-    request.body;
+  const { pictureOperation, givenName, familyName, ...rest } =
+    request.body ?? {};
+  // Only profile fields: roles, companyId, status, password etc. are server-owned.
+  const updateData: Record<string, unknown> = pickProfileUpdate(rest) ?? {};
+  if (
+    rest &&
+    typeof rest === "object" &&
+    Object.keys(rest).length > 0 &&
+    !pickProfileUpdate(rest) &&
+    !givenName &&
+    !familyName &&
+    !pictureOperation
+  ) {
+    response.status(400).json({ message: "❌ No editable profile fields" });
+    return;
+  }
 
   if (givenName || familyName) {
     updateData.name = {

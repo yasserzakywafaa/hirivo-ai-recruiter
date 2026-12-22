@@ -279,7 +279,6 @@ export const applyForJob = async (
   }
   const {
     jobId,
-    companyId,
     firstName,
     lastName,
     email,
@@ -298,6 +297,11 @@ export const applyForJob = async (
     new ObjectId(request.body.jobId),
     DBCollectionsEnum.jobs
   )) as unknown as Job;
+  if (!job) {
+    response.status(404).json({ message: "❌ Job not found" });
+    return;
+  }
+  const jobCompanyId = String(job.companyId ?? "");
   // Prevent applying if job is paused
   if (job && job.status === JobStatus.PAUSED) {
     console.log("❌ Job is not receiving applications at the moment", {
@@ -342,7 +346,9 @@ export const applyForJob = async (
 
     const applicationData: CreateJobApplicationInput = {
       jobId,
-      companyId,
+      // From the job, never the request body: it decides which company can
+      // read this applicant.
+      companyId: jobCompanyId,
       firstName,
       lastName,
       email,
@@ -370,7 +376,7 @@ export const applyForJob = async (
       resumeParsedText: resumeParsedText || "",
       resumeUrl,
       resumeOriginalName,
-      companyId,
+      companyId: jobCompanyId,
       candidateRelevancy: {
         isRelevant: relevancyResult.isRelevant,
         reason: relevancyResult.reason,
@@ -449,14 +455,36 @@ export const interviewForJobApplication = async (
   response: Response,
   next: NextFunction
 ) => {
-  const {
-    locale,
-    jobId,
-    candidateId,
-    interviewId,
-    customTavusConfig,
-    jobApplicationId,
-  } = request.body;
+  const { locale, interviewId, customTavusConfig } = request.body;
+  const jobApplicationId = String(
+    request.params.jobApplicationId ?? request.body?.jobApplicationId ?? ""
+  );
+
+  // Public route: only a draft created by saveSessionData for this very
+  // application, not started yet. Job, candidate and company come from that
+  // draft (set on the server), never from the request body.
+  let draft: SessionInterview | null = null;
+  try {
+    draft =
+      typeof interviewId === "string" && ObjectId.isValid(interviewId)
+        ? ((await getDocumentFromDb(
+            new ObjectId(interviewId),
+            DBCollectionsEnum.interviews
+          )) as unknown as SessionInterview | null)
+        : null;
+  } catch (error) {
+    return next(error);
+  }
+  if (
+    !draft ||
+    !jobApplicationId ||
+    String(draft.jobApplicationId ?? "") !== jobApplicationId ||
+    draft.videoInterview?.isStarted
+  ) {
+    return response.status(404).json({ message: `❌ Interview not found!` });
+  }
+  const jobId = String(draft.jobId ?? "");
+  const candidateId = String(draft.candidateId ?? "");
 
   console.log("🔥 interviewForJobApplication 🔥", {
     locale,

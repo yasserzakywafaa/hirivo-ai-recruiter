@@ -16,6 +16,21 @@ import { findCompanyAdminUser } from "../services/interview/billingService";
 import { issueAuthSession } from "../utils/authSession";
 import { updateUserInDb } from "../models/mongoDb";
 import CONFIG from "../config";
+import { canAccessCompany } from "../middleware/companyAccess";
+
+/** What public candidate pages need from the company admin: minutes left, Gmail on/off. */
+export const toPublicCompanyAdmin = (user: Partial<User>) => ({
+  _id: user._id,
+  minutesCounter: user.minutesCounter ?? 0,
+  subscription: user.subscription ? { maxAllowed: user.subscription.maxAllowed ?? 0 } : undefined,
+  topups: (user.topups ?? []).map((topup) => ({ remainingMinutes: topup.remainingMinutes ?? 0 })),
+  integrations: {
+    GMAIL: {
+      isConnected: !!user.integrations?.GMAIL?.isConnected,
+      accountName: user.integrations?.GMAIL?.isConnected ? user.integrations.GMAIL.accountName : undefined,
+    },
+  },
+});
 
 const createCompany = async (req: Request, res: Response): Promise<void> => {
   const user = req.user; // From authentication middleware
@@ -276,9 +291,22 @@ const getCompanyAdminUserByCompanyId = async (
       return;
     }
 
+    // Signed in with an expired access token (refresh still valid): 401 so the
+    // client refreshes and gets the full record, not the public projection.
+    if (!request.user && response.locals.staleSession) {
+      response.status(401).json({ message: "Unauthorized" });
+      return;
+    }
+
+    // Candidates (not signed in) only need the interview-minutes balance and
+    // whether Gmail is connected; never profile, billing or integration secrets.
+    const results = canAccessCompany(request.user, companyId)
+      ? companyAdminUser
+      : toPublicCompanyAdmin(companyAdminUser as Partial<User>);
+
     response.status(200).json({
       message: "✅ Company admin user fetched successfully",
-      results: companyAdminUser,
+      results,
     });
   } catch (error: any) {
     console.error("❌ Failed to get company admin user by company id:", error);

@@ -1,4 +1,5 @@
 import { closeDatabase, databaseInit } from "./models/mongoDb";
+import { apiGuard } from "./middleware/apiGuards";
 import express, { NextFunction, Request, Response } from "express";
 
 import CONFIG from "./config";
@@ -65,6 +66,9 @@ expressApp.set("trust proxy", 1);
 expressApp.use(globalLimiter);
 
 // Mount API routes
+// Auth / role guards for whole route prefixes (candidates, admin, openai, integrations).
+expressApp.use(apiGuard);
+
 expressApp.use(testRoutes);
 expressApp.use(interviewRoutes);
 expressApp.use(jobsRoutes);

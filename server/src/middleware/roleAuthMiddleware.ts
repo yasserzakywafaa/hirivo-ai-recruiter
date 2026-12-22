@@ -133,12 +133,12 @@ export const requireSameCompany = (
     });
   }
 
-  // Super admins can access any company
+  // Platform admins can access any company. Company admins only their own
+  // (checked below): the role alone must not open other companies.
   if (
     user.roles &&
     (user.roles.includes(UserRoleEnum.super_admin) ||
-      user.roles.includes(UserRoleEnum.admin) ||
-      user.roles.includes(UserRoleEnum.company_admin))
+      user.roles.includes(UserRoleEnum.admin))
   ) {
     return next();
   }

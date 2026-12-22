@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import { UnsafeUrlError } from "../utils/ssrf";
 import {
   PublishToPLATFORM,
   handlePublishOnPLATFORMSite,
@@ -21,6 +22,10 @@ export const testPLATFORMConnection = async (
 
     response.json(connectResponse);
   } catch (error: any) {
+    if (error instanceof UnsafeUrlError) {
+      response.status(400).json({ message: error.message });
+      return;
+    }
     next({
       message: `❌ Failed to test PLATFORM connection:>>> ${error.message}`,
       name: error.name,
@@ -53,11 +58,16 @@ export const publishToPLATFORMSite = async (
       name: error.name,
     });
 
-    response.status(error.response.status).json({
-      message: error.response.data.message,
-      status: error.response.status,
-      statusText: error.response.statusText,
-      error: error.message,
+    if (error instanceof UnsafeUrlError) {
+      response.status(400).json({ message: error.message });
+      return;
+    }
+    // No upstream response (network error, timeout): don't crash on error.response.
+    const status = error.response?.status ?? 502;
+    response.status(status).json({
+      message: error.response?.data?.message ?? "Failed to publish",
+      status,
+      statusText: error.response?.statusText,
     });
   }
 };

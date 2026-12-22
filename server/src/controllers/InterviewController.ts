@@ -48,13 +48,50 @@ export const saveSessionData = async (
   response: Response,
   next: NextFunction
 ) => {
-  const sessionData = request.body.sessionData as SessionInterview;
+  // Form fields only: ownership and transcript/evaluation links are
+  // server-owned (they decide who may read the results).
+  const sessionData = pickSessionUpdate(request.body?.sessionData) as unknown as SessionInterview;
 
   try {
+    // A job interview is linked to its application on the server: the job,
+    // company and candidate come from the stored application and job, so the
+    // draft is private to that company from the start (never a public demo).
+    const rawApplicationId = request.body?.sessionData?.jobApplicationId;
+    if (rawApplicationId) {
+      const jobApplicationId = String(rawApplicationId);
+      const application = ObjectId.isValid(jobApplicationId)
+        ? ((await getDocumentFromDb(
+            new ObjectId(jobApplicationId),
+            DBCollectionsEnum.jobs_applications
+          )) as Record<string, unknown> | null)
+        : null;
+      const jobId = application?.jobId ? String(application.jobId) : "";
+      const job = ObjectId.isValid(jobId)
+        ? ((await getDocumentFromDb(new ObjectId(jobId), DBCollectionsEnum.jobs)) as Record<string, unknown> | null)
+        : null;
+      if (!application || !job) {
+        response.status(404).json({ error: "❌ Job application not found." });
+        return;
+      }
+      Object.assign(sessionData, {
+        jobApplicationId,
+        jobId,
+        companyId: String(job.companyId ?? ""),
+        candidateId: String(application.candidateId ?? ""),
+      });
+    }
+
     const newInterviewId = await handleStartRecruiterSession(sessionData);
+    // The interview's own id, set by the server (ending the interview and the
+    // video webhooks look it up by this field).
+    await updateDocument(
+      String(newInterviewId),
+      { interviewId: String(newInterviewId) } as Partial<SessionInterview>,
+      DBCollectionsEnum.interviews
+    );
     console.log(
       `ℹ️   Interview Route. InterviewId:>>> ${
-        sessionData.interviewId || newInterviewId
+        newInterviewId
       }`
     );
 
@@ -70,18 +107,42 @@ export const saveSessionData = async (
   }
 };
 
+export const SESSION_UPDATE_FIELDS = [
+  "date",
+  "jobDetails",
+  "candidateInfo",
+  "candidateRelevancy",
+  "customTavusConfig",
+  "locale",
+] as const;
+
+export const pickSessionUpdate = (input: unknown): Record<string, unknown> => {
+  const picked: Record<string, unknown> = {};
+  if (!input || typeof input !== "object" || Array.isArray(input)) return picked;
+  for (const key of SESSION_UPDATE_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(input, key)) picked[key] = (input as Record<string, unknown>)[key];
+  }
+  return picked;
+};
+
 export const updateSessionData = async (
   request: Request,
   response: Response,
   next: NextFunction
 ) => {
   const { interviewId } = request.params;
-  const sessionDataToUpdate = request.body.sessionData as SessionInterview;
+  // Only what the interview form sends. Ownership and result links
+  // (companyId, jobId, userId, jobApplicationId, transcriptId, evaluationId...)
+  // decide who may read the interview, so the client cannot set them.
+  const sessionDataToUpdate = pickSessionUpdate(request.body?.sessionData) as Partial<SessionInterview>;
 
   if (!interviewId) {
     return response
       .status(400)
       .json({ error: "⚠️  Interview ID is required for update." });
+  }
+  if (Object.keys(sessionDataToUpdate).length === 0) {
+    return response.status(400).json({ error: "⚠️  Nothing to update." });
   }
 
   try {
