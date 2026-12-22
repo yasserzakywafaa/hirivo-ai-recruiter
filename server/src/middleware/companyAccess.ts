@@ -129,9 +129,32 @@ export const optionalAuth: RequestHandler = async (request, response, next) => {
 const loadById = async (id: string, collection: DBCollectionsEnum) =>
   ObjectId.isValid(id) ? ((await getDocumentFromDb(new ObjectId(id), collection)) as Record<string, unknown> | null) : null;
 
-/** `params[param]` names a candidate of the caller's company. 404 otherwise. */
+/**
+ * Candidate records are de-duplicated across companies (by email and name), so
+ * a record created by one company can carry another company's applications.
+ */
+const hasApplicationFromCompany = async (candidateId: string, companyId: unknown) => {
+  const company = str(companyId);
+  if (!company) return false;
+  const [application] = await getDocumentsByQueryFromDb(
+    {
+      $and: [
+        { $or: [{ candidateId }, { candidateId: new ObjectId(candidateId) }] },
+        { $or: [{ companyId: company }, ...(ObjectId.isValid(company) ? [{ companyId: new ObjectId(company) }] : [])] },
+      ],
+    },
+    DBCollectionsEnum.jobs_applications,
+  );
+  return !!application;
+};
+
+/**
+ * `params[param]` names a candidate of the caller's company. For reads
+ * (`mode: "read"`), a candidate who applied to one of the caller's company's
+ * jobs also counts. 404 otherwise.
+ */
 export const requireCandidateAccess =
-  (param = "candidateId"): RequestHandler =>
+  (param = "candidateId", { mode = "write" }: { mode?: "read" | "write" } = {}): RequestHandler =>
   async (request: Request, response: Response, next: NextFunction) => {
     const id = request.params[param];
     if (!id || !ObjectId.isValid(id)) {
@@ -140,7 +163,12 @@ export const requireCandidateAccess =
     }
     try {
       const candidate = await loadById(id, DBCollectionsEnum.candidates);
-      if (!candidate || !canAccessCompany(request.user as MaybeUser, candidate.companyId)) {
+      const user = request.user as MaybeUser;
+      const allowed =
+        !!candidate &&
+        (canAccessCompany(user, candidate.companyId) ||
+          (mode === "read" && !!user && (await hasApplicationFromCompany(id, (user as { companyId?: unknown }).companyId))));
+      if (!allowed) {
         response.status(404).json({ message: "Candidate not found" });
         return;
       }

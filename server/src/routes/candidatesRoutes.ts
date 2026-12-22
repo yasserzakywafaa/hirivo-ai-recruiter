@@ -33,7 +33,7 @@ candidatesRouter.get(
 
 candidatesRouter.get(
   END_POINTS.CANDIDATE.GET_CANDIDATE_BY_ID(":candidateId"),
-  requireCandidateAccess(),
+  requireCandidateAccess("candidateId", { mode: "read" }),
   CandidatesController.getCandidateById
 );
 
@@ -43,7 +43,7 @@ candidatesRouter.get(
   ),
   // Under /api/v1/jobs, so not covered by apiGuard's /api/v1/candidates prefix.
   authenticateToken,
-  requireCandidateAccess(),
+  requireCandidateAccess("candidateId", { mode: "read" }),
   CandidatesController.getCandidateJobApplications
 );
 
@@ -55,7 +55,7 @@ candidatesRouter.delete(
 
 candidatesRouter.get(
   END_POINTS.CANDIDATE.DOWNLOAD_RESUME(":candidateId"),
-  requireCandidateAccess(),
+  requireCandidateAccess("candidateId", { mode: "read" }),
   CandidatesController.downloadResume
 );
 
