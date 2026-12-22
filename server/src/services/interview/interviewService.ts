@@ -212,8 +212,10 @@ export const handleCandidateRelevancyCheck = async (
         });
 
       if (session.interviewId) {
-        const dataToSave: SessionInterview = {
-          ...session,
+        // Only the parsed candidate fields: this route is public, so the rest
+        // of the session (ownership, transcript/evaluation links) is never
+        // taken from the request.
+        const dataToSave: Partial<SessionInterview> = {
           candidateInfo: {
             ...session.candidateInfo,
             firstName: session.candidateInfo.firstName,

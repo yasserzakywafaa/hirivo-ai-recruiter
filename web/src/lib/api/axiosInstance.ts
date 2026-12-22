@@ -74,7 +74,9 @@ axiosInstance.interceptors.response.use(
     // Don't redirect for auth endpoints
     const isAuthEndpoint =
       originalRequest.url?.includes(END_POINTS.AUTH.LOGIN) ||
-      originalRequest.url?.includes(END_POINTS.AUTH.REGISTER);
+      originalRequest.url?.includes(END_POINTS.AUTH.REGISTER) ||
+      // A failed refresh must not trigger another refresh (endless 401 loop).
+      originalRequest.url?.includes(END_POINTS.AUTH.REFRESH_TOKEN);
 
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;

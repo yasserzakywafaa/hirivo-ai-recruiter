@@ -20,6 +20,7 @@ const run = (handler: any, req: Record<string, unknown>) =>
     let status: number | undefined;
     const res: any = {
       headersSent: false,
+      locals: {},
       status: (code: number) => ((status = code), res),
       json: () => (resolve({ status, passed: false }), res),
       clearCookie: () => res,
@@ -149,10 +150,10 @@ describe("review follow-ups", () => {
     assert.deepEqual(pickSessionUpdate(undefined), {});
   });
 
-  it("optionalAuth: anonymous without cookies, 401 with a session cookie that does not verify", async () => {
+  it("optionalAuth: a stale session cookie carries on anonymously", async () => {
     assert.equal((await run(optionalAuth, {})).passed, true);
     const expired = await run(optionalAuth, { cookies: { accessToken: "not-a-jwt" } });
-    assert.equal(expired.status, 401);
+    assert.equal(expired.passed, true);
   });
 
   it("the connect-time lookup refuses private answers", async () => {
@@ -160,5 +161,14 @@ describe("review follow-ups", () => {
       publicOnlyLookup("localhost", { all: true }, (error) => resolve({ error })),
     );
     assert.ok(result.error instanceof UnsafeUrlError);
+  });
+});
+
+describe("pickProfileUpdate nesting", () => {
+  it("rejects very deep nesting without overflowing the stack", () => {
+    let deep: Record<string, unknown> = {};
+    for (let i = 0; i < 10_000; i++) deep = { a: deep };
+    assert.doesNotThrow(() => pickProfileUpdate({ preferences: deep }));
+    assert.equal(pickProfileUpdate({ preferences: deep }), undefined);
   });
 });

@@ -118,12 +118,21 @@ export const optionalAuth: RequestHandler = async (request, response, next) => {
     }
   } catch {
     // A session cookie that no longer verifies (usually an expired access
-    // token): 401 lets the web client refresh and retry, instead of a 404
-    // for the private record.
+    // token): carry on anonymously so public reads still work. Guards that
+    // would deny a private record answer 401 instead (see `denyPrivate`), so
+    // the web client refreshes once and retries.
+    response.locals.staleSession = true;
+  }
+  next();
+};
+
+/** 404 for a private record; 401 when the caller's session cookie was stale, so the client refreshes. */
+const denyPrivate = (response: Response, message = "Not found") => {
+  if (response.locals.staleSession) {
     response.status(401).json({ message: "Unauthorized" });
     return;
   }
-  next();
+  response.status(404).json({ message });
 };
 
 const loadById = async (id: string, collection: DBCollectionsEnum) =>
@@ -221,7 +230,7 @@ export const requireInterviewAccess =
         (isPublicDemoInterview(interview) ||
           canAccessCompany(request.user as MaybeUser, interview.companyId));
       if (!allowed) {
-        response.status(404).json({ message: "Not found" });
+        denyPrivate(response);
         return;
       }
       next();
