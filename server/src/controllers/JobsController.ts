@@ -455,14 +455,31 @@ export const interviewForJobApplication = async (
   response: Response,
   next: NextFunction
 ) => {
-  const {
-    locale,
-    jobId,
-    candidateId,
-    interviewId,
-    customTavusConfig,
-    jobApplicationId,
-  } = request.body;
+  const { locale, interviewId, customTavusConfig } = request.body;
+  const jobApplicationId = String(
+    request.params.jobApplicationId ?? request.body?.jobApplicationId ?? ""
+  );
+
+  // Public route: only a draft created by saveSessionData for this very
+  // application, not started yet. Job, candidate and company come from that
+  // draft (set on the server), never from the request body.
+  const draft =
+    typeof interviewId === "string" && ObjectId.isValid(interviewId)
+      ? ((await getDocumentFromDb(
+          new ObjectId(interviewId),
+          DBCollectionsEnum.interviews
+        )) as unknown as SessionInterview | null)
+      : null;
+  if (
+    !draft ||
+    !jobApplicationId ||
+    String(draft.jobApplicationId ?? "") !== jobApplicationId ||
+    draft.videoInterview?.isStarted
+  ) {
+    return response.status(404).json({ message: `❌ Interview not found!` });
+  }
+  const jobId = String(draft.jobId ?? "");
+  const candidateId = String(draft.candidateId ?? "");
 
   console.log("🔥 interviewForJobApplication 🔥", {
     locale,
