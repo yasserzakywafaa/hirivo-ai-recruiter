@@ -1,4 +1,5 @@
 import CONFIG from "../../config";
+import { assertPublicHttpUrl } from "../../utils/ssrf";
 import { IntegrationPLATFORM } from "../../models/types/integrations";
 import { User } from "../../models/types";
 import axios from "axios";
@@ -103,8 +104,13 @@ export const handleUpdatePLATFORMIntegration = async (
 };
 
 export const handleTestPLATFORMSiteConnection = async (websiteUrl: string) => {
+  // Only public http(s) hosts: no loopback, private, link-local or cloud metadata.
+  await assertPublicHttpUrl(String(websiteUrl ?? ""));
   try {
-    await axios.get(CONFIG.INTEGRATION.TEST_PLATFORM_URL(websiteUrl));
+    await axios.get(CONFIG.INTEGRATION.TEST_PLATFORM_URL(websiteUrl), {
+      maxRedirects: 0,
+      timeout: 10_000,
+    });
 
     return { success: true, message: "✅ Connection successful!" };
   } catch (error) {
@@ -121,7 +127,8 @@ export const handlePublishOnPLATFORMSite = async (
     credentials: { websiteUrl, username, password },
     content: { title, content, status },
   } = params;
-  console.log(`🛠️  Publishing post to "${websiteUrl}" by user "${username}"`);
+  await assertPublicHttpUrl(String(websiteUrl ?? ""));
+  console.log(`🛠️  Publishing post to "${websiteUrl}"`);
 
   try {
     const encodedCredentials = Buffer.from(`${username}:${password}`).toString(
@@ -136,6 +143,8 @@ export const handlePublishOnPLATFORMSite = async (
           Authorization: `Basic ${encodedCredentials}`,
           "Content-Type": "application/json",
         },
+        maxRedirects: 0,
+        timeout: 20_000,
       }
     );
 

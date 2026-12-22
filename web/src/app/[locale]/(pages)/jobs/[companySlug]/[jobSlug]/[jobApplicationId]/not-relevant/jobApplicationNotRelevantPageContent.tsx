@@ -22,7 +22,7 @@ import { useParams, useRouter } from "next/navigation";
 import { ApiResponse } from "@/src/lib/types/types";
 import { Candidate } from "@/src/lib/types/candidate";
 import END_POINTS from "@/src/lib/application/shared/endpoints";
-import { JobApplication } from "@/src/lib/types/job";
+import { JobApplicationDataForInterview } from "@/src/lib/types/job";
 import LoaderLogo from "@/src/components/shared/Loader/LoaderLogo/LoaderLogo";
 import { useTranslations } from "next-intl";
 
@@ -39,22 +39,18 @@ const JobApplicationNotRelevantPageContent = () => {
     const fetchJobApplication = async () => {
       try {
         setLoading(true);
-        const jobApplicationResponse = await fetch(
-          END_POINTS.JOB.JOB_APPLICATIONS.GET_JOB_APPLICATION_BY_ID(
-            jobApplicationId
-          )
+        // Candidate-facing page (not signed in): the candidate comes with the
+        // application's interview data; candidate-by-id needs a signed-in recruiter.
+        const response = await fetch(
+          END_POINTS.JOB.GET_ALL_DATA_FOR_INTERVIEW(jobApplicationId)
         );
-        const jobApplicationData: ApiResponse<JobApplication> =
-          await jobApplicationResponse.json();
-        const candidateId = jobApplicationData.results.candidateId;
+        if (!response.ok) {
+          throw new Error("Failed to fetch job application");
+        }
+        const data: ApiResponse<JobApplicationDataForInterview> =
+          await response.json();
 
-        const candidateResponse = await fetch(
-          END_POINTS.CANDIDATE.GET_CANDIDATE_BY_ID(candidateId)
-        );
-        const candidateData: ApiResponse<Candidate> =
-          await candidateResponse.json();
-
-        setCandidate(candidateData.results);
+        setCandidate(data.results?.candidate ?? null);
       } catch (error) {
         Notify({
           type: ToastTypes.Error,

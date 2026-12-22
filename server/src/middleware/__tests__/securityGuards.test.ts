@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { toPublicCompanyAdmin } from "../../controllers/CompaniesController";
+import { UnsafeUrlError, assertPublicHttpUrl } from "../../utils/ssrf";
+import { apiGuard } from "../apiGuards";
+import {
+  canAccessCompany,
+  isPublicDemoInterview,
+  requireAnyRole,
+  requireCompanyParamAccess,
+} from "../companyAccess";
+
+const run = (handler: any, req: Record<string, unknown>) =>
+  new Promise<{ status?: number; passed: boolean }>((resolve) => {
+    let status: number | undefined;
+    const res: any = {
+      headersSent: false,
+      status: (code: number) => ((status = code), res),
+      json: () => (resolve({ status, passed: false }), res),
+      clearCookie: () => res,
+      cookie: () => res,
+    };
+    handler(
+      { method: "GET", headers: {}, cookies: {}, params: {}, query: {}, body: {}, ...req },
+      res,
+      () => resolve({ status, passed: true }),
+    );
+  });
+
+const member = { _id: "u1", roles: ["company_admin"], companyId: "c1" };
+const admin = { _id: "a1", roles: ["super_admin"], companyId: "c9" };
+
+describe("company access", () => {
+  it("lets members reach their own company and platform admins any company", () => {
+    assert.equal(canAccessCompany(member as any, "c1"), true);
+    assert.equal(canAccessCompany(member as any, "c2"), false);
+    assert.equal(canAccessCompany(admin as any, "c2"), true);
+    assert.equal(canAccessCompany(undefined, "c1"), false);
+    assert.equal(canAccessCompany({ roles: ["user"] } as any, undefined), false);
+  });
+
+  it("does not let a company admin open another company", async () => {
+    assert.equal((await run(requireCompanyParamAccess, { user: member, params: { companyId: "c2" } })).status, 403);
+    assert.equal((await run(requireCompanyParamAccess, { user: member, params: { companyId: "c1" } })).passed, true);
+    assert.equal((await run(requireCompanyParamAccess, { params: { companyId: "c1" } })).status, 401);
+  });
+
+  it("checks roles from the roles array or a legacy role", async () => {
+    const guard = requireAnyRole("admin");
+    assert.equal((await run(guard, { user: { roles: ["admin"] } })).passed, true);
+    assert.equal((await run(guard, { user: { role: "admin" } })).passed, true);
+    assert.equal((await run(guard, { user: { roles: ["user"] } })).status, 403);
+  });
+
+  it("treats only unlinked interviews as public demos", () => {
+    assert.equal(isPublicDemoInterview({ companyId: "", jobId: null }), true);
+    assert.equal(isPublicDemoInterview({ companyId: "c1" }), false);
+    assert.equal(isPublicDemoInterview({ jobApplicationId: "j1" }), false);
+  });
+});
+
+describe("apiGuard", () => {
+  it("rejects anonymous candidate, admin, openai and integrations calls", async () => {
+    for (const path of [
+      "/api/v1/candidates",
+      "/api/v1/candidates/64b000000000000000000001/download-resume",
+      "/api/v1/admin/users",
+      "/api/v1/openai/create/data",
+      "/api/v1/integrations/PLATFORM/publish",
+    ]) {
+      assert.equal((await run(apiGuard, { path, url: path })).status, 401, path);
+    }
+  });
+
+  it("leaves public routes alone", async () => {
+    for (const path of ["/api/v1/interviews/public", "/api/v1/public/integrations/x/publish", "/api/v1/jobs"]) {
+      assert.equal((await run(apiGuard, { path, url: path })).passed, true, path);
+    }
+  });
+});
+
+describe("public company admin view", () => {
+  it("keeps only minutes and Gmail status", () => {
+    const view = toPublicCompanyAdmin({
+      _id: "u1",
+      email: "boss@example.com",
+      minutesCounter: 5,
+      subscription: { maxAllowed: 60, id: "sub_1" } as any,
+      topups: [{ remainingMinutes: 10, amount: 99 } as any],
+      integrations: { GMAIL: { isConnected: true, accountName: "hr@example.com", tokens: "secret" } as any },
+    } as any);
+    assert.deepEqual(view, {
+      _id: "u1",
+      minutesCounter: 5,
+      subscription: { maxAllowed: 60 },
+      topups: [{ remainingMinutes: 10 }],
+      integrations: { GMAIL: { isConnected: true, accountName: "hr@example.com" } },
+    });
+  });
+});
+
+describe("integration URLs", () => {
+  it("blocks private, metadata and non-http targets", async () => {
+    for (const url of ["http://127.0.0.1/", "http://169.254.169.254/latest", "file:///etc/passwd", "http://10.0.0.5"]) {
+      await assert.rejects(assertPublicHttpUrl(url), UnsafeUrlError, url);
+    }
+    await assert.doesNotReject(assertPublicHttpUrl("https://example.com", { resolve: async () => ["93.184.215.14"] }));
+  });
+});

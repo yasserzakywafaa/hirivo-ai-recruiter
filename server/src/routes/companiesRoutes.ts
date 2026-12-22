@@ -4,6 +4,7 @@ import END_POINTS from "../models/endpoints";
 import { Router } from "express";
 import { authenticateToken } from "../middleware/authMiddleware";
 import { requireSameCompany } from "../middleware/roleAuthMiddleware";
+import { optionalAuth } from "../middleware/companyAccess";
 import { upload } from "../middleware/fileUploadMiddleware";
 
 const companiesRouter = Router();
@@ -27,6 +28,7 @@ companiesRouter.get(
 
 companiesRouter.get(
   END_POINTS.COMPANIES.GET_ADMIN_USER_BY_COMPANY_ID(":companyId"),
+  optionalAuth,
   CompaniesController.getCompanyAdminUserByCompanyId
 );
 

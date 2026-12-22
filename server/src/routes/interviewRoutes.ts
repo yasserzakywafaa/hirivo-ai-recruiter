@@ -1,4 +1,10 @@
 import {
+  optionalAuth,
+  requireCompanyParamAccess,
+  requireInterviewAccess,
+  requirePlatformAdmin,
+} from "../middleware/companyAccess";
+import {
   resumeUploadMiddleware,
   upload,
 } from "../middleware/fileUploadMiddleware";
@@ -50,6 +56,8 @@ interviewRouter.get(
 
 interviewRouter.get(
   END_POINTS.INTERVIEW.RESULTS.GET_ALL_INTERVIEWS,
+  authenticateToken,
+  requirePlatformAdmin,
   InterviewController.getAllInterviews
 );
 
@@ -61,31 +69,42 @@ interviewRouter.get(
 interviewRouter.get(
   END_POINTS.INTERVIEW.RESULTS.GET_INTERVIEWS_BY_COMPANY_ID(":companyId"),
   authenticateToken,
+  requireCompanyParamAccess,
   InterviewController.getInterviewsByCompanyId
 );
 
 interviewRouter.get(
   END_POINTS.INTERVIEW.RESULTS.GET_INTERVIEW_BY_ID(":interviewId"),
+  optionalAuth,
+  requireInterviewAccess("interview", "interviewId"),
   InterviewController.getInterviewById
 );
 
 interviewRouter.get(
   END_POINTS.INTERVIEW.RESULTS.GET_INTERVIEW_WITH_DETAILS_BY_ID(":interviewId"),
+  optionalAuth,
+  requireInterviewAccess("interview", "interviewId"),
   InterviewController.getInterviewWithDetailsById
 );
 
 interviewRouter.get(
   END_POINTS.INTERVIEW.RESULTS.GET_CONVERSATION_TRANSCRIPT(":transcriptId"),
+  optionalAuth,
+  requireInterviewAccess("transcript", "transcriptId"),
   InterviewController.getConversationTranscriptById
 );
 
 interviewRouter.get(
   END_POINTS.INTERVIEW.RESULTS.GET_CONVERSATION_EVALUATION(":evaluationId"),
+  optionalAuth,
+  requireInterviewAccess("evaluation", "evaluationId"),
   InterviewController.getCandidateEvaluationById
 );
 
 interviewRouter.get(
   END_POINTS.INTERVIEW.RESULTS.GET_CALL_DURATION(":interviewId"),
+  optionalAuth,
+  requireInterviewAccess("interview", "interviewId"),
   InterviewController.getCallDurationByInterviewId
 );
 
