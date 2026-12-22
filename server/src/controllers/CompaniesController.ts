@@ -291,6 +291,13 @@ const getCompanyAdminUserByCompanyId = async (
       return;
     }
 
+    // Signed in with an expired access token (refresh still valid): 401 so the
+    // client refreshes and gets the full record, not the public projection.
+    if (!request.user && response.locals.staleSession) {
+      response.status(401).json({ message: "Unauthorized" });
+      return;
+    }
+
     // Candidates (not signed in) only need the interview-minutes balance and
     // whether Gmail is connected; never profile, billing or integration secrets.
     const results = canAccessCompany(request.user, companyId)

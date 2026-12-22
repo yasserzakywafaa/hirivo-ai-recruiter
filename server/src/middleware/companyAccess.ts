@@ -117,11 +117,19 @@ export const optionalAuth: RequestHandler = async (request, response, next) => {
       if (user) request.user = user as Request["user"];
     }
   } catch {
-    // A session cookie that no longer verifies (usually an expired access
-    // token): carry on anonymously so public reads still work. Guards that
-    // would deny a private record answer 401 instead (see `denyPrivate`), so
-    // the web client refreshes once and retries.
-    response.locals.staleSession = true;
+    // The access token no longer verifies (usually expired): carry on
+    // anonymously so public reads still work. When the refresh cookie is still
+    // valid, mark the session stale: guards that would deny a private record
+    // (and the company-admin read) answer 401, the web client refreshes once
+    // and retries as the signed-in user. A refresh cookie that doesn't verify
+    // either is ignored, so public pages never bounce to the login.
+    try {
+      if (refreshToken && TokenService.verifyRefreshToken(refreshToken)) {
+        response.locals.staleSession = true;
+      }
+    } catch {
+      // Expired or invalid refresh token: plain anonymous.
+    }
   }
   next();
 };

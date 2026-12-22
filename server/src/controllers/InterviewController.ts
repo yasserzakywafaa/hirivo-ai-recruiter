@@ -53,10 +53,45 @@ export const saveSessionData = async (
   const sessionData = pickSessionUpdate(request.body?.sessionData) as unknown as SessionInterview;
 
   try {
+    // A job interview is linked to its application on the server: the job,
+    // company and candidate come from the stored application and job, so the
+    // draft is private to that company from the start (never a public demo).
+    const rawApplicationId = request.body?.sessionData?.jobApplicationId;
+    if (rawApplicationId) {
+      const jobApplicationId = String(rawApplicationId);
+      const application = ObjectId.isValid(jobApplicationId)
+        ? ((await getDocumentFromDb(
+            new ObjectId(jobApplicationId),
+            DBCollectionsEnum.jobs_applications
+          )) as Record<string, unknown> | null)
+        : null;
+      const jobId = application?.jobId ? String(application.jobId) : "";
+      const job = ObjectId.isValid(jobId)
+        ? ((await getDocumentFromDb(new ObjectId(jobId), DBCollectionsEnum.jobs)) as Record<string, unknown> | null)
+        : null;
+      if (!application || !job) {
+        response.status(404).json({ error: "❌ Job application not found." });
+        return;
+      }
+      Object.assign(sessionData, {
+        jobApplicationId,
+        jobId,
+        companyId: String(job.companyId ?? ""),
+        candidateId: String(application.candidateId ?? ""),
+      });
+    }
+
     const newInterviewId = await handleStartRecruiterSession(sessionData);
+    // The interview's own id, set by the server (ending the interview and the
+    // video webhooks look it up by this field).
+    await updateDocument(
+      String(newInterviewId),
+      { interviewId: String(newInterviewId) } as Partial<SessionInterview>,
+      DBCollectionsEnum.interviews
+    );
     console.log(
       `ℹ️   Interview Route. InterviewId:>>> ${
-        sessionData.interviewId || newInterviewId
+        newInterviewId
       }`
     );
 
