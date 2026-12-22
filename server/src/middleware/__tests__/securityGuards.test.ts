@@ -9,7 +9,9 @@ import {
   isPublicDemoInterview,
   requireAnyRole,
   requireCompanyParamAccess,
+  requireSelfParam,
 } from "../companyAccess";
+import { pickProfileUpdate } from "../../utils/profileUpdate";
 
 const run = (handler: any, req: Record<string, unknown>) =>
   new Promise<{ status?: number; passed: boolean }>((resolve) => {
@@ -106,5 +108,25 @@ describe("integration URLs", () => {
       await assert.rejects(assertPublicHttpUrl(url), UnsafeUrlError, url);
     }
     await assert.doesNotReject(assertPublicHttpUrl("https://example.com", { resolve: async () => ["93.184.215.14"] }));
+  });
+});
+
+describe("own-account routes", () => {
+  it("only the signed-in user (or a platform admin) may update or change the password of /users/:userId", async () => {
+    const guard = requireSelfParam();
+    assert.equal((await run(guard, { params: { userId: "u2" } })).status, 401);
+    assert.equal((await run(guard, { params: { userId: "u1" }, user: member })).passed, true);
+    assert.equal((await run(guard, { params: { userId: "u2" }, user: member })).status, 404);
+    assert.equal((await run(guard, { params: { userId: "u2" }, user: admin })).passed, true);
+  });
+
+  it("profile updates keep only profile fields and refuse operator keys", () => {
+    assert.deepEqual(
+      pickProfileUpdate({ preferences: { theme: "dark" }, roles: ["super_admin"], companyId: "c2", password: "x" }),
+      { preferences: { theme: "dark" } },
+    );
+    assert.equal(pickProfileUpdate({ roles: ["super_admin"] }), undefined);
+    assert.equal(pickProfileUpdate({ preferences: { $set: { roles: ["admin"] } } }), undefined);
+    assert.equal(pickProfileUpdate({ "preferences.theme": "dark" }), undefined);
   });
 });

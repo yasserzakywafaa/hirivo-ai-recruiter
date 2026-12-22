@@ -178,3 +178,22 @@ export const requireInterviewAccess =
       next(error);
     }
   };
+
+/**
+ * `/users/:userId` routes act on the signed-in user only; platform admins may
+ * act on anyone. Another user's id answers 404 so ids cannot be probed.
+ */
+export const requireSelfParam =
+  (param = "userId"): RequestHandler =>
+  (request, response, next) => {
+    const user = request.user;
+    if (!user?._id) {
+      response.status(401).json({ message: "Unauthorized" });
+      return;
+    }
+    if (String(user._id) === String(request.params[param]) || isPlatformAdmin(user)) {
+      next();
+      return;
+    }
+    response.status(404).json({ message: "Not found" });
+  };

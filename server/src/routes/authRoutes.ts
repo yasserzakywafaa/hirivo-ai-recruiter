@@ -10,6 +10,7 @@ import CONFIG from "../config";
 import END_POINTS from "../models/endpoints";
 import { Router } from "express";
 import { authenticateToken } from "../middleware/authMiddleware";
+import { requireSelfParam } from "../middleware/companyAccess";
 import { upload } from "../middleware/fileUploadMiddleware";
 
 const authRouter = Router();
@@ -46,12 +47,16 @@ authRouter.get(
 authRouter.patch(
   END_POINTS.AUTH.UPDATE_USER(":userId"),
   authenticateToken,
+  requireSelfParam(),
   upload.fields([{ name: CONFIG.REQUEST_FILE_NAME, maxCount: 1 }]),
   AuthController.updateUserInfo
 );
 
 authRouter.post(
   END_POINTS.AUTH.CHANGE_PASSWORD(":userId"),
+  // Was public: anyone could reset any account's password by id.
+  authenticateToken,
+  requireSelfParam(),
   AuthController.changePassword
 );
 
