@@ -70,13 +70,34 @@ export const saveSessionData = async (
   }
 };
 
+export const SESSION_UPDATE_FIELDS = [
+  "date",
+  "jobDetails",
+  "candidateInfo",
+  "candidateRelevancy",
+  "customTavusConfig",
+  "locale",
+] as const;
+
+export const pickSessionUpdate = (input: unknown): Record<string, unknown> => {
+  const picked: Record<string, unknown> = {};
+  if (!input || typeof input !== "object" || Array.isArray(input)) return picked;
+  for (const key of SESSION_UPDATE_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(input, key)) picked[key] = (input as Record<string, unknown>)[key];
+  }
+  return picked;
+};
+
 export const updateSessionData = async (
   request: Request,
   response: Response,
   next: NextFunction
 ) => {
   const { interviewId } = request.params;
-  const sessionDataToUpdate = request.body.sessionData as SessionInterview;
+  // Only what the interview form sends. Ownership and result links
+  // (companyId, jobId, userId, jobApplicationId, transcriptId, evaluationId...)
+  // decide who may read the interview, so the client cannot set them.
+  const sessionDataToUpdate = pickSessionUpdate(request.body?.sessionData) as Partial<SessionInterview>;
 
   if (!interviewId) {
     return response

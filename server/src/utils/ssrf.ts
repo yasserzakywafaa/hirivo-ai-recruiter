@@ -1,6 +1,8 @@
 /* Same as assertPublicHttpUrl in @yasserzakywafaa/server-core 0.19.0; switch to the package import once published. */
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
+import http from "node:http";
+import https from "node:https";
 
 /**
  * SSRF guard for server-side fetches of user-supplied URLs.
@@ -149,3 +151,35 @@ export const assertPublicHttpUrl = async (
   if (addresses.some(isPrivateIp)) throw new UnsafeUrlError("This address is not allowed");
   return { url, addresses };
 };
+
+type LookupCallback = (error: NodeJS.ErrnoException | null, address: string | { address: string; family: number }[], family?: number) => void;
+
+/**
+ * `dns.lookup`-compatible function for http(s) agents: resolves the host at
+ * connect time and refuses private answers, so a DNS answer that changes
+ * after `assertPublicHttpUrl` (rebinding) cannot reach an internal address.
+ */
+export const publicOnlyLookup = (
+  hostname: string,
+  options: { all?: boolean; family?: number } | number | LookupCallback,
+  callback?: LookupCallback,
+) => {
+  const cb = (typeof options === "function" ? options : callback) as LookupCallback;
+  const opts = typeof options === "object" && options ? options : {};
+  lookup(hostname, { all: true, verbatim: true })
+    .then((entries) => {
+      if (entries.length === 0 || entries.some((entry) => isPrivateIp(entry.address))) {
+        cb(Object.assign(new UnsafeUrlError("This address is not allowed"), { code: "EUNSAFEADDR" }), []);
+        return;
+      }
+      if (opts.all) cb(null, entries);
+      else cb(null, entries[0].address, entries[0].family);
+    })
+    .catch((error) => cb(error, []));
+};
+
+/** Axios options that connect only to public addresses (pinned at connect time). */
+export const publicOnlyAxiosAgents = () => ({
+  httpAgent: new http.Agent({ lookup: publicOnlyLookup as never }),
+  httpsAgent: new https.Agent({ lookup: publicOnlyLookup as never }),
+});

@@ -6,7 +6,9 @@ export const getCandidateById = async (
 ): Promise<Candidate> => {
   try {
     const response = await fetch(
-      END_POINTS.CANDIDATE.GET_CANDIDATE_BY_ID(candidateId)
+      END_POINTS.CANDIDATE.GET_CANDIDATE_BY_ID(candidateId),
+      // The API is signed-in only and may run on another origin.
+      { credentials: "include" }
     );
     if (!response.ok) {
       throw new Error("❌ Failed to fetch candidate!");

@@ -2,13 +2,15 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { toPublicCompanyAdmin } from "../../controllers/CompaniesController";
-import { UnsafeUrlError, assertPublicHttpUrl } from "../../utils/ssrf";
+import { UnsafeUrlError, assertPublicHttpUrl, publicOnlyLookup } from "../../utils/ssrf";
+import { pickSessionUpdate } from "../../controllers/InterviewController";
 import { apiGuard } from "../apiGuards";
 import {
   canAccessCompany,
   isPublicDemoInterview,
   requireAnyRole,
   requireCompanyParamAccess,
+  optionalAuth,
   requireSelfParam,
 } from "../companyAccess";
 import { pickProfileUpdate } from "../../utils/profileUpdate";
@@ -128,5 +130,35 @@ describe("own-account routes", () => {
     assert.equal(pickProfileUpdate({ roles: ["super_admin"] }), undefined);
     assert.equal(pickProfileUpdate({ preferences: { $set: { roles: ["admin"] } } }), undefined);
     assert.equal(pickProfileUpdate({ "preferences.theme": "dark" }), undefined);
+  });
+});
+
+describe("review follow-ups", () => {
+  it("public session updates cannot change ownership or result links", () => {
+    assert.deepEqual(
+      pickSessionUpdate({
+        candidateInfo: { name: "A" },
+        locale: "en",
+        companyId: "",
+        jobId: "",
+        transcriptId: "t1",
+        evaluationId: "e1",
+      }),
+      { candidateInfo: { name: "A" }, locale: "en" },
+    );
+    assert.deepEqual(pickSessionUpdate(undefined), {});
+  });
+
+  it("optionalAuth: anonymous without cookies, 401 with a session cookie that does not verify", async () => {
+    assert.equal((await run(optionalAuth, {})).passed, true);
+    const expired = await run(optionalAuth, { cookies: { accessToken: "not-a-jwt" } });
+    assert.equal(expired.status, 401);
+  });
+
+  it("the connect-time lookup refuses private answers", async () => {
+    const result = await new Promise<{ error: unknown }>((resolve) =>
+      publicOnlyLookup("localhost", { all: true }, (error) => resolve({ error })),
+    );
+    assert.ok(result.error instanceof UnsafeUrlError);
   });
 });

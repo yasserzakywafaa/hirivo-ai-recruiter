@@ -1,5 +1,5 @@
 import CONFIG from "../../config";
-import { assertPublicHttpUrl } from "../../utils/ssrf";
+import { assertPublicHttpUrl, publicOnlyAxiosAgents } from "../../utils/ssrf";
 import { IntegrationPLATFORM } from "../../models/types/integrations";
 import { User } from "../../models/types";
 import axios from "axios";
@@ -109,6 +109,8 @@ export const handleTestPLATFORMSiteConnection = async (websiteUrl: string) => {
   try {
     await axios.get(CONFIG.INTEGRATION.TEST_PLATFORM_URL(websiteUrl), {
       maxRedirects: 0,
+        // Re-checks DNS at connect time (rebinding).
+        ...publicOnlyAxiosAgents(),
       timeout: 10_000,
     });
 
@@ -144,6 +146,8 @@ export const handlePublishOnPLATFORMSite = async (
           "Content-Type": "application/json",
         },
         maxRedirects: 0,
+        // Re-checks DNS at connect time (rebinding).
+        ...publicOnlyAxiosAgents(),
         timeout: 20_000,
       }
     );

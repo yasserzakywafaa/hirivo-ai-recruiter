@@ -23,6 +23,9 @@ interviewRouter.post(
 );
 interviewRouter.put(
   END_POINTS.INTERVIEW.SESSION.UPDATE(":interviewId"),
+  // Public for demo interviews; a company interview needs a member of it.
+  optionalAuth,
+  requireInterviewAccess("interview", "interviewId"),
   InterviewController.updateSessionData
 );
 

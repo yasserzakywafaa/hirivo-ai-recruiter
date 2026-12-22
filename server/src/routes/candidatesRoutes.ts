@@ -6,6 +6,7 @@ import {
   requirePlatformAdmin,
 } from "../middleware/companyAccess";
 import END_POINTS from "../models/endpoints";
+import { authenticateToken } from "../middleware/authMiddleware";
 import { Router } from "express";
 
 const candidatesRouter = Router();
@@ -40,6 +41,8 @@ candidatesRouter.get(
   END_POINTS.JOBS.JOB_APPLICATIONS.GET_ALL_JOB_APPLICATIONS_BY_CANDIDATE_ID(
     ":candidateId"
   ),
+  // Under /api/v1/jobs, so not covered by apiGuard's /api/v1/candidates prefix.
+  authenticateToken,
   requireCandidateAccess(),
   CandidatesController.getCandidateJobApplications
 );

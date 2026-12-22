@@ -89,22 +89,39 @@ export const requireCompanyParamAccess: RequestHandler = (request, response, nex
 };
 
 /**
- * Sets `request.user` when a valid access token cookie is present; otherwise
- * carries on anonymously (never answers 401). For routes that also serve
- * public records.
+ * Sets `request.user` when a valid access token cookie is present; carries on
+ * anonymously when there are no session cookies; answers 401 when a session
+ * cookie is present but does not verify. For routes that also serve public
+ * records.
  */
-export const optionalAuth: RequestHandler = async (request, _response, next) => {
+export const optionalAuth: RequestHandler = async (request, response, next) => {
+  let accessToken: string | undefined;
+  let refreshToken: string | undefined;
   try {
-    const { accessToken } = TokenService.extractTokenFromCookies(request);
-    if (accessToken) {
-      const decoded = TokenService.verifyAccessToken(accessToken) as { userId?: string };
-      if (decoded?.userId && ObjectId.isValid(decoded.userId)) {
-        const user = await getDocumentFromDb(new ObjectId(decoded.userId), DBCollectionsEnum.users);
-        if (user) request.user = user as Request["user"];
-      }
+    ({ accessToken, refreshToken } = TokenService.extractTokenFromCookies(request) as {
+      accessToken?: string;
+      refreshToken?: string;
+    });
+  } catch {
+    // No readable cookies: anonymous.
+  }
+  if (!accessToken && !refreshToken) {
+    next();
+    return;
+  }
+  try {
+    if (!accessToken) throw new Error("Access token missing");
+    const decoded = TokenService.verifyAccessToken(accessToken) as { userId?: string };
+    if (decoded?.userId && ObjectId.isValid(decoded.userId)) {
+      const user = await getDocumentFromDb(new ObjectId(decoded.userId), DBCollectionsEnum.users);
+      if (user) request.user = user as Request["user"];
     }
   } catch {
-    // Invalid or expired token: treat as anonymous.
+    // A session cookie that no longer verifies (usually an expired access
+    // token): 401 lets the web client refresh and retry, instead of a 404
+    // for the private record.
+    response.status(401).json({ message: "Unauthorized" });
+    return;
   }
   next();
 };
