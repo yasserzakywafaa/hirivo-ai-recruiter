@@ -4,6 +4,7 @@ import express from "express";
 import type { AddressInfo } from "node:net";
 
 import END_POINTS from "../../models/endpoints";
+import { interviewLinkEmailLimiter } from "../rateLimiter";
 import googleRoutes from "../../routes/googleRoutes";
 import jobsRoutes from "../../routes/jobsRoutes";
 import publicApiRoutes from "../../routes/publicApiRoutes";
@@ -43,6 +44,39 @@ describe("routes that used to be open", () => {
 
   it("needs a signed-in recruiter to read an application", async () => {
     assert.equal(await call("GET", END_POINTS.JOBS.JOB_APPLICATIONS.GET_JOB_APPLICATION_BY_ID(id)), 401);
+  });
+});
+
+describe("interview link email limit", () => {
+  const send = async (user: unknown, body: unknown) => {
+    const app = express();
+    app.use(express.json());
+    app.use((request, _response, next) => {
+      (request as any).user = user;
+      next();
+    });
+    app.post("/send", interviewLinkEmailLimiter, (_request, response) => void response.sendStatus(200));
+    const server = app.listen(0);
+    try {
+      const { port } = server.address() as AddressInfo;
+      const statuses: number[] = [];
+      for (let i = 0; i < 6; i++) {
+        const response = await fetch(`http://127.0.0.1:${port}/send`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        statuses.push(response.status);
+      }
+      return statuses;
+    } finally {
+      server.close();
+    }
+  };
+
+  it("limits application links, also for signed-in users", async () => {
+    assert.deepEqual(await send({ _id: "u1" }, { candidateEmail: "a@example.com" }), Array(6).fill(200));
+    assert.equal((await send({ _id: "u1" }, { jobApplicationId: id })).at(-1), 429);
   });
 });
 
