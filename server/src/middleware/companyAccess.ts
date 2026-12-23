@@ -201,6 +201,24 @@ export const requireCandidateAccess =
     }
   };
 
+/** `params[param]` names an application to a job of the caller's company. 404 otherwise. */
+export const requireJobApplicationAccess =
+  (param = "jobApplicationId"): RequestHandler =>
+  async (request: Request, response: Response, next: NextFunction) => {
+    try {
+      const application = await loadById(String(request.params[param]), DBCollectionsEnum.jobs_applications);
+      // Older applications stored a client-sent companyId: trust the job's company.
+      const job = application ? await loadById(String(application.jobId), DBCollectionsEnum.jobs) : null;
+      if (!job || !canAccessCompany(request.user as MaybeUser, job.companyId)) {
+        response.status(404).json({ message: "Job application not found" });
+        return;
+      }
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
+
 /** Demo interviews: not tied to a company, job, user or job application. */
 export const isPublicDemoInterview = (interview: Record<string, unknown>) =>
   ["companyId", "jobId", "userId", "jobApplicationId"].every((key) => !str(interview[key]));

@@ -31,7 +31,8 @@ export const publicApiGenerateApiKey = async (
   response: Response,
   next: NextFunction
 ) => {
-  const { userId } = request.body;
+  // Always the signed-in user, never an id from the request.
+  const userId = String(request.user?._id ?? "");
   const user = (await getDocumentFromDb(
     new ObjectId(userId),
     DBCollectionsEnum.users
@@ -79,7 +80,8 @@ export const publicApiDeleteApiKey = async (
   response: Response,
   next: NextFunction
 ) => {
-  const { userId } = request.body;
+  // Always the signed-in user, never an id from the request.
+  const userId = String(request.user?._id ?? "");
 
   const user = await getDocumentFromDb(
     new ObjectId(userId),

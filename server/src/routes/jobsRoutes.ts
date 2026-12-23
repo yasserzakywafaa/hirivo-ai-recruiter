@@ -1,8 +1,10 @@
+import { requireJobApplicationAccess } from "../middleware/companyAccess";
 import END_POINTS from "../models/endpoints";
 import JobsController from "../controllers/JobsController";
 import { Router } from "express";
 import { authenticateToken } from "../middleware/authMiddleware";
 import { resumeUploadMiddleware } from "../middleware/fileUploadMiddleware";
+import { asyncHandler } from "../utils/asyncHandler";
 
 const jobsRouter = Router();
 
@@ -28,7 +30,7 @@ jobsRouter.get(
 jobsRouter.post(
   END_POINTS.JOBS.APPLY_FOR_JOB(":jobId"),
   resumeUploadMiddleware,
-  JobsController.applyForJob
+  asyncHandler(JobsController.applyForJob)
 );
 
 jobsRouter.get(
@@ -75,6 +77,8 @@ jobsRouter.get(
   END_POINTS.JOBS.JOB_APPLICATIONS.GET_JOB_APPLICATION_BY_ID(
     ":jobApplicationId"
   ),
+  authenticateToken,
+  requireJobApplicationAccess(),
   JobsController.getJobApplicationById
 );
 

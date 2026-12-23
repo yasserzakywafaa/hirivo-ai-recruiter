@@ -4,6 +4,7 @@ import END_POINTS from "../models/endpoints";
 import PaymentsController from "../controllers/PaymentsController";
 import { authenticateToken } from "../middleware/authMiddleware";
 import { requireBillingAccess } from "../middleware/roleAuthMiddleware";
+import { asyncHandler } from "../utils/asyncHandler";
 
 const paymentsRouter = Router();
 
@@ -24,14 +25,14 @@ paymentsRouter.post(
   END_POINTS.PAYMENTS.CREATE_CHECKOUT_SESSION,
   authenticateToken,
   requireBillingAccess,
-  PaymentsController.createCheckoutSession
+  asyncHandler(PaymentsController.createCheckoutSession)
 );
 
 paymentsRouter.post(
   END_POINTS.PAYMENTS.CREATE_TOPUP_INVOICE,
   authenticateToken,
   requireBillingAccess,
-  PaymentsController.createTopupInvoice
+  asyncHandler(PaymentsController.createTopupInvoice)
 );
 
 paymentsRouter.post(
@@ -57,7 +58,7 @@ paymentsRouter.post(
   authenticateToken,
   requireBillingAccess,
   express.raw({ type: "application/json" }),
-  PaymentsController.cancelSubscription
+  asyncHandler(PaymentsController.cancelSubscription)
 );
 
 paymentsRouter.get(

@@ -1,3 +1,4 @@
+import { handleGetCandidateById } from "../services/candidates/candidateService";
 import {
   DBCollectionsEnum,
   getDocumentByFieldFromDb,
@@ -79,6 +80,18 @@ export const saveSessionData = async (
         companyId: String(job.companyId ?? ""),
         candidateId: String(application.candidateId ?? ""),
       });
+      const candidateId = String(application.candidateId ?? "");
+      const candidate = ObjectId.isValid(candidateId)
+        ? await handleGetCandidateById(candidateId)
+        : null;
+      if (candidate) {
+        sessionData.candidateInfo = {
+          ...sessionData.candidateInfo,
+          firstName: candidate.firstName,
+          lastName: candidate.lastName,
+          resumeParsedText: candidate.candidateResume?.resumeParsedText ?? "",
+        };
+      }
     }
 
     const newInterviewId = await handleStartRecruiterSession(sessionData);

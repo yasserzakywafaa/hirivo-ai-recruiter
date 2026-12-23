@@ -1,3 +1,4 @@
+import { getCandidateInterviewEmail } from "../services/interview/interviewEmailService";
 import {
   DBCollectionsEnum,
   getDocumentFromDb,
@@ -269,9 +270,28 @@ export const sendInterviewLinkEmailController = async (
   next: NextFunction
 ) => {
   try {
+    const { jobApplicationId } = request.body;
+
+    // A candidate asks for the link to their own application: sender, recipient
+    // and link come from the stored application. Otherwise the signed-in
+    // recruiter sends from their own Gmail.
+    const fromApplication = jobApplicationId
+      ? await getCandidateInterviewEmail(String(jobApplicationId))
+      : null;
+
+    if (jobApplicationId && !fromApplication) {
+      return response.status(404).json({
+        message: "❌ Job application not found",
+      });
+    }
+
+    const user = fromApplication?.sender ?? (request.user as User | undefined);
+
+    if (!user) {
+      return response.status(401).json({ message: "Unauthorized" });
+    }
+
     const {
-      // locale,
-      userId,
       candidateName,
       candidateEmail,
       jobTitle,
@@ -279,23 +299,12 @@ export const sendInterviewLinkEmailController = async (
       interviewLink,
       companyWebsite,
       interviewLanguage,
-    } = request.body;
+    } = fromApplication?.email ?? request.body;
 
-    const integrationAccountName = request.body.integrationAccountName
-      ? JSON.parse(request.body.integrationAccountName)
-      : undefined;
-
-    // Get User by userId
-    const user = (await getDocumentFromDb(
-      new ObjectId(userId),
-      DBCollectionsEnum.users
-    )) as User | null;
-
-    if (!user) {
-      return response.status(400).json({
-        message: "❌ User not found",
-      });
-    }
+    const integrationAccountName =
+      !fromApplication && request.body.integrationAccountName
+        ? JSON.parse(request.body.integrationAccountName)
+        : undefined;
 
     // Validate required fields
     if (

@@ -1,23 +1,37 @@
 import { DashboardEmailIntegrationProvider } from "@/src/components/dashboard/EmailIntegration/store/state";
 import END_POINTS from "../../application/shared/endpoints";
+import axiosInstance from "../axiosInstance";
 import { IntegrationAccountName } from "../../types/types";
 import { SupportedLanguages } from "../../types/languages";
 
-export const sendInterviewLinkEmail = async (data: {
-  locale: string;
-  userId: string;
-  companyId?: string;
-  candidateEmail: string;
-  companyName: string;
-  candidateName: string;
-  jobTitle: string;
-  interviewLanguage: SupportedLanguages;
-  interviewLink: string;
-  companyWebsite?: string;
-  integrationAccountName?: IntegrationAccountName;
-  provider?: DashboardEmailIntegrationProvider;
-}) => {
+type InterviewLinkEmail =
+  /** A candidate asking for the link to their own application. */
+  | { jobApplicationId: string }
+  /** The signed-in recruiter sending from their own Gmail. */
+  | {
+      candidateEmail: string;
+      companyName: string;
+      candidateName: string;
+      jobTitle: string;
+      interviewLanguage: SupportedLanguages;
+      interviewLink: string;
+      companyWebsite?: string;
+      integrationAccountName?: IntegrationAccountName;
+      provider?: DashboardEmailIntegrationProvider;
+    };
+
+export const sendInterviewLinkEmail = async (
+  data: InterviewLinkEmail
+): Promise<{ message: string; messageId?: string }> => {
   try {
+    if ("jobApplicationId" in data) {
+      const response = await axiosInstance.post(
+        END_POINTS.GOOGLE.SEND_INTERVIEW_LINK_EMAIL,
+        { jobApplicationId: data.jobApplicationId }
+      );
+      return response.data;
+    }
+
     // Only Gmail is supported for email sending
     if (
       data.provider &&
@@ -26,15 +40,10 @@ export const sendInterviewLinkEmail = async (data: {
       throw new Error("Only Gmail is supported for email sending");
     }
 
-    const endpoint = END_POINTS.GOOGLE.SEND_INTERVIEW_LINK_EMAIL;
-
-    const response = await fetch(endpoint, {
-      method: "POST",
-      body: JSON.stringify({
-        locale: data.locale,
-        userId: data.userId,
+    const response = await axiosInstance.post(
+      END_POINTS.GOOGLE.SEND_INTERVIEW_LINK_EMAIL,
+      {
         candidateEmail: data.candidateEmail,
-        companyId: data.companyId,
         candidateName: data.candidateName,
         jobTitle: data.jobTitle,
         companyName: data.companyName,
@@ -42,13 +51,10 @@ export const sendInterviewLinkEmail = async (data: {
         interviewLink: data.interviewLink,
         companyWebsite: data.companyWebsite,
         integrationAccountName: JSON.stringify(data.integrationAccountName),
-      }),
-      headers: { "Content-Type": "application/json" },
-    });
+      }
+    );
 
-    const responseData = await response.json();
-
-    return responseData;
+    return response.data;
   } catch (error) {
     console.error("❌ Error sending interview link email:", error);
     throw error;

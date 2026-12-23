@@ -96,7 +96,6 @@ describe("public company admin view", () => {
       integrations: { GMAIL: { isConnected: true, accountName: "hr@example.com", tokens: "secret" } as any },
     } as any);
     assert.deepEqual(view, {
-      _id: "u1",
       minutesCounter: 5,
       subscription: { maxAllowed: 60 },
       topups: [{ remainingMinutes: 10 }],

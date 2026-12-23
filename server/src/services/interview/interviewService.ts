@@ -445,6 +445,24 @@ export const handleStartVideoInterviewByJob = async (
   }
 };
 
+/** What the candidate's interview and "not relevant" pages may read. */
+export const INTERVIEW_PAGE_FIELDS = {
+  _id: 0,
+  job: { _id: 1, slug: 1, companyId: 1, jobParams: 1 },
+  company: { _id: 1, name: 1, slug: 1, logo: 1, mainColor: 1, website: 1 },
+  candidate: {
+    _id: 1,
+    firstName: 1,
+    lastName: 1,
+    email: 1,
+    candidateRelevancy: { isRelevant: 1, reason: 1 },
+  },
+  jobApplication: {
+    _id: { $toString: "$_id" },
+    status: "$status",
+  },
+} as const;
+
 export const handleGetAllDataForInterview = async (
   jobApplicationId: string
 ): Promise<JobApplicationDataForInterview> => {
@@ -530,39 +548,10 @@ export const handleGetAllDataForInterview = async (
         preserveNullAndEmptyArrays: true,
       },
     },
-    // Project the final result structure (inclusion only)
+    // Candidates open this page without signing in: only what it shows, never
+    // the CV, phone number or recruiter ids.
     {
-      $project: {
-        job: 1,
-        company: 1,
-        candidate: 1,
-        jobApplication: {
-          _id: { $toString: "$_id" },
-          jobId: "$jobId",
-          companyId: "$companyId",
-          candidateId: "$candidateId",
-          firstName: "$firstName",
-          lastName: "$lastName",
-          email: "$email",
-          phone: "$phone",
-          location: "$location",
-          resumeUrl: "$resumeUrl",
-          resumeOriginalName: "$resumeOriginalName",
-          resumeParsedText: "$resumeParsedText",
-          coverLetter: "$coverLetter",
-          linkedinUrl: "$linkedinUrl",
-          portfolioUrl: "$portfolioUrl",
-          expectedSalary: "$expectedSalary",
-          availableStartDate: "$availableStartDate",
-          willingToRelocate: "$willingToRelocate",
-          status: "$status",
-          applicationSource: "$applicationSource",
-          locale: "$locale",
-          appliedAt: "$appliedAt",
-          createdAt: "$createdAt",
-          updatedAt: "$updatedAt",
-        },
-      },
+      $project: INTERVIEW_PAGE_FIELDS,
     },
   ];
 
