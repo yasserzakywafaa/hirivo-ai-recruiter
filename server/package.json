@@ -24,7 +24,7 @@
     "@google-cloud/storage": "^7.16.0",
     "@types/bcryptjs": "^3.0.0",
     "@types/cookie-parser": "^1.4.9",
-    "@yasserzakywafaa/server-core": "0.20.1",
+    "@yasserzakywafaa/server-core": "0.21.0",
     "axios": "^1.7.3",
     "bcryptjs": "^3.0.2",
     "compression": "^1.7.5",

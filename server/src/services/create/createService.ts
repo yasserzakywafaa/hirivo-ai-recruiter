@@ -26,9 +26,7 @@ export const handleCreateRequest = async (
     console.log("🛠️  Sending Request to AI to Create  🛠️");
 
     const createRequest = await handleOpenRouterAIRequest(
-      CONFIG.OPENROUTER_DEFAULT_MODEL_NAME ||
-        CONFIG.OPENAI_MODEL_NAME ||
-        "openai/gpt-4o",
+      CONFIG.OPENROUTER_DEFAULT_MODEL_NAME,
       [
         {
           role: "system",
@@ -133,7 +131,7 @@ export const handleCreate = async (
   // Data Sanitization
   try {
     console.log("✅ Data Created Successfully", {
-      MODEL_NAME: CONFIG.OPENAI_MODEL_NAME,
+      MODEL_NAME: CONFIG.OPENROUTER_DEFAULT_MODEL_NAME,
     });
 
     const updatedDataData = {

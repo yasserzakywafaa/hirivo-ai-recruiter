@@ -1,10 +1,10 @@
 import CONFIG from "../config";
-import { getOpenAIFileTextExtraction } from "../services/openai/openaiService";
+import { getPdfTextWithAI } from "../services/openai/openaiService";
 import mammoth from "mammoth";
 import pdf from "pdf-parse";
 
 /**
- * Extracts text content from a file buffer with OpenAI fallback.
+ * Extracts text content from a file buffer with an AI fallback.
  */
 export async function extractTextFromFile(
   fileBuffer: Buffer,
@@ -27,11 +27,11 @@ export async function extractTextFromFile(
         console.warn("   - A corrupted PDF file");
         console.warn("   - A PDF with only images/graphics");
 
-        // Try OpenAI File API as fallback
-        if (CONFIG.OPENAI_API_KEY) {
-          console.log("🔄 Attempting OpenAI File API extraction...");
+        // Let the AI model read the file instead
+        if (CONFIG.OPENROUTER_API_KEY) {
+          console.log("🔄 Attempting AI extraction...");
           try {
-            const visionExtractedText = await getOpenAIFileTextExtraction({
+            const visionExtractedText = await getPdfTextWithAI({
               fileBuffer,
               fileName: fileName || "resume.pdf",
               prompt:
@@ -39,11 +39,11 @@ export async function extractTextFromFile(
             });
 
             if (visionExtractedText?.trim()) {
-              console.log("✅ OpenAI File extraction successful!");
+              console.log("✅ AI extraction successful!");
               return visionExtractedText.trim();
             }
-          } catch (openaiError) {
-            console.error("❌ OpenAI File API failed:", openaiError);
+          } catch (aiError) {
+            console.error("❌ AI extraction failed:", aiError);
             // Continue to return the original extracted text (even if empty)
           }
         }
@@ -54,13 +54,13 @@ export async function extractTextFromFile(
     } catch (error) {
       console.error("Error parsing PDF:", error);
 
-      // If PDF parsing fails completely, try OpenAI File API as last resort
-      if (CONFIG.OPENAI_API_KEY) {
+      // If PDF parsing fails completely, let the AI model read it as last resort
+      if (CONFIG.OPENROUTER_API_KEY) {
         console.log(
-          "🔄 PDF parsing failed, attempting OpenAI File API as fallback..."
+          "🔄 PDF parsing failed, attempting AI extraction as fallback..."
         );
         try {
-          const visionExtractedText = await getOpenAIFileTextExtraction({
+          const visionExtractedText = await getPdfTextWithAI({
             fileBuffer,
             fileName: fileName || "resume.pdf",
             prompt:
@@ -68,13 +68,13 @@ export async function extractTextFromFile(
           });
 
           if (visionExtractedText?.trim()) {
-            console.log("✅ OpenAI File extraction successful as fallback!");
+            console.log("✅ AI extraction successful as fallback!");
             return visionExtractedText.trim();
           }
-        } catch (openaiError) {
+        } catch (aiError) {
           console.error(
-            "❌ OpenAI File API fallback also failed:",
-            openaiError
+            "❌ AI extraction fallback also failed:",
+            aiError
           );
         }
       }
