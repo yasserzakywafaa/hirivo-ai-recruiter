@@ -122,7 +122,7 @@ export const createCheckoutSession = async (
     cancel_url,
     googleAnalyticsClientId,
     isUpgrade,
-  } = request.body.metadata;
+  } = request.body.metadata ?? {};
   const user = await getUserDataById(userId);
 
   if (isUpgrade && !user.stripeCustomerId) {
@@ -239,7 +239,7 @@ export const createTopupInvoice = async (
   next: NextFunction
 ): Promise<void> => {
   const { priceObject, userId, googleAnalyticsClientId } =
-    request.body.metadata;
+    request.body.metadata ?? {};
   const user = await getUserDataById(userId);
 
   if (!user || !user.stripeCustomerId) {
@@ -803,6 +803,7 @@ export const cancelSubscription = async (
   )) as User | null;
 
   if (!user) {
+    response.status(404).json({ error: "❌ User not found" });
     return;
   }
 

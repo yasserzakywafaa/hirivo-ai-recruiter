@@ -275,7 +275,8 @@ export const applyForJob = async (
     | undefined;
 
   if (!filesArray) {
-    throw new Error("❌ No Resume files uploaded");
+    response.status(400).json({ message: "❌ No Resume files uploaded" });
+    return;
   }
   const {
     jobId,

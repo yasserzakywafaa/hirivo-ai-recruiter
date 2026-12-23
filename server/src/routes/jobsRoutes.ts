@@ -4,6 +4,7 @@ import JobsController from "../controllers/JobsController";
 import { Router } from "express";
 import { authenticateToken } from "../middleware/authMiddleware";
 import { resumeUploadMiddleware } from "../middleware/fileUploadMiddleware";
+import { asyncHandler } from "../utils/asyncHandler";
 
 const jobsRouter = Router();
 
@@ -29,7 +30,7 @@ jobsRouter.get(
 jobsRouter.post(
   END_POINTS.JOBS.APPLY_FOR_JOB(":jobId"),
   resumeUploadMiddleware,
-  JobsController.applyForJob
+  asyncHandler(JobsController.applyForJob)
 );
 
 jobsRouter.get(

@@ -5,6 +5,7 @@ import type { AddressInfo } from "node:net";
 
 import END_POINTS from "../../models/endpoints";
 import { interviewLinkEmailLimiter } from "../rateLimiter";
+import { asyncHandler } from "../../utils/asyncHandler";
 import googleRoutes from "../../routes/googleRoutes";
 import jobsRoutes from "../../routes/jobsRoutes";
 import publicApiRoutes from "../../routes/publicApiRoutes";
@@ -77,6 +78,22 @@ describe("interview link email limit", () => {
   it("limits application links, also for signed-in users", async () => {
     assert.deepEqual(await send({ _id: "u1" }, { candidateEmail: "a@example.com" }), Array(6).fill(200));
     assert.equal((await send({ _id: "u1" }, { jobApplicationId: id })).at(-1), 429);
+  });
+});
+
+describe("bad requests do not stop the server", () => {
+  it("answers 400 when an application has no CV", async () => {
+    assert.equal(await call("POST", END_POINTS.JOBS.APPLY_FOR_JOB(id), {}), 400);
+  });
+
+  it("sends a rejected handler to the error handler", async () => {
+    const error = new Error("rejected");
+    const received = await new Promise((resolve) => {
+      asyncHandler(async () => {
+        throw error;
+      })({} as any, {} as any, resolve);
+    });
+    assert.equal(received, error);
   });
 });
 
