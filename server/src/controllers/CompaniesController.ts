@@ -20,7 +20,6 @@ import { canAccessCompany } from "../middleware/companyAccess";
 
 /** What public candidate pages need from the company admin: minutes left, Gmail on/off. */
 export const toPublicCompanyAdmin = (user: Partial<User>) => ({
-  _id: user._id,
   minutesCounter: user.minutesCounter ?? 0,
   subscription: user.subscription ? { maxAllowed: user.subscription.maxAllowed ?? 0 } : undefined,
   topups: (user.topups ?? []).map((topup) => ({ remainingMinutes: topup.remainingMinutes ?? 0 })),

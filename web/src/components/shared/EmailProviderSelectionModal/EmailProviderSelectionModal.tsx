@@ -86,8 +86,6 @@ const EmailProviderSelectionModal = ({
     try {
       setIsSending(provider);
       const data = await sendInterviewLinkEmail({
-        locale,
-        userId: auth.user._id,
         candidateEmail,
         candidateName,
         jobTitle,

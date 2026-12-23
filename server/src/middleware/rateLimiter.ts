@@ -46,3 +46,15 @@ export const loginLimiter = rateLimit({
     "🚫 Too many login attempts, please try again after 15 minutes"
   ),
 });
+
+// Candidates (not signed in) asking for their interview link by email
+export const interviewLinkEmailLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (request) => !!request.user,
+  handler: rateLimitHandler(
+    "🚫 Too many emails requested, please try again later"
+  ),
+});

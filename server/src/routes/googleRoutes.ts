@@ -1,3 +1,5 @@
+import { optionalAuth } from "../middleware/companyAccess";
+import { interviewLinkEmailLimiter } from "../middleware/rateLimiter";
 import END_POINTS from "../models/endpoints";
 import GoogleController from "../controllers/GoogleAuthController";
 import { Router } from "express";
@@ -27,6 +29,8 @@ googleRouter.delete(
 // Send interview link email via Google
 googleRouter.post(
   END_POINTS.GOOGLE.SEND_INTERVIEW_LINK_EMAIL,
+  optionalAuth,
+  interviewLinkEmailLimiter,
   GoogleController.sendInterviewLinkEmailController
 );
 

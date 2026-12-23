@@ -1,3 +1,4 @@
+import { requireJobApplicationAccess } from "../middleware/companyAccess";
 import END_POINTS from "../models/endpoints";
 import JobsController from "../controllers/JobsController";
 import { Router } from "express";
@@ -75,6 +76,8 @@ jobsRouter.get(
   END_POINTS.JOBS.JOB_APPLICATIONS.GET_JOB_APPLICATION_BY_ID(
     ":jobApplicationId"
   ),
+  authenticateToken,
+  requireJobApplicationAccess(),
   JobsController.getJobApplicationById
 );
 

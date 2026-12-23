@@ -1,6 +1,7 @@
 import END_POINTS from "../models/endpoints";
 import PublicApiController from "../controllers/PublicApiController";
 import { apiAuthMiddleware } from "../middleware/apiAuthMiddleware"; // Import the middleware
+import { authenticateToken } from "../middleware/authMiddleware";
 import express from "express";
 
 const router = express.Router();
@@ -10,11 +11,13 @@ const router = express.Router();
 // Data Routes
 router.post(
   END_POINTS.PUBLIC_API.GENERATE_API_KEY,
+  authenticateToken,
   PublicApiController.publicApiGenerateApiKey
 );
 
 router.delete(
   END_POINTS.PUBLIC_API.DELETE_API_KEY,
+  authenticateToken,
   PublicApiController.publicApiDeleteApiKey
 );
 

@@ -53,7 +53,6 @@ import axiosInstance from "@/src/lib/api/axiosInstance";
 import { borderRadius } from "@/src/lib/application/shared/themes";
 import { createCompanyTheme } from "@/src/lib/utils/createCompanyTheme";
 import { getCompanyAdminUserByCompanyId } from "@/src/lib/api/(services)/company";
-import routes from "@/src/lib/application/routes";
 import { sendInterviewLinkEmail } from "@/src/lib/api/(services)/sendInterviewLinkEmail";
 import { useTranslations } from "next-intl";
 
@@ -147,13 +146,12 @@ const InterviewPageContent = ({
               .interviewLanguage || SupportedLanguages.en,
         },
         candidateId: jobApplicationData?.candidate._id || "",
+        // The server adds the CV from the stored candidate.
         candidateInfo: {
           firstName: jobApplicationData?.candidate.firstName || "",
           lastName: jobApplicationData?.candidate.lastName || "",
-          resume: jobApplicationData?.candidate.candidateResume.resumeUrl || "",
-          resumeParsedText:
-            jobApplicationData?.candidate.candidateResume.resumeParsedText ||
-            "",
+          resume: "",
+          resumeParsedText: "",
         },
         customTavusConfig: {
           palId: APP_CONSTANTS.TAVUS_PAL.PAL_ID_BY_LANGUAGE(
@@ -246,38 +244,8 @@ const InterviewPageContent = ({
     try {
       setIsLoading(true);
 
-      const interviewLink = `${APP_CONSTANTS.URL}/${
-        interviewLanguage || SupportedLanguages.en
-      }${routes.jobs.interview(companySlug, jobSlug, jobApplicationId)}`;
-
-      if (
-        !jobApplicationData?.candidate.email ||
-        !jobApplicationData?.company._id ||
-        !jobApplicationData?.job.jobParams.title ||
-        !jobApplicationData?.company.name
-      ) {
-        throw new Error("Missing required data");
-      }
-
-      const data = await sendInterviewLinkEmail({
-        locale,
-        userId: companyAdminUser?._id || "",
-        candidateEmail: jobApplicationData?.candidate.email,
-        companyId: jobApplicationData?.company._id,
-        candidateName:
-          jobApplicationData?.candidate.firstName +
-          " " +
-          jobApplicationData?.candidate.lastName,
-        jobTitle: jobApplicationData?.job.jobParams.title,
-        interviewLanguage:
-          jobApplicationData?.job.jobParams.interviewProcess
-            .interviewLanguage || SupportedLanguages.en,
-        companyName: jobApplicationData?.company.name,
-        interviewLink: interviewLink,
-        companyWebsite: jobApplicationData?.company.website,
-        integrationAccountName:
-          companyAdminUser?.integrations.GMAIL?.accountName,
-      });
+      // The server takes recipient, sender and link from the application.
+      const data = await sendInterviewLinkEmail({ jobApplicationId });
 
       Notify({
         content: data.message,
