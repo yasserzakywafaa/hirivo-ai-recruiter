@@ -26,7 +26,7 @@ import { TavusWebhookTranscriptEntry } from "../../models/types/tavus/webhook";
 import axios from "axios";
 import { extractTextFromFile } from "../../utils/fileParser";
 import { generateCandidateRelevancyPrompt } from "../../utils/prompts/recruiterPrompts";
-import { getOpenAIChatCompletion } from "../openai/openaiService";
+import { getAIChatCompletion } from "../openai/openaiService";
 import { updateDocument } from "../../models/mongoDb/crudOperations";
 
 export interface CustomTavusConfig {
@@ -207,7 +207,7 @@ export const handleCandidateRelevancyCheck = async (
         resumeText,
       });
       const relevancyResult: RelevancyCheck =
-        await getOpenAIChatCompletion<RelevancyCheck>({
+        await getAIChatCompletion<RelevancyCheck>({
           prompt,
         });
 
@@ -294,7 +294,7 @@ export const handleCandidateRelevancyCheckByJob = async (
         jobDescription: job.jobParams.description,
         resumeText,
       });
-      const relevancyResult = await getOpenAIChatCompletion<RelevancyCheck>({
+      const relevancyResult = await getAIChatCompletion<RelevancyCheck>({
         prompt,
       });
 

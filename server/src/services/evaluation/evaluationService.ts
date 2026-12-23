@@ -13,7 +13,7 @@ import { ObjectId } from "mongodb";
 import { SessionInterview } from "../interview/interviewService";
 // import { SupportedLanguages } from "src/utils/languages";
 import { getEvaluationPrompt } from "./evaluationPrompt";
-import { getOpenAIChatCompletion } from "../openai/openaiService";
+import { getAIChatCompletion } from "../openai/openaiService";
 
 export interface CandidateEvaluation {
   _id?: ObjectId;
@@ -124,7 +124,7 @@ export const handleInterviewEvaluation = async (
       isPoorData
     );
 
-    const openaiResponse = await getOpenAIChatCompletion<
+    const openaiResponse = await getAIChatCompletion<
       Omit<CandidateEvaluation, "_id" | "interviewId" | "createdAt">
     >({
       prompt: evaluationPrompt,
