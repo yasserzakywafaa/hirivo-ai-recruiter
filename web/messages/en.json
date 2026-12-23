@@ -1211,6 +1211,11 @@
     }
   },
   "PAGES": {
+    "NOT_FOUND": {
+      "TITLE": "Page not found",
+      "BODY": "This page doesn't exist or has moved. Check the address, or go back to the home page.",
+      "HOME": "Back to home"
+    },
     "JOBS": {
       "TITLE": "Jobs"
     },

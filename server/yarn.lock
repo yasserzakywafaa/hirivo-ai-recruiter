@@ -1425,10 +1425,10 @@
   resolved "https://registry.yarnpkg.com/@xmldom/xmldom/-/xmldom-0.8.13.tgz#00d1dd940b218dff2e49309d410d8bb212159225"
   integrity sha512-KRYzxepc14G/CEpEGc3Yn+JKaAeT63smlDr+vjB8jRfgTBBI9wRj/nkQEO+ucV8p8I9bfKLWp37uHgFrbntPvw==
 
-"@yasserzakywafaa/server-core@0.20.0":
-  version "0.20.0"
-  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/server-core/0.20.0/c56b347e3eccc4bde506995df4f8aed8920adeeb#c56b347e3eccc4bde506995df4f8aed8920adeeb"
-  integrity sha512-3nKopv9cfOkycHtY3WkaruGd64G1C5a1tpFRBi2Zbu4Zr+5SFpahGF3rUbV9AmfpSVVTAFaAt3dmDjncGLCE+Q==
+"@yasserzakywafaa/server-core@0.21.0":
+  version "0.21.0"
+  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/server-core/0.21.0/1d22d963effc6e4454f338d78499f6d4237df98f#1d22d963effc6e4454f338d78499f6d4237df98f"
+  integrity sha512-ZF03uB826btejvs1PA98EwrTI2mN+fX2Zd+2wOsiU0Rk1gRaRs5alQ0YfGLYbVeAldQpNB4Us2XIvO7Wj/hSnQ==
 
 abort-controller@^3.0.0:
   version "3.0.0"
@@ -3339,10 +3339,10 @@ once@^1.3.0, once@^1.4.0:
   dependencies:
     wrappy "1"
 
-openai@5.23.0:
-  version "5.23.0"
-  resolved "https://registry.yarnpkg.com/openai/-/openai-5.23.0.tgz#6cc031e8aa29c36ce2e40a078f206c0d30cc9da2"
-  integrity sha512-Cfq155NHzI7VWR67LUNJMIgPZy2oSh7Fld/OKhxq648BiUjELAvcge7g30xJ6vAfwwXf6TVK0KKuN+3nmIJG/A==
+openai@6.45.0:
+  version "6.45.0"
+  resolved "https://registry.yarnpkg.com/openai/-/openai-6.45.0.tgz#53840c5c5848884dfbff47006f839b27d1d955b9"
+  integrity sha512-5DQVNErssk0afNpTTHUm/qZPU4iKR9OYdNid8Ib4puq4gHNNvGWZht2zY4h9a8JMF949Ik6m8gQutllVPbjdnw==
 
 option@~0.2.1:
   version "0.2.4"

@@ -17,6 +17,7 @@ import { generateMetadata as MainLocalePageMetadata } from "../../../page";
 import { Metadata } from "next";
 import RecruiterAi from "./features/recruiter-ai";
 import { notFound } from "next/navigation";
+import { generateMetadata as notFoundMetadata } from "../../not-found";
 
 export enum LandingPagesEnum {
   AI_AND_RECRUITING = "ai-and-recruiting",
@@ -54,6 +55,9 @@ export const generateMetadata = async ({
   const locale = (await getLocale()) as LocaleCodeEnum;
 
   // Import the metadata generator from the specific feature component
+  // An unknown URL: use the 404 page's title and noindex, not the home page's.
+  if (!ALLOWED_TOPICS.includes(topic)) return notFoundMetadata();
+
   let metadataGenerator;
   switch (topic) {
     case LandingPagesEnum.AI_AND_RECRUITING:

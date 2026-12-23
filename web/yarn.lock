@@ -3099,10 +3099,10 @@
   resolved "https://registry.yarnpkg.com/@xtuc/long/-/long-4.2.2.tgz#d291c6a4e97989b5c61d9acf396ae4fe133a718d"
   integrity sha512-NuHqBY1PB/D8xU6s/thBgOAiAP7HOYDQ32+BFZILJ8ivkUkAHQnWfn6WhL79Owj1qmUnoN/YPhktdIoucipkAQ==
 
-"@yasserzakywafaa/client-core@1.3.0":
-  version "1.3.0"
-  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/client-core/1.3.0/783ceeb5c4eee4f09b658d9f53bd399a477b2fec#783ceeb5c4eee4f09b658d9f53bd399a477b2fec"
-  integrity sha512-fa14TRTiO/nv2giiJ3McS+z79AJHG+5Qrd5hkQOUWKfX19MvH503KDGFX1SoKg4eVQA3a6/MMkc9tg6d8k3CJA==
+"@yasserzakywafaa/client-core@1.5.0":
+  version "1.5.0"
+  resolved "https://npm.pkg.github.com/download/@yasserzakywafaa/client-core/1.5.0/426d73ea52bf58cbf9a712f161585ef8bf4cd23a#426d73ea52bf58cbf9a712f161585ef8bf4cd23a"
+  integrity sha512-r2c50SLL1o94ISHpfb5R1J81g9o3cNCrRIeZq5ygg7Hjr4Dpxf8/nr9Lh+hz1hEi0oFag22ELBqg8VnEtA7cXA==
 
 abab@^2.0.0:
   version "2.0.6"
