@@ -1210,6 +1210,11 @@
     }
   },
   "PAGES": {
+    "NOT_FOUND": {
+      "TITLE": "Seite nicht gefunden",
+      "BODY": "Diese Seite existiert nicht oder wurde verschoben. Prüfen Sie die Adresse oder gehen Sie zur Startseite.",
+      "HOME": "Zur Startseite"
+    },
     "JOBS": {
       "TITLE": "Jobs"
     },

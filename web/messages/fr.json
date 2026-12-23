@@ -1211,6 +1211,11 @@
     }
   },
   "PAGES": {
+    "NOT_FOUND": {
+      "TITLE": "Page introuvable",
+      "BODY": "Cette page n’existe pas ou a été déplacée. Vérifiez l’adresse, ou revenez à l’accueil.",
+      "HOME": "Retour à l’accueil"
+    },
     "JOBS": {
       "TITLE": "Jobs"
     },
