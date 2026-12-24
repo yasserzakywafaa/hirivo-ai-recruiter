@@ -1,31 +1,35 @@
 "use client";
 
-import { Add as AddIcon, Delete as DeleteIcon } from "@mui/icons-material";
 import { Alert, AlertTitle, Chip } from "@mui/material";
 import {
   Box,
-  Button,
   Card,
   CardContent,
   Checkbox,
   Divider,
   FormControl,
   Grid,
-  IconButton,
   InputAdornment,
   InputLabel,
   MenuItem,
   Select,
   SelectChangeEvent,
+  Skeleton,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
-import { IncludedFields, JobPageMode } from "../store/state";
+import {
+  IncludedFields,
+  JobPageMode,
+  getDashboardJobDetailsPageInitialState,
+} from "../store/state";
 import { Job, JobParams, JobStatus } from "@/src/lib/types/job";
 import { Languages, SupportedLanguages } from "@/src/lib/types/languages";
-import React, { ReactNode, useEffect, useState } from "react";
+import React, { ReactNode, useState } from "react";
 
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
+import InterviewQuestions from "./InterviewQuestions";
 import JobStatusSelector from "@/src/components/dashboard/JobStatusSelector";
 import { getJobStatusInfo } from "@/src/lib/utils/jobStatusUtils";
 import { mapFormDataToJob } from "./mapFormDataToJob";
@@ -33,6 +37,8 @@ import routes from "@/src/lib/application/routes";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useDashboardJobsContext } from "../store/Provider";
 import useJobFormStaticOptions from "./getFormMockedData";
+import { useLoadById } from "@/src/lib/hooks/useLoadById";
+import { useOpenedPage } from "@/src/lib/hooks/useOpenedPage";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -76,19 +82,17 @@ const DashboardJobPageContent = ({
     },
   } = useApplicationContext();
   const {
-    store: {
-      state: { job },
-      setJob,
-    },
     manager: { handleUpdateJobStatus },
   } = useDashboardJobsContext();
+  const formOptions = useJobFormStaticOptions();
   const { jobTypes, seniorityLevels, urgencyOptions, currencies, timezones } =
-    useJobFormStaticOptions();
-
-  if (!auth || !auth.user) return null;
+    formOptions;
 
   const [errors, setErrors] = useState<JobFormErrors>({});
-  const [submitting, setSubmitting] = useState(false);
+  // Lives here, not in the store: a form never starts with the job opened before it.
+  const [job, setJob] = useState<Job>(() =>
+    getDashboardJobDetailsPageInitialState(formOptions)
+  );
   const [includedFields, setIncludedFields] = useState<IncludedFields>({
     title: true,
     description: true,
@@ -166,21 +170,18 @@ const DashboardJobPageContent = ({
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
+  /** False (nothing saved): the button shows no check mark. */
+  const handleSubmit = async (): Promise<boolean> => {
     if (!auth.user || !auth.user.companyId) {
       setErrors({
         submit: "User must have a company to create a job!",
       });
-      return;
+      return false;
     }
 
     const validationErrors = validate(job, includedFields);
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length) return;
-
-    setSubmitting(true);
+    if (Object.keys(validationErrors).length) return false;
 
     const jobData = mapFormDataToJob(
       job,
@@ -197,60 +198,34 @@ const DashboardJobPageContent = ({
       }
 
       router.push(routes.dashboard.jobs.root);
+      return true;
     } catch (err) {
       setErrors({ submit: "Failed to create job. Please try again." });
-    } finally {
-      setSubmitting(false);
+      return false;
     }
   };
 
-  const handleQuestionChange = (index: number, value: string) => {
-    setJob({
-      ...job,
-      jobParams: {
-        ...job.jobParams,
-        interviewProcess: {
-          ...job.jobParams.interviewProcess,
-          questions: job.jobParams.interviewProcess.questions.map(
-            (question, qIndex) => (qIndex === index ? value : question)
-          ),
-        },
-      },
-    });
+  const handleSubmitClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    // Not valid yet: the browser points out the field.
+    if (!event.currentTarget.form?.checkValidity()) return false;
+    event.preventDefault();
+    return handleSubmit();
   };
 
-  const handleRemoveQuestion = (index: number) => {
-    setJob({
-      ...job,
+  const handleQuestionsChange = (questions: string[]) => {
+    setJob((current) => ({
+      ...current,
       jobParams: {
-        ...job.jobParams,
-        interviewProcess: {
-          ...job.jobParams.interviewProcess,
-          questions: job.jobParams.interviewProcess.questions.filter(
-            (_, qIndex) => qIndex !== index
-          ),
-        },
+        ...current.jobParams,
+        interviewProcess: { ...current.jobParams.interviewProcess, questions },
       },
-    });
-  };
-
-  const handleAddQuestion = () => {
-    setJob({
-      ...job,
-      jobParams: {
-        ...job.jobParams,
-        interviewProcess: {
-          ...job.jobParams.interviewProcess,
-          questions: [...job.jobParams.interviewProcess.questions, ""],
-        },
-      },
-    });
+    }));
   };
 
   const handleStatusChange = async (status: JobStatus) => {
     await handleUpdateJobStatus(job._id!, status);
-    const updated = await handleGetJobBySlug(jobSlug!);
-    setJob(updated);
+    // Only the status: the rest of the form may hold unsaved changes.
+    setJob((current) => ({ ...current, status }));
   };
 
   const handleFieldToggle =
@@ -271,29 +246,59 @@ const DashboardJobPageContent = ({
       }));
     };
 
-  const fetchJob = async (jobSlug: string) => {
-    const fetchedJob = await handleGetJobBySlug(jobSlug);
-    if (fetchedJob) {
-      const objectEntries = Object.entries(fetchedJob.jobParams).map(
-        ([key, value]) => [key, true]
-      );
-      const formEntries = Object.fromEntries(objectEntries);
-      setIncludedFields({
-        ...includedFields,
-        ...formEntries,
-      });
-    }
+  const loadJob = async (slug: string, isCurrent: () => boolean) => {
+    const fetchedJob = await handleGetJobBySlug(slug);
+    if (!isCurrent()) return;
+    if (!fetchedJob) throw new Error("Job not found");
+
     setJob(fetchedJob);
+    setIncludedFields((prev) => ({
+      ...prev,
+      ...Object.fromEntries(
+        Object.keys(fetchedJob.jobParams).map((key) => [key, true])
+      ),
+    }));
   };
 
-  useEffect(() => {
-    if (mode === JobPageMode.EDIT && jobSlug) {
-      fetchJob(jobSlug);
-    }
-  }, [mode, jobSlug]);
+  const { morph, openedName } = useOpenedPage();
+  // Until the job is there, no form: an empty one could be saved over it.
+  const isEdit = mode === JobPageMode.EDIT && !!jobSlug;
+  const status = useLoadById(isEdit ? jobSlug : "", loadJob);
+
+  if (!auth?.user) return null;
+
+  if (isEdit && status === "failed") {
+    return (
+      <Alert severity="error" sx={{ mt: 2 }}>
+        {t("DASHBOARD.PAGES.JOBS.JOB_NOT_FOUND")}
+      </Alert>
+    );
+  }
+
+  if (isEdit && status === "loading") {
+    return (
+      <Box sx={{ mt: 2, p: 2 }} style={morph("card")}>
+        <Typography
+          variant="h5"
+          component="h2"
+          color="primary"
+          sx={{ mb: 4, width: "fit-content" }}
+          style={morph("title")}
+        >
+          {openedName ??
+            t("DASHBOARD.PAGES.JOBS.CREATE_JOB.FORM.JOB_DETAILS.TITLE")}
+        </Typography>
+        <Stack spacing={3}>
+          <Skeleton variant="rounded" height={56} />
+          <Skeleton variant="rounded" height={180} />
+          <Skeleton variant="rounded" height={320} />
+        </Stack>
+      </Box>
+    );
+  }
 
   return (
-    <Box component="form" onSubmit={handleSubmit} sx={{ mt: 2, p: 2 }}>
+    <Box component="form" sx={{ mt: 2, p: 2 }} style={morph("card")}>
       {/* Job Status Header */}
       <Box
         sx={{
@@ -795,59 +800,11 @@ const DashboardJobPageContent = ({
               </Typography>
 
               <Stack spacing={2}>
-                {job.jobParams.interviewProcess.questions.map(
-                  (question, index) => (
-                    <Box
-                      key={index}
-                      sx={{ display: "flex", gap: 1, alignItems: "flex-start" }}
-                    >
-                      <TextField
-                        required
-                        fullWidth
-                        name={`interviewProcess.questions-${index}`}
-                        value={question}
-                        error={!!errors.interviewProcess}
-                        sx={{ my: 1 }}
-                        helperText={errors.interviewProcess ?? ""}
-                        label={t(
-                          "DASHBOARD.PAGES.JOBS.CREATE_JOB.FORM.INTERVIEW_PROCESS.QUESTIONS.QUESTION.LABEL"
-                        )}
-                        placeholder={t(
-                          "DASHBOARD.PAGES.JOBS.CREATE_JOB.FORM.INTERVIEW_PROCESS.QUESTIONS.QUESTION.PLACEHOLDER"
-                        )}
-                        slotProps={{
-                          inputLabel: {
-                            shrink: true,
-                          },
-                        }}
-                        onChange={(e) =>
-                          handleQuestionChange(index, e.target.value)
-                        }
-                      />
-                      <IconButton
-                        color="error"
-                        sx={{ mt: 1 }}
-                        disabled={
-                          job.jobParams.interviewProcess.questions.length === 1
-                        }
-                        onClick={() => handleRemoveQuestion(index)}
-                      >
-                        <DeleteIcon />
-                      </IconButton>
-                    </Box>
-                  )
-                )}
-
-                <Button
-                  startIcon={<AddIcon />}
-                  onClick={handleAddQuestion}
-                  variant="outlined"
-                  sx={{ alignSelf: "flex-start" }}
-                >
-                  {t(
-                    "DASHBOARD.PAGES.JOBS.CREATE_JOB.FORM.INTERVIEW_PROCESS.QUESTIONS.ADD_QUESTION"
-                  )}
-                </Button>
+                <InterviewQuestions
+                  questions={job.jobParams.interviewProcess.questions}
+                  error={errors.interviewProcess}
+                  onChange={handleQuestionsChange}
+                />
               </Stack>
             </CardContent>
           </Card>
@@ -892,18 +849,18 @@ const DashboardJobPageContent = ({
         </Typography>
       )}
 
-      <Button
+      <ActionButton
         fullWidth
         type="submit"
         color="primary"
         sx={{ mt: 4 }}
         variant="contained"
-        disabled={submitting}
+        onClick={handleSubmitClick}
       >
         {mode === JobPageMode.CREATE
           ? t("DASHBOARD.PAGES.JOBS.CREATE_JOB.FORM.SUBMIT.POST_NEW_JOB")
           : t("DASHBOARD.PAGES.JOBS.CREATE_JOB.FORM.SUBMIT.UPDATE_JOB")}
-      </Button>
+      </ActionButton>
     </Box>
   );
 };

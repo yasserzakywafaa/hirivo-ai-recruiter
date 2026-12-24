@@ -8,7 +8,9 @@ import {
 import { CandidateJobApplications } from "./state";
 import { DashboardCandidatesStore } from "./store";
 import END_POINTS from "@/src/lib/application/shared/endpoints";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 import axiosInstance from "@/src/lib/api/axiosInstance";
+import { pageAfterDelete } from "@/src/lib/utils/pageAfterDelete";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useTranslations } from "next-intl";
 
@@ -19,10 +21,11 @@ export interface DashboardCandidatesManager {
     pageSize: number,
     companyId: string
   ) => Promise<void>;
-  fetchCandidateInfo: (candidateId: string) => Promise<void>;
-  fetchCandidateJobApplications: (
-    candidateId: string
-  ) => Promise<CandidateJobApplications[]>;
+  /** Loads a candidate's page. Nothing is stored once `isCurrent()` is false (the user has left it). */
+  fetchCandidatePage: (
+    candidateId: string,
+    isCurrent: () => boolean
+  ) => Promise<void>;
   handlePaginationChange: (
     pageNumber: number,
     pageSize: number
@@ -88,16 +91,13 @@ export const useDashboardCandidatesManager = (
     }
   };
 
-  const fetchCandidateInfo = async (candidateId: string): Promise<void> => {
+  const fetchCandidatePage = async (
+    candidateId: string,
+    isCurrent: () => boolean
+  ): Promise<void> => {
     const candidateResponse = await axiosInstance.get<ApiResponse<Candidate>>(
       END_POINTS.CANDIDATE.GET_CANDIDATE_BY_ID(candidateId)
     );
-    store.setCandidate(candidateResponse.data.results);
-  };
-
-  const fetchCandidateJobApplications = async (
-    candidateId: string
-  ): Promise<CandidateJobApplications[]> => {
     const jobApplicationsResponse = await axiosInstance.get<
       ApiResponse<CandidateJobApplications[]>
     >(
@@ -106,9 +106,9 @@ export const useDashboardCandidatesManager = (
       )
     );
 
+    if (!isCurrent()) return;
+    store.setCandidate(candidateResponse.data.results);
     store.setCandidateJobApplications(jobApplicationsResponse.data.results);
-
-    return jobApplicationsResponse.data.results;
   };
 
   const handlePaginationChange = async (
@@ -133,6 +133,7 @@ export const useDashboardCandidatesManager = (
     if (!auth.user) {
       return;
     }
+    const { companyId } = auth.user;
 
     try {
       store.setIsFetching(true);
@@ -145,10 +146,14 @@ export const useDashboardCandidatesManager = (
         type: ToastTypes.Success,
       });
 
-      await fetchAllCandidates(
-        store.state.paging.pageNumber,
-        store.state.paging.pageSize,
-        auth.user.companyId
+      store.setIsFetching(false);
+      const { candidatesWithJobDetails, paging } = store.state;
+      await collapseGridRow(candidateId, () =>
+        fetchAllCandidates(
+          pageAfterDelete(paging, candidatesWithJobDetails.length),
+          paging.pageSize,
+          companyId
+        )
       );
     } catch (error) {
       throw error;
@@ -162,7 +167,6 @@ export const useDashboardCandidatesManager = (
     fetchAllCandidates,
     handlePaginationChange,
     handleDeleteCandidate,
-    fetchCandidateInfo,
-    fetchCandidateJobApplications,
+    fetchCandidatePage,
   };
 };

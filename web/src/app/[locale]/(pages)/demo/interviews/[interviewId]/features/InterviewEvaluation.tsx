@@ -2,7 +2,7 @@ import { Alert, Box, Divider, Grid, Typography } from "@mui/material";
 
 import { CandidateEvaluation } from "@/src/lib/types/interview";
 import { useTranslations } from "next-intl";
-import OverallScore from "@/src/components/shared/OverallScore";
+import EvaluationGauge from "@/src/components/shared/EvaluationGauge";
 
 interface InterviewEvaluationProps {
   evaluation: CandidateEvaluation | null;
@@ -26,7 +26,9 @@ const InterviewEvaluation = (props: InterviewEvaluationProps) => {
               {t("DEMO.INTERVIEWS.INTERVIEW_DETAILS.EVALUATION.OVERALL_SCORE")}
             </Typography>
 
-            <OverallScore overallScore={evaluation.overallScore} size={200} />
+            <EvaluationGauge score={evaluation.overallScore} label={t(
+                "DASHBOARD.PAGES.INTERVIEW_DETAILS.EVALUATION.OVERALL_SCORE"
+              )} />
           </Grid>
 
           <Grid size={{ xs: 12, md: 8 }}>

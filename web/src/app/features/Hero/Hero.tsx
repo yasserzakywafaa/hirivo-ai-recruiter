@@ -4,6 +4,7 @@ import { Box, Container, Stack, Typography } from "@mui/material";
 import { borderRadius, theme } from "@/src/lib/application/shared/themes";
 import { getTranslations } from "next-intl/server";
 
+import HeroTitle from "./HeroTitle";
 import HeroAvatarCallingText from "./HeroAvatarCallingText";
 import HeroCtaButton from "./HeroCtaButton";
 import HeroSecondaryCtaButton from "./HeroSecondaryCtaButton";
@@ -51,7 +52,7 @@ const Hero = async ({ title, tileHighlight, subheader }: HeroProps) => {
               color: "var(--landing-text-primary)",
             }}
           >
-            <Box component="span">{displayHeader}</Box>
+            <HeroTitle text={displayHeader} />
             <Box
               component="span"
               sx={{

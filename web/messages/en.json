@@ -826,7 +826,8 @@
                 "OPTIONS": {
                   "EN": "English",
                   "DE": "German",
-                  "AR": "Arabic"
+                  "AR": "Arabic",
+                  "FR": "French"
                 }
               },
               "QUESTIONS": {
@@ -840,7 +841,16 @@
                 "QUESTIONS_PLACEHOLDER": "What is your experience with project management?",
                 "QUESTIONS_LABEL": "Questions",
                 "QUESTIONS_ERROR": "Please add at least one question",
-                "QUESTIONS_ERROR_MIN": "Please add at least {min} questions"
+                "QUESTIONS_ERROR_MIN": "Please add at least {min} questions",
+                "REMOVE_QUESTION": "Remove question {number}",
+                "MOVE": {
+                  "HANDLE": "Move question {number}",
+                  "INSTRUCTIONS": "Press space to lift the question, the arrow keys to move it, space again to drop it, or escape to cancel.",
+                  "LIFTED": "Question {from} of {total} lifted.",
+                  "OVER": "Over position {to} of {total}.",
+                  "DROPPED": "Question dropped at position {to} of {total}.",
+                  "CANCELLED": "Move cancelled. The question is back at position {from}."
+                }
               },
               "TRANSCRIPT": {
                 "LABEL": "Interview Transcript (optional)",
@@ -943,7 +953,8 @@
             "NOTIFICATIONS": {
               "STATUS_UPDATED": "Job application status updated successfully",
               "STATUS_UPDATE_FAILED": "Failed to update job application status"
-            }
+            },
+            "NOT_FOUND": "Job application not found"
           },
           "FILTERS": {
             "ALL": "All",
@@ -954,8 +965,10 @@
             "STATUS_INTERVIEWED": "Status: Interviewed",
             "STATUS_REJECTED": "Status: Rejected",
             "STATUS_SHORTLISTED": "Status: Shortlisted"
-          }
-        }
+          },
+          "APPLICANTS": "Latest applicants"
+        },
+        "JOB_NOT_FOUND": "Job not found"
       },
       "BILLING": {
         "TITLE": "Billing",

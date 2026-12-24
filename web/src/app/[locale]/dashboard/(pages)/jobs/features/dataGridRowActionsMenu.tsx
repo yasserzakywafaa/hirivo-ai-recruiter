@@ -14,17 +14,22 @@ import { DashboardJobsGridFields } from "../dataGridConfig";
 import { GridRenderCellParams } from "@mui/x-data-grid";
 import { getCompanyById } from "@/src/lib/api/(services)/company";
 import routes from "@/src/lib/application/routes";
-import { useDashboardJobsContext } from "../store/Provider";
+import { useMorphNavigate } from "@yasserzakywafaa/client-core/web/motion/grid/next";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
+interface DataGridRowActionsMenuProps extends GridRenderCellParams {
+  onDelete: (jobId: string) => Promise<void>;
+}
+
+const DataGridRowActionsMenu = ({
+  onDelete,
+  ...params
+}: DataGridRowActionsMenuProps) => {
   const t = useTranslations();
   const router = useRouter();
-  const {
-    manager: { handleDeleteJob },
-  } = useDashboardJobsContext();
+  const openPage = useMorphNavigate();
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -46,9 +51,7 @@ const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
 
   const handleOnClickEdit =
     (params: GridRenderCellParams<DashboardJobsGridFields>) => () => {
-      router.push(routes.dashboard.jobs.edit(params.row.slug), {
-        scroll: false,
-      });
+      openPage(params.row.path, { name: params.row.title });
       handleMenuClose();
     };
 
@@ -64,9 +67,14 @@ const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
     };
 
   const handleOnClickDelete =
-    (params: GridRenderCellParams<DashboardJobsGridFields>) => () => {
-      handleDeleteJob(params.row.id);
+    (params: GridRenderCellParams<DashboardJobsGridFields>) => async () => {
       handleMenuClose();
+
+      try {
+        await onDelete(params.row.id);
+      } catch (error) {
+        console.error("❌ Failed to delete job!", { error });
+      }
     };
 
   const handleOnClickApplication =

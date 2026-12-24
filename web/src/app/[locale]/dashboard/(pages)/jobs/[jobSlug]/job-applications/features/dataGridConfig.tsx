@@ -1,16 +1,17 @@
 "use client";
 
-import { Box, Chip } from "@mui/material";
+import { Chip } from "@mui/material";
 import { Job, JobApplication, JobApplicationStatus } from "@/src/lib/types/job";
 
 import { Company } from "@/src/lib/types/company";
 import DataGridRowActionsMenu from "./dataGridRowActionsMenu";
 import { GridColDef } from "@mui/x-data-grid";
-import Link from "next/link";
+import { MorphNameLink } from "@yasserzakywafaa/client-core/web/motion/grid/next";
 import OverallScore from "@/src/components/shared/OverallScore";
 import { SupportedLanguages } from "@/src/lib/types/languages";
 import { getJobApplicationStatusInfo } from "@/src/lib/utils/jobApplicationStatusUtils";
 import routes from "@/src/lib/application/routes";
+import { withLocale } from "@/src/lib/utils/url";
 
 export interface DashboardJobApplicationsGridResult {
   rows: DashboardJobApplicationsGridFields[];
@@ -19,6 +20,9 @@ export interface DashboardJobApplicationsGridResult {
 
 export interface DashboardJobApplicationsGridFields {
   id: string;
+  /** The application's page, with the locale. */
+  path: string;
+  candidatePath: string;
   fullName: string;
   phone: string;
   email: string;
@@ -45,11 +49,25 @@ export const getJobApplicationsDataGridConfig = (
   jobApplications: JobApplication[],
   job: Job,
   company: Company,
+  locale: string,
   t: any
 ): DashboardJobApplicationsGridResult => {
   const rows: DashboardJobApplicationsGridFields[] = jobApplications.map(
     (jobApplication) => ({
       id: jobApplication._id ?? "",
+      path: withLocale(
+        routes.dashboard.jobs.jobApplicationById(
+          job.slug,
+          jobApplication._id ?? ""
+        ),
+        locale
+      ),
+      candidatePath: withLocale(
+        routes.dashboard.candidates.candidateById(
+          jobApplication.candidateId || ""
+        ),
+        locale
+      ),
       fullName: `${jobApplication.firstName} ${jobApplication.lastName}`,
       phone: jobApplication.phone || "",
       email: jobApplication.email || "",
@@ -89,16 +107,11 @@ export const getJobApplicationsDataGridConfig = (
       resizable: false,
       display: "text",
       renderCell: (params) => (
-        <Box>
-          <Link
-            style={{ display: "flex", alignItems: "center", gap: 1 }}
-            href={routes.dashboard.candidates.candidateById(
-              params.row.candidateId
-            )}
-          >
-            {params.row.fullName}
-          </Link>
-        </Box>
+        <MorphNameLink
+          to={params.row.candidatePath}
+          name={params.row.fullName}
+          tabIndex={params.tabIndex}
+        />
       ),
     },
     {

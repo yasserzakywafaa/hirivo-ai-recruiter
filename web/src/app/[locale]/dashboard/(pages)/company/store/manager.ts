@@ -4,11 +4,17 @@ import {
   UpdateCompanyData,
 } from "@/src/lib/types/company";
 
+import {
+  Notify,
+  ToastTypes,
+} from "@/src/components/shared/Notification/Notification";
+
 import APP_CONSTANTS from "@/src/lib/application/shared/app_constants";
 import { ApiResponse } from "@/src/lib/types/types";
 import { DashboardCompanyStore } from "./store";
 import END_POINTS from "@/src/lib/application/shared/endpoints";
 import axiosInstance from "@/src/lib/api/axiosInstance";
+import { getAxiosError } from "@/src/lib/utils/getAxiosError";
 import { getCompanyMembers } from "@/src/lib/api/(services)/company";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useDashboardMenuContext } from "@/src/components/dashboard/menu/store/Provider";
@@ -21,7 +27,8 @@ export interface DashboardCompanyManager {
     updateData: UpdateCompanyData
   ) => Promise<Company>;
   handleLogoUpload: (file: File) => void;
-  handleSave: () => Promise<void>;
+  /** True when saved; an error is shown to the user. */
+  handleSave: () => Promise<boolean>;
   handleCancel: () => void;
   handleEditToggle: () => void;
   handleFetchCompanyMembers: (companyId: string) => Promise<CompanyMember[]>;
@@ -127,9 +134,9 @@ export const useDashboardCompanyManager = (
     store.setLogoPreview(previewUrl);
   };
 
-  const handleSave = async (): Promise<void> => {
+  const handleSave = async (): Promise<boolean> => {
     const { company, formData, selectedLogoFile } = store.state;
-    if (!company?._id) return;
+    if (!company?._id) return false;
 
     try {
       store.setIsFetching(true);
@@ -174,8 +181,10 @@ export const useDashboardCompanyManager = (
       });
       setCompanyInDashboardMenu(updatedCompany);
       store.setIsEditing(false);
+      return true;
     } catch (error) {
-      throw error;
+      Notify({ type: ToastTypes.Error, content: getAxiosError(error) });
+      return false;
     } finally {
       store.setIsFetching(false);
     }

@@ -1,18 +1,33 @@
 "use client";
 
-import { Box, Chip, Stack, Typography } from "@mui/material";
+import { Avatar, Box, Chip, Stack, Tooltip, Typography } from "@mui/material";
+import {
+  AnimatedNumber,
+  AvatarStack,
+} from "@yasserzakywafaa/client-core/web/motion";
 import { DataGrid, GridPaginationModel } from "@mui/x-data-grid";
 
 import { Job } from "@/src/lib/types/job";
 import { JobApplicationFilterType } from "../store/manager";
+import { MorphGridRow } from "@/src/components/dashboard/MorphGridRow";
 import { getJobApplicationsDataGridConfig } from "./dataGridConfig";
+import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useDashboardJobApplicationsContext } from "../store/Provider";
 import { useDashboardMenuContext } from "@/src/components/dashboard/menu/store/Provider";
 import { useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+
+const AVATAR_SIZE = 36;
+const MAX_AVATARS = 6;
 
 const JobApplicationsPageContent = (params: { job: Job }) => {
   const t = useTranslations();
+  const locale = useLocale();
+  const {
+    store: {
+      state: { auth },
+    },
+  } = useApplicationContext();
   const {
     store: {
       state: { company },
@@ -20,23 +35,29 @@ const JobApplicationsPageContent = (params: { job: Job }) => {
   } = useDashboardMenuContext();
   const {
     store: {
-      state: { isFetching, jobApplications, paging },
+      state: { isFetching, job, jobApplications, paging },
     },
     manager: { setUp, handlePaginationChange, handleFilterChange, getFilters },
   } = useDashboardJobApplicationsContext();
 
   useEffect(() => {
     setUp(params.job);
-  }, [params.job]);
+    // The login may only be known after the first render.
+  }, [params.job, auth.user?._id]);
 
   if (!company) {
     return null;
   }
 
+  // The store may still hold another job's applications.
+  const isThisJob = job?._id === params.job._id;
+  const applicants = isThisJob ? jobApplications.slice(0, MAX_AVATARS) : [];
+
   const config = getJobApplicationsDataGridConfig(
-    jobApplications,
+    isThisJob ? jobApplications : [],
     params.job,
     company,
+    locale,
     t
   );
 
@@ -57,6 +78,40 @@ const JobApplicationsPageContent = (params: { job: Job }) => {
       <Typography variant="h3" component="h1" color="primary" gutterBottom>
         {t("DASHBOARD.PAGES.JOBS.JOB_APPLICATIONS.TITLE")}
       </Typography>
+
+      {applicants.length > 0 && (
+        <Stack direction="row" alignItems="center" gap={2} mb={3}>
+          <Typography variant="h5" component="p">
+            <AnimatedNumber value={paging.totalCount || 0} animateOnMount />
+          </Typography>
+          <AvatarStack
+            label={t("DASHBOARD.PAGES.JOBS.JOB_APPLICATIONS.APPLICANTS")}
+            size={AVATAR_SIZE}
+          >
+            {applicants.map((applicant) => {
+              const name = `${applicant.firstName} ${applicant.lastName}`;
+              return (
+                <Tooltip key={applicant._id} title={name}>
+                  <Avatar
+                    role="img"
+                    aria-label={name}
+                    sx={{
+                      width: AVATAR_SIZE,
+                      height: AVATAR_SIZE,
+                      fontSize: 14,
+                      bgcolor: "primary.main",
+                      color: "primary.contrastText",
+                    }}
+                  >
+                    {applicant.firstName?.[0]}
+                    {applicant.lastName?.[0]}
+                  </Avatar>
+                </Tooltip>
+              );
+            })}
+          </AvatarStack>
+        </Stack>
+      )}
 
       {/* Filter Chips */}
       <Box sx={{ mb: 3 }}>
@@ -95,6 +150,7 @@ const JobApplicationsPageContent = (params: { job: Job }) => {
         <DataGrid
           rows={config.rows}
           columns={config.columns}
+          slots={{ row: MorphGridRow }}
           paginationMode="server"
           rowCount={paging.totalCount || 0}
           paginationModel={{

@@ -189,8 +189,6 @@ const END_POINTS = {
     JOBS: {
       GET_ALL_JOBS: `${apiUrl}/api/v1/admin/jobs`,
       GET_JOB_BY_ID: (jobId: string) => `${apiUrl}/api/v1/admin/jobs/${jobId}`,
-      DELETE_JOB: (jobId: string) =>
-        `${apiUrl}/api/v1/admin/jobs/delete/${jobId}`,
     },
     INTERVIEWS: {
       GET_ALL_INTERVIEWS: `${apiUrl}/api/v1/admin/interviews`,

@@ -26,7 +26,7 @@ import {
 import React, { useEffect, useState } from "react";
 
 import FileUpload from "@/src/components/shared/FileUpload/FileUpload";
-import LoaderLogoDots from "@/src/components/shared/Loader/LoaderLogo/LoaderLogoDots";
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
 import { useDashboardProfileContext } from "../store/Provider";
 import { useTranslations } from "next-intl";
 
@@ -167,13 +167,7 @@ const UserDetailsForm = () => {
 
   const handleSave = async () => {
     const isFormValid = handleValidateForm();
-    if (isFormValid) {
-      await handleSaveUserProfile();
-    }
-  };
-
-  const handlePasswordSave = async () => {
-    await handleChangePassword();
+    return isFormValid && (await handleSaveUserProfile());
   };
 
   const handleToggleNewPasswordVisibility = () => {
@@ -381,18 +375,16 @@ const UserDetailsForm = () => {
                   {t("FORM.CANCEL")}
                 </Typography>
               </Button>
-              <Button
+              <ActionButton
                 variant="contained"
                 disabled={!isDirty}
-                loading={isFetching}
-                loadingIndicator={<LoaderLogoDots />}
                 onClick={handleSave}
+                startIcon={<SaveRounded />}
               >
-                <SaveRounded />
                 <Typography variant="body2" fontWeight="bold" mx={1}>
                   {t("FORM.SAVE")}
                 </Typography>
-              </Button>
+              </ActionButton>
             </Box>
           </Stack>
         </CardContent>
@@ -490,22 +482,18 @@ const UserDetailsForm = () => {
                 </Grid>
 
                 <Box display="flex" justifyContent="flex-end">
-                  <Button
+                  <ActionButton
                     variant="contained"
                     disabled={
-                      !passwordData.newPassword ||
-                      !passwordData.confirmPassword ||
-                      isChangingPassword
+                      !passwordData.newPassword || !passwordData.confirmPassword
                     }
-                    loading={isChangingPassword}
-                    loadingIndicator={<LoaderLogoDots />}
-                    onClick={handlePasswordSave}
+                    onClick={handleChangePassword}
                     startIcon={<LockRounded />}
                   >
                     <Typography variant="body2" fontWeight="bold" mx={1}>
                       {t("FORM.SAVE")}
                     </Typography>
-                  </Button>
+                  </ActionButton>
                 </Box>
               </Stack>
             </Box>

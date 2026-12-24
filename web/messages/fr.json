@@ -826,7 +826,8 @@
                 "OPTIONS": {
                   "EN": "English",
                   "DE": "German",
-                  "AR": "Arabic"
+                  "AR": "Arabic",
+                  "FR": "French"
                 }
               },
               "QUESTIONS": {
@@ -840,7 +841,16 @@
                 "QUESTIONS_PLACEHOLDER": "What is your experience with project management?",
                 "QUESTIONS_LABEL": "Questions",
                 "QUESTIONS_ERROR": "Please add at least one question",
-                "QUESTIONS_ERROR_MIN": "Please add at least {min} questions"
+                "QUESTIONS_ERROR_MIN": "Please add at least {min} questions",
+                "REMOVE_QUESTION": "Supprimer la question {number}",
+                "MOVE": {
+                  "HANDLE": "Déplacer la question {number}",
+                  "INSTRUCTIONS": "Appuyez sur Espace pour soulever la question, sur les flèches pour la déplacer, sur Espace pour la déposer ou sur Échap pour annuler.",
+                  "LIFTED": "Question {from} sur {total} soulevée.",
+                  "OVER": "Au-dessus de la position {to} sur {total}.",
+                  "DROPPED": "Question déposée à la position {to} sur {total}.",
+                  "CANCELLED": "Déplacement annulé. La question est revenue à la position {from}."
+                }
               },
               "TRANSCRIPT": {
                 "LABEL": "Interview Transcript (optional)",
@@ -943,7 +953,8 @@
             "NOTIFICATIONS": {
               "STATUS_UPDATED": "Job application status updated successfully",
               "STATUS_UPDATE_FAILED": "Failed to update job application status"
-            }
+            },
+            "NOT_FOUND": "Candidature introuvable"
           },
           "FILTERS": {
             "ALL": "All",
@@ -954,8 +965,10 @@
             "STATUS_INTERVIEWED": "Status: Interviewed",
             "STATUS_REJECTED": "Status: Rejected",
             "STATUS_SHORTLISTED": "Status: Shortlisted"
-          }
-        }
+          },
+          "APPLICANTS": "Dernières candidatures"
+        },
+        "JOB_NOT_FOUND": "Offre introuvable"
       },
       "BILLING": {
         "TITLE": "Billing",

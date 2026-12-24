@@ -27,6 +27,7 @@ import {
   PricingModalVariantEnum,
 } from "@/src/components/Modals/PricingModal/PricingModal";
 
+import { AnimatedNumber } from "@yasserzakywafaa/client-core/web/motion";
 import { CreateCompany } from "@/src/components/dashboard/CreateCompany/CreateCompany";
 import LoaderLogo from "@/src/components/shared/Loader/LoaderLogo/LoaderLogo";
 import PaymentStatusAlert from "./paymentStatusAlert";
@@ -403,18 +404,26 @@ const DashboardBillingPageContent = () => {
                       >
                         <Typography variant="body2" color="text.secondary">
                           <strong>
-                            {Math.round(
-                              currentSubscription?.usagePercentage ?? 0
-                            )}
-                            %
+                            <AnimatedNumber
+                              animateOnMount
+                              value={Math.round(
+                                currentSubscription?.usagePercentage ?? 0
+                              )}
+                              format={(percent) => `${percent}%`}
+                            />
                           </strong>
                           &nbsp;
                           {t("USAGE.MINUTES_USED")}
                         </Typography>
                         <Typography variant="body2" color="text.secondary">
-                          {currentSubscription?.minutesCounter ||
-                            companyAdminUser?.minutesCounter ||
-                            0}{" "}
+                          <AnimatedNumber
+                            animateOnMount
+                            value={
+                              currentSubscription?.minutesCounter ||
+                              companyAdminUser?.minutesCounter ||
+                              0
+                            }
+                          />{" "}
                           /{" "}
                           {currentSubscription?.totalAvailableMinutes ||
                             companyAdminUser?.subscription.maxAllowed ||

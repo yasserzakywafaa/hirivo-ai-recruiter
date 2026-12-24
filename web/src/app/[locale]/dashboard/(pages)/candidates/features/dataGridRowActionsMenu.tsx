@@ -12,15 +12,14 @@ import { Delete, MoreVert, Visibility } from "@mui/icons-material";
 
 import { DashboardCandidatesGridFields } from "./dataGridConfig";
 import { GridRenderCellParams } from "@mui/x-data-grid";
-import routes from "@/src/lib/application/routes";
 import { useDashboardCandidatesContext } from "../store/Provider";
-import { useRouter } from "next/navigation";
+import { useMorphNavigate } from "@yasserzakywafaa/client-core/web/motion/grid/next";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
   const t = useTranslations();
-  const router = useRouter();
+  const openPage = useMorphNavigate();
   const {
     manager: { handleDeleteCandidate },
   } = useDashboardCandidatesContext();
@@ -37,12 +36,7 @@ const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
 
   const handleOnClickView =
     (params: GridRenderCellParams<DashboardCandidatesGridFields>) => () => {
-      router.push(
-        `${routes.dashboard.candidates.candidateById(params.row.id)}`,
-        {
-          scroll: false,
-        }
-      );
+      openPage(params.row.path, { name: params.row.fullName });
       handleMenuClose();
     };
 

@@ -3,6 +3,7 @@
 import { Box, Typography } from "@mui/material";
 import { DataGrid, GridPaginationModel } from "@mui/x-data-grid";
 
+import { MorphGridRow } from "@/src/components/dashboard/MorphGridRow";
 import { getAdminInterviewsDataGridConfig } from "./dataGridConfig";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
@@ -55,6 +56,7 @@ const DashboardAdminInterviewsPageContent = () => {
         <DataGrid
           rows={config.rows}
           columns={config.columns}
+          slots={{ row: MorphGridRow }}
           paginationMode="server"
           rowCount={paging.totalCount || 0}
           paginationModel={{

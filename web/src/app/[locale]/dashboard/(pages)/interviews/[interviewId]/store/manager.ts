@@ -12,107 +12,75 @@ import { JobApplication } from "@/src/lib/types/job";
 import axiosInstance from "@/src/lib/api/axiosInstance";
 
 export interface DashboardInterviewManager {
-  setUp: (interviewId: string) => void;
-  fetchInterviewById: (interviewId: string) => Promise<SessionInterview>;
+  /**
+   * Loads an interview's page: resolves once the interview is there, the rest
+   * follows. Nothing is stored once `isCurrent()` is false (the user has left it).
+   */
+  setUp: (interviewId: string, isCurrent: () => boolean) => Promise<void>;
 }
 
 export const useDashboardInterviewManager = (
   store: DashboardInterviewStore
 ): DashboardInterviewManager => {
-  const setUp = async (interviewId: string): Promise<void> => {
+  const setUp = async (
+    interviewId: string,
+    isCurrent: () => boolean
+  ): Promise<void> => {
+    store.setIsFetching(true);
+
     try {
-      store.setIsFetching(true);
-
-      const interview = await fetchInterviewById(interviewId);
-
-      if (interview.transcriptId) {
-        await fetchInterviewTranscript(interview.transcriptId);
-      }
-
-      if (interview.evaluationId) {
-        await fetchInterviewEvaluation(interview.evaluationId);
-      }
-
-      if (interview.jobApplicationId) {
-        await fetchInterviewJobApplication(interview.jobApplicationId);
-      }
-    } catch (error) {
-    } finally {
-      store.setIsFetching(false);
-    }
-  };
-
-  const fetchInterviewById = async (
-    interviewId: string
-  ): Promise<SessionInterview> => {
-    try {
-      const interviewResponse = await axiosInstance.get<SessionInterview>(
+      const { data: interview } = await axiosInstance.get<SessionInterview>(
         END_POINTS.INTERVIEW.RESULTS.GET_INTERVIEW_BY_ID(interviewId)
       );
+      if (!isCurrent()) return;
+      if (!interview) throw new Error("Interview not found");
 
-      store.setInterview(interviewResponse.data);
-
-      return interviewResponse.data;
+      // Also clears what the previous interview left behind.
+      store.openInterview(interview);
+      void fetchInterviewDetails(interview, isCurrent);
     } catch (error) {
+      if (isCurrent()) store.setIsFetching(false);
       throw error;
     }
   };
 
-  const fetchInterviewTranscript = async (
-    transcriptId: string
-  ): Promise<ConversationTranscriptEntry[] | null> => {
-    try {
-      const transcriptResponse: AxiosResponse<ConversationTranscriptEntry[]> =
-        await axiosInstance.get(
-          END_POINTS.INTERVIEW.RESULTS.GET_CONVERSATION_TRANSCRIPT(transcriptId)
-        );
+  /** Transcript, evaluation and application, each shown as soon as it is there. */
+  const fetchInterviewDetails = async (
+    interview: SessionInterview,
+    isCurrent: () => boolean
+  ): Promise<void> => {
+    const { transcriptId, evaluationId, jobApplicationId } = interview;
 
-      store.setTranscript(transcriptResponse.data);
+    const load = async <T>(url: string, setData: (data: T) => void) => {
+      const response: AxiosResponse<T> = await axiosInstance.get(url);
+      if (isCurrent()) setData(response.data);
+    };
 
-      return transcriptResponse.data;
-    } catch (error) {
-      throw error;
-    }
-  };
+    const { RESULTS } = END_POINTS.INTERVIEW;
+    const { JOB_APPLICATIONS } = END_POINTS.JOB;
 
-  const fetchInterviewEvaluation = async (
-    evaluationId: string
-  ): Promise<CandidateEvaluation | null> => {
-    try {
-      const evaluationResponse: AxiosResponse<CandidateEvaluation> =
-        await axiosInstance.get(
-          END_POINTS.INTERVIEW.RESULTS.GET_CONVERSATION_EVALUATION(evaluationId)
-        );
+    await Promise.allSettled([
+      transcriptId &&
+        load<ConversationTranscriptEntry[]>(
+          RESULTS.GET_CONVERSATION_TRANSCRIPT(transcriptId),
+          store.setTranscript
+        ),
+      evaluationId &&
+        load<CandidateEvaluation>(
+          RESULTS.GET_CONVERSATION_EVALUATION(evaluationId),
+          store.setEvaluation
+        ),
+      jobApplicationId &&
+        load<ApiResponse<JobApplication>>(
+          JOB_APPLICATIONS.GET_JOB_APPLICATION_BY_ID(jobApplicationId),
+          ({ results }) => store.setJobApplication(results)
+        ),
+    ]);
 
-      store.setEvaluation(evaluationResponse.data);
-
-      return evaluationResponse.data;
-    } catch (error) {
-      throw error;
-    }
-  };
-
-  const fetchInterviewJobApplication = async (
-    jobApplicationId: string
-  ): Promise<JobApplication | null> => {
-    try {
-      const jobApplicationResponse: AxiosResponse<ApiResponse<JobApplication>> =
-        await axiosInstance.get(
-          END_POINTS.JOB.JOB_APPLICATIONS.GET_JOB_APPLICATION_BY_ID(
-            jobApplicationId
-          )
-        );
-
-      store.setJobApplication(jobApplicationResponse.data.results);
-
-      return jobApplicationResponse.data.results;
-    } catch (error) {
-      throw error;
-    }
+    if (isCurrent()) store.setIsFetching(false);
   };
 
   return {
     setUp,
-    fetchInterviewById,
   };
 };

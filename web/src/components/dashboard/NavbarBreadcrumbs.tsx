@@ -9,6 +9,7 @@ import MuiLink from "@mui/material/Link";
 import NavigateNextRoundedIcon from "@mui/icons-material/NavigateNextRounded";
 import NextLinkComponent from "next/link";
 import Typography from "@mui/material/Typography";
+import { getMorphLinkState } from "@yasserzakywafaa/client-core/web/motion/grid/next";
 import { usePathname } from "next/navigation";
 import { withLocale } from "@/src/lib/utils/url";
 
@@ -50,7 +51,10 @@ const NavbarBreadcrumbs = () => {
       {pathParts.map((part, index) => {
         const isLast = index === pathParts.length - 1;
         const segmentPath = `/${pathParts.slice(0, index + 1).join("/")}`;
-        const displayName = decodeURIComponent(capitalizeSegment(part));
+        // An id says little: a page opened from a list shows the name that was clicked.
+        const displayName =
+          getMorphLinkState(withLocale(segmentPath, locale))?.name ??
+          decodeURIComponent(capitalizeSegment(part));
 
         if (isLast) {
           return (

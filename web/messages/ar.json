@@ -833,7 +833,8 @@
                 "OPTIONS": {
                   "EN": "الإنجليزية",
                   "DE": "الألمانية",
-                  "AR": "العربية"
+                  "AR": "العربية",
+                  "FR": "الفرنسية"
                 }
               },
               "QUESTIONS": {
@@ -847,7 +848,16 @@
                 "QUESTIONS_PLACEHOLDER": "ما هي خبرتك في إدارة المشاريع؟",
                 "QUESTIONS_LABEL": "الأسئلة",
                 "QUESTIONS_ERROR": "يرجى إضافة سؤال واحد على الأقل",
-                "QUESTIONS_ERROR_MIN": "يرجى إضافة سؤال واحد على الأقل"
+                "QUESTIONS_ERROR_MIN": "يرجى إضافة سؤال واحد على الأقل",
+                "REMOVE_QUESTION": "حذف السؤال {number}",
+                "MOVE": {
+                  "HANDLE": "نقل السؤال {number}",
+                  "INSTRUCTIONS": "اضغط على مفتاح المسافة لرفع السؤال، ومفاتيح الأسهم لنقله، والمسافة مرة أخرى لإفلاته، أو Escape للإلغاء.",
+                  "LIFTED": "تم رفع السؤال {from} من {total}.",
+                  "OVER": "فوق الموضع {to} من {total}.",
+                  "DROPPED": "تم إفلات السؤال في الموضع {to} من {total}.",
+                  "CANCELLED": "أُلغي النقل. عاد السؤال إلى الموضع {from}."
+                }
               },
               "TRANSCRIPT": {
                 "LABEL": "نص المقابلة (اختياري)",
@@ -948,7 +958,8 @@
             "NOTIFICATIONS": {
               "STATUS_UPDATED": "تم تحديث حالة التطبيق بنجاح",
               "STATUS_UPDATE_FAILED": "فشل تحديث حالة التطبيق"
-            }
+            },
+            "NOT_FOUND": "طلب التوظيف غير موجود"
           },
           "FILTERS": {
             "ALL": "الكل",
@@ -959,8 +970,10 @@
             "STATUS_INTERVIEWED": "الحالة: تمت المقابلة",
             "STATUS_REJECTED": "الحالة: مرفوض",
             "STATUS_SHORTLISTED": "الحالة: في القائمة المختصرة"
-          }
-        }
+          },
+          "APPLICANTS": "أحدث المتقدمين"
+        },
+        "JOB_NOT_FOUND": "الوظيفة غير موجودة"
       },
       "BILLING": {
         "TITLE": "الفواتير",

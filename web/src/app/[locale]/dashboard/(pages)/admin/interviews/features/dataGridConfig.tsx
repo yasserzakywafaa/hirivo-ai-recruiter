@@ -1,18 +1,23 @@
 "use client";
 
 import { Button, Chip, Link, Typography } from "@mui/material";
-import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
+import { GridColDef } from "@mui/x-data-grid";
+import {
+  MorphNameLink,
+  useMorphNavigate,
+} from "@yasserzakywafaa/client-core/web/motion/grid/next";
+import { useLocale, useTranslations } from "next-intl";
 
-import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { GridInterview } from "../../../interviews/store/state";
 import { JobApplication } from "@/src/lib/types/job";
 import OverallScore from "@/src/components/shared/OverallScore";
 import routes from "@/src/lib/application/routes";
-import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { withLocale } from "@/src/lib/utils/url";
 
 export interface DashboardAdminInterviewsGridFields {
   id: string;
+  /** The interview's page, with the locale. */
+  path: string;
   date: Date;
   status: string;
   origin: string;
@@ -38,13 +43,18 @@ export interface DashboardAdminInterviewsGridResult {
 export const getAdminInterviewsDataGridConfig = (
   interviews: GridInterview[]
 ): DashboardAdminInterviewsGridResult => {
-  const router = useRouter();
+  const openPage = useMorphNavigate();
+  const locale = useLocale();
   const t = useTranslations("DASHBOARD.PAGES.ADMIN.INTERVIEWS.GRID");
 
   const rows: DashboardAdminInterviewsGridFields[] = interviews.map(
     (interview) => {
       return {
         id: interview._id,
+      path: withLocale(
+        routes.dashboard.interviewById(interview._id),
+        locale
+      ),
         date: new Date(interview.date),
         status:
           (interview.videoInterview &&
@@ -104,13 +114,16 @@ export const getAdminInterviewsDataGridConfig = (
           return <Typography>{params.row.candidateName}</Typography>;
         } else {
           return (
-            <Link
-              href={routes.dashboard.candidates.candidateById(
-                params.row.jobApplication.candidateId
+            <MorphNameLink
+              to={withLocale(
+                routes.dashboard.candidates.candidateById(
+                  params.row.jobApplication.candidateId
+                ),
+                locale
               )}
-            >
-              {params.row.candidateName}
-            </Link>
+              name={params.row.candidateName}
+              tabIndex={params.tabIndex}
+            />
           );
         }
       },
@@ -278,7 +291,9 @@ export const getAdminInterviewsDataGridConfig = (
           <Button
             size="small"
             variant="outlined"
-            onClick={handleDataGridRowActionButtonClick(params, router)}
+            onClick={() =>
+              openPage(params.row.path, { name: params.row.candidateName })
+            }
           >
             {t("VIEW_DETAILS")}
           </Button>
@@ -292,14 +307,3 @@ export const getAdminInterviewsDataGridConfig = (
     columns,
   };
 };
-
-export const handleDataGridRowActionButtonClick =
-  (
-    params: GridRenderCellParams<DashboardAdminInterviewsGridFields>,
-    router: AppRouterInstance
-  ) =>
-  () => {
-    router.push(routes.dashboard.interviewById(params.row.id), {
-      scroll: false,
-    });
-  };

@@ -9,6 +9,7 @@ import APP_CONSTANTS from "./shared/app_constants";
 import { CookiesProps } from "./store/state";
 import { CssBaseline } from "@mui/material";
 import LoaderLogo from "@/src/components/shared/Loader/LoaderLogo/LoaderLogo";
+import { Notification } from "@/src/components/shared/Notification/Notification";
 import { ThemeProvider } from "@emotion/react";
 import { User } from "../types/user";
 import { applyThemeToDOM } from "./store/store";
@@ -117,6 +118,7 @@ const ClientSideWrapper = ({
   return (
     <ThemeProvider theme={activeTheme}>
       <CssBaseline />
+      <Notification />
       {/* Always render children for SEO, but show loading state on client */}
       {!isClientSide || isInitialFetchComplete ? children : <LoaderLogo />}
     </ThemeProvider>

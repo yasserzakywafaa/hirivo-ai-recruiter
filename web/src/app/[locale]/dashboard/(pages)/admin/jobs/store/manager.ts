@@ -7,7 +7,9 @@ import {
 import { DashboardAdminJobsStore } from "./store";
 import END_POINTS from "@/src/lib/application/shared/endpoints";
 import { Job } from "@/src/lib/types/job";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 import axiosInstance from "@/src/lib/api/axiosInstance";
+import { pageAfterDelete } from "@/src/lib/utils/pageAfterDelete";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useTranslations } from "next-intl";
 
@@ -170,11 +172,6 @@ export const useDashboardAdminJobsManager = (
       throw new Error("Job ID is required");
     }
 
-    Notify({
-      content: t("CREATE_JOB.FORM.NOTIFICATIONS.JOB_UPDATED"),
-      type: ToastTypes.Success,
-    });
-
     try {
       store.setIsFetching(true);
       const response = await axiosInstance.put<ApiResponse<Job>>(
@@ -230,16 +227,20 @@ export const useDashboardAdminJobsManager = (
 
     try {
       store.setIsFetching(true);
-      await axiosInstance.delete(END_POINTS.ADMIN.JOBS.DELETE_JOB(jobId));
+      await axiosInstance.delete(END_POINTS.JOB.DELETE_JOB(jobId));
 
       Notify({
         content: t("CREATE_JOB.FORM.NOTIFICATIONS.JOB_DELETED"),
         type: ToastTypes.Success,
       });
 
-      await handleFetchAllJobs(
-        store.state.paging.pageNumber,
-        store.state.paging.pageSize
+      store.setIsFetching(false);
+      const { jobs, paging } = store.state;
+      await collapseGridRow(jobId, () =>
+        handleFetchAllJobs(
+          pageAfterDelete(paging, jobs.length),
+          paging.pageSize
+        )
       );
     } catch (error) {
       throw error;

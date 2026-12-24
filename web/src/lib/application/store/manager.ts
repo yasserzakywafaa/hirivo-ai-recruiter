@@ -1,3 +1,4 @@
+import { startThemeWipe } from "@yasserzakywafaa/client-core/web/motion";
 import APP_CONSTANTS from "../shared/app_constants";
 import { ApplicationStore } from "./store";
 import { Authentication } from "./state";
@@ -16,7 +17,11 @@ export interface ApplicationManager {
   handleSetAuthInfo: (authInfo: Authentication) => void;
   handleFetchUserInfo: (userId: string) => Promise<User>;
   handleLogout: () => Promise<void>;
-  handleThemePreferenceChange: (preference: ThemePreference) => Promise<void>;
+  /** The new theme opens from `origin`, the control that was pressed. */
+  handleThemePreferenceChange: (
+    preference: ThemePreference,
+    origin?: Element | null
+  ) => Promise<void>;
 }
 
 export const useApplicationManager = (
@@ -77,8 +82,11 @@ export const useApplicationManager = (
     }
   };
 
-  const handleThemePreferenceChange = async (preference: ThemePreference) => {
-    store.setThemePreference(preference);
+  const handleThemePreferenceChange = async (
+    preference: ThemePreference,
+    origin?: Element | null
+  ) => {
+    startThemeWipe(() => store.setThemePreference(preference), { origin });
 
     const user = store.state.auth.user;
     if (!store.state.auth.isAuthenticated || !user) {

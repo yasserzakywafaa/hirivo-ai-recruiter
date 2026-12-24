@@ -10,7 +10,6 @@ import ApplicationBar from "../ApplicationBar/ApplicationBar";
 import CookiePolicy from "../CookiePolicy/CookiePolicy";
 import Footer from "../Footer/Footer";
 import LoaderLogo from "../Loader/LoaderLogo/LoaderLogo";
-import { Notification } from "../Notification/Notification";
 import { OverridableComponent } from "@mui/material/OverridableComponent";
 import ScrollToTopButton from "../BackToTopButton/BackToTopButton";
 import classNames from "classnames";
@@ -127,8 +126,6 @@ const PageContainer = (params: PageProps) => {
         className={pageClassNames}
         {...containerProps}
       >
-        <Notification />
-
         <ScrollToTopButton />
 
         <>{children}</>

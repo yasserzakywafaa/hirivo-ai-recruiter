@@ -26,12 +26,12 @@ import {
 } from "@mui/icons-material";
 import React, { useEffect } from "react";
 
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
 import FileUpload from "@/src/components/shared/FileUpload/FileUpload";
 import Grid from "@mui/material/Grid";
 import { HexColorPicker } from "react-colorful";
 import Image from "next/image";
 import LoaderLogo from "@/src/components/shared/Loader/LoaderLogo/LoaderLogo";
-import LoaderLogoDots from "@/src/components/shared/Loader/LoaderLogo/LoaderLogoDots";
 import { UserRoleEnum } from "@/src/lib/types/user";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useDashboardCompanyContext } from "./store/Provider";
@@ -76,8 +76,11 @@ const DashboardCompanyPageContent = () => {
   );
 
   useEffect(() => {
-    setUp();
-  }, []);
+    // The login may only be known after the first render.
+    if (auth.user?._id) {
+      setUp();
+    }
+  }, [auth.user?._id]);
 
   const handleInputChange =
     (field: keyof typeof formData) =>
@@ -136,15 +139,13 @@ const DashboardCompanyPageContent = () => {
               <Cancel sx={{ mx: 0.5 }} />
               {t("CANCEL")}
             </Button>
-            <Button
+            <ActionButton
               variant="contained"
               onClick={handleSave}
-              loading={isFetching || updateLoading || uploadingLogo}
-              loadingIndicator={<LoaderLogoDots />}
+              startIcon={<Save />}
             >
-              <Save sx={{ mx: 0.5 }} />
               {t("SAVE_CHANGES")}
-            </Button>
+            </ActionButton>
           </Stack>
         )}
       </Stack>

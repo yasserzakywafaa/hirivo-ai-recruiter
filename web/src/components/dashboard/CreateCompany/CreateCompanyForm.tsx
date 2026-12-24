@@ -4,13 +4,11 @@ import * as React from "react";
 
 import { Box, Button, Grid, Stack, TextField, Typography } from "@mui/material";
 
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
 import { CreateCompanyData } from "@/src/lib/types/company";
 import { CreateCompanyInitialState } from "./store/state";
 import FileUpload from "../../shared/FileUpload/FileUpload";
-import { FormEvent } from "react";
 import { HexColorPicker } from "react-colorful";
-import LoaderLogoDots from "../../shared/Loader/LoaderLogo/LoaderLogoDots";
-import { Notify } from "@/src/components/shared/Notification/Notification";
 import { getSlugFromText } from "@/src/lib/utils/stringUtils";
 import { useDashboardCreateCompanyContext } from "./store/Provider";
 import { useTranslations } from "next-intl";
@@ -21,7 +19,8 @@ interface ValidationErrors {
 }
 
 interface CreateCompanyFormProps {
-  onSubmit: (data: CreateCompanyData) => Promise<void>;
+  /** True when the company was created. */
+  onSubmit: (data: CreateCompanyData) => Promise<boolean>;
   onCancel?: () => void;
   isLoading?: boolean;
 }
@@ -91,34 +90,33 @@ const CreateCompanyForm = (props: CreateCompanyFormProps) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmitClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    // Not valid yet: the browser points out the field.
+    if (!event.currentTarget.form?.checkValidity()) return false;
     event.preventDefault();
+    return handleSubmit();
+  };
 
+  const handleSubmit = async (): Promise<boolean> => {
     if (!validateForm()) {
-      return;
+      return false;
     }
 
-    try {
-      const submitData: CreateCompanyData = {
-        name: state.name.trim(),
-        slug: state.slug.trim(),
-        mainColor: state.mainColor,
-        website: state.website || undefined,
-        description: state.description || undefined,
-        logo: state.selectedLogoFile ? state.selectedLogoFile : undefined,
-      };
+    const isCreated = await onSubmit({
+      name: state.name.trim(),
+      slug: state.slug.trim(),
+      mainColor: state.mainColor,
+      website: state.website || undefined,
+      description: state.description || undefined,
+      logo: state.selectedLogoFile ? state.selectedLogoFile : undefined,
+    });
 
-      await onSubmit(submitData);
-
-      // Reset form on success
+    if (isCreated) {
       resetFormValues();
       setErrors({});
-    } catch (error: any) {
-      Notify({
-        type: "error",
-        content: error.message || t("FORM.VALIDATION.FAILED_TO_CREATE_COMPANY"),
-      });
     }
+
+    return isCreated;
   };
 
   return (
@@ -157,7 +155,6 @@ const CreateCompanyForm = (props: CreateCompanyFormProps) => {
           width: "100%",
           gap: 5,
         }}
-        onSubmit={handleSubmit}
       >
         <TextField
           required
@@ -277,16 +274,14 @@ const CreateCompanyForm = (props: CreateCompanyFormProps) => {
         /> */}
 
         <Box sx={{ display: "flex", gap: 2, mt: 2 }}>
-          <Button
+          <ActionButton
             type="submit"
             fullWidth
             variant="contained"
-            loading={isLoading}
-            loadingPosition="center"
-            loadingIndicator={<LoaderLogoDots />}
+            onClick={handleSubmitClick}
           >
             {t("FORM.CREATE_BUTTON")}
-          </Button>
+          </ActionButton>
           {onCancel && (
             <Button
               type="button"

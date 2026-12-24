@@ -17,7 +17,8 @@ import { useState } from "react";
 export interface DashboardInterviewStore {
   state: DashboardInterviewInitialState;
   setIsFetching: (isFetching: boolean) => void;
-  setInterview: (interviews: SessionInterview) => void;
+  /** Shows an interview, without anything of the previous one. */
+  openInterview: (interview: SessionInterview) => void;
   setPageTab: (pageTab: InterviewTabEnum) => void;
   setTranscript: (transcript: ConversationTranscriptEntry[]) => void;
   setEvaluation: (evaluation: CandidateEvaluation) => void;
@@ -43,10 +44,13 @@ const useDashboardInterviewStore = (): DashboardInterviewStore => {
     }));
   };
 
-  const setInterview = (interview: SessionInterview) => {
+  const openInterview = (interview: SessionInterview) => {
     setState((prev) => ({
       ...prev,
       interview,
+      transcript: undefined,
+      evaluation: undefined,
+      jobApplication: undefined,
     }));
   };
 
@@ -74,7 +78,7 @@ const useDashboardInterviewStore = (): DashboardInterviewStore => {
   return {
     state,
     setIsFetching,
-    setInterview,
+    openInterview,
     setPageTab,
     setTranscript,
     setEvaluation,

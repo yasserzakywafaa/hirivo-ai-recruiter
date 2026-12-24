@@ -7,7 +7,9 @@ import {
 import { DashboardJobsStore } from "./store";
 import END_POINTS from "@/src/lib/application/shared/endpoints";
 import { Job } from "@/src/lib/types/job";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 import axiosInstance from "@/src/lib/api/axiosInstance";
+import { pageAfterDelete } from "@/src/lib/utils/pageAfterDelete";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useTranslations } from "next-intl";
 
@@ -66,7 +68,6 @@ export const useDashboardJobsManager = (
     pageSize: number = 20
   ): Promise<Job[]> => {
     try {
-      store.setIsFetching(true);
       const jobsResponse = await axiosInstance.get<
         ApiResponseWithPaging<Job[]>
       >(END_POINTS.JOB.GET_JOBS_BY_COMPANY_ID(companyId), {
@@ -83,8 +84,6 @@ export const useDashboardJobsManager = (
       return jobsResponse.data.results;
     } catch (error) {
       throw error;
-    } finally {
-      store.setIsFetching(false);
     }
   };
 
@@ -188,13 +187,6 @@ export const useDashboardJobsManager = (
       throw new Error("Job ID is required");
     }
 
-    Notify({
-      content: t(
-        "DASHBOARD.PAGES.JOBS.CREATE_JOB.FORM.NOTIFICATIONS.JOB_UPDATED"
-      ),
-      type: ToastTypes.Success,
-    });
-
     try {
       store.setIsFetching(true);
       const response = await axiosInstance.put<ApiResponse<Job>>(
@@ -251,6 +243,7 @@ export const useDashboardJobsManager = (
     if (!auth.user) {
       return;
     }
+    const { companyId } = auth.user;
 
     try {
       store.setIsFetching(true);
@@ -263,7 +256,15 @@ export const useDashboardJobsManager = (
         type: ToastTypes.Success,
       });
 
-      await handleFetchAllJobsByCompanyId(auth.user.companyId);
+      store.setIsFetching(false);
+      const { jobs, paging } = store.state;
+      await collapseGridRow(jobId, async () => {
+        await handleFetchAllJobsByCompanyId(
+          companyId,
+          pageAfterDelete(paging, jobs.length),
+          paging.pageSize
+        );
+      });
     } catch (error) {
       throw error;
     } finally {

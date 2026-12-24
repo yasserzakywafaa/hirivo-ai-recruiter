@@ -17,12 +17,14 @@ export const CreateCompany = (props: CreateCompanyProps) => {
     manager: { handleCreateCompany },
   } = useDashboardCreateCompanyContext();
 
-  const handleSubmit = async (data: CreateCompanyData) => {
+  const handleSubmit = async (data: CreateCompanyData): Promise<boolean> => {
     try {
       await handleCreateCompany(data);
       onCompanyCreated?.();
+      return true;
     } catch (error) {
-      // Error is handled in the manager
+      // The manager has told the user; the form keeps what was typed.
+      return false;
     }
   };
 

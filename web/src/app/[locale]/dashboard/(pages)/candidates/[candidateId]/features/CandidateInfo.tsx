@@ -39,12 +39,13 @@ import routes from "@/src/lib/application/routes";
 import { useTranslations } from "next-intl";
 
 interface CandidateInfoProps {
-  candidate: Candidate;
+  candidate: Candidate | null;
   candidateJobApplications: CandidateJobApplications[];
+  titleStyle?: React.CSSProperties;
 }
 
 const CandidateInfo = (props: CandidateInfoProps) => {
-  const { candidate, candidateJobApplications } = props;
+  const { candidate, candidateJobApplications, titleStyle } = props;
   const t = useTranslations();
 
   if (!candidate) {
@@ -113,6 +114,8 @@ const CandidateInfo = (props: CandidateInfoProps) => {
                 fontWeight="bold"
                 color="primary.main"
                 gutterBottom
+                sx={{ width: "fit-content" }}
+                style={titleStyle}
               >
                 {candidate.firstName} {candidate.lastName}
               </Typography>
