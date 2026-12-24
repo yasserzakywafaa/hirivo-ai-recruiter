@@ -19,6 +19,7 @@ import { SupportedLanguages } from "@/src/lib/types/languages";
 import routes from "@/src/lib/application/routes";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useDashboardJobApplicationsContext } from "../store/Provider";
+import { useMorphNavigate } from "@yasserzakywafaa/client-core/web/motion/grid/next";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -26,6 +27,7 @@ const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
   const t = useTranslations("DASHBOARD.PAGES.JOBS.JOB_APPLICATIONS");
   const locale = useLocale();
   const router = useRouter();
+  const openPage = useMorphNavigate();
   const {
     manager: { handleDeleteJobApplication },
   } = useDashboardJobApplicationsContext();
@@ -50,12 +52,7 @@ const DataGridRowActionsMenu = (params: GridRenderCellParams) => {
   const handleOnClickViewApplication =
     (params: GridRenderCellParams<DashboardJobApplicationsGridFields>) =>
     () => {
-      router.push(
-        `${routes.dashboard.jobs.jobApplicationById(
-          params.row.jobSlug,
-          params.row.id
-        )}`
-      );
+      openPage(params.row.path, { name: params.row.fullName });
     };
 
   const handleOnClickEmailInterviewLink =

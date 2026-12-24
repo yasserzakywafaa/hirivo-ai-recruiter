@@ -4,7 +4,11 @@ import { Chip } from "@mui/material";
 import DataGridRowActionsMenu from "./features/dataGridRowActionsMenu";
 import { GridColDef } from "@mui/x-data-grid";
 import { getJobStatusInfo } from "@/src/lib/utils/jobStatusUtils";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+
+import { MorphNameLink } from "@yasserzakywafaa/client-core/web/motion/grid/next";
+import routes from "@/src/lib/application/routes";
+import { withLocale } from "@/src/lib/utils/url";
 
 export interface DashboardJobsGridResult {
   rows: DashboardJobsGridFields[];
@@ -14,6 +18,8 @@ export interface DashboardJobsGridResult {
 export interface DashboardJobsGridFields {
   id: string;
   slug: string;
+  /** The job's page, with the locale. */
+  path: string;
   title: string;
   applications: number;
   createdAt: Date;
@@ -24,12 +30,18 @@ export interface DashboardJobsGridFields {
   status: JobStatus;
 }
 
-export const getJobsDataGridConfig = (jobs: Job[]): DashboardJobsGridResult => {
+/** `onDelete` comes from the list's own store: a company's jobs, or all jobs for an admin. */
+export const getJobsDataGridConfig = (
+  jobs: Job[],
+  onDelete: (jobId: string) => Promise<void>
+): DashboardJobsGridResult => {
   const t = useTranslations();
+  const locale = useLocale();
 
   const rows: DashboardJobsGridFields[] = jobs.map((job) => ({
     id: job._id ?? "",
     slug: job.slug,
+    path: withLocale(routes.dashboard.jobs.edit(job.slug), locale),
     title: job.jobParams.title,
     applications: job.applications.length,
     createdAt: new Date(job.createdAt),
@@ -50,6 +62,13 @@ export const getJobsDataGridConfig = (jobs: Job[]): DashboardJobsGridResult => {
       sortable: false,
       resizable: false,
       display: "text",
+      renderCell: (params) => (
+        <MorphNameLink
+          to={params.row.path}
+          name={params.row.title}
+          tabIndex={params.tabIndex}
+        />
+      ),
     },
     {
       field: "status",
@@ -129,7 +148,9 @@ export const getJobsDataGridConfig = (jobs: Job[]): DashboardJobsGridResult => {
       editable: false,
       sortable: false,
       resizable: false,
-      renderCell: (params) => <DataGridRowActionsMenu {...params} />,
+      renderCell: (params) => (
+        <DataGridRowActionsMenu {...params} onDelete={onDelete} />
+      ),
     },
   ];
 

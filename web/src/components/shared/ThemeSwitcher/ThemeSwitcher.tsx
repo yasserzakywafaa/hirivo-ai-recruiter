@@ -39,7 +39,11 @@ const WEB_THEME_ICONS: Record<ThemePreference, SvgIconComponent> = {
 
 export interface ThemeSwitcherProps {
   value: ThemePreference;
-  onChange: (preference: ThemePreference) => void | Promise<void>;
+  /** `origin` is the button that was pressed: the new theme opens from it. */
+  onChange: (
+    preference: ThemePreference,
+    origin?: Element | null
+  ) => void | Promise<void>;
   accentColor?: string;
   sx?: SxProps<Theme>;
   showLabel?: boolean;
@@ -57,13 +61,13 @@ const ThemeSwitcher = ({
   const accent = accentColor ?? muiTheme.palette.primary.main;
 
   const handleChange = async (
-    _event: React.MouseEvent<HTMLElement>,
+    event: React.MouseEvent<HTMLElement>,
     next: ThemePreference | null
   ) => {
     if (!next) {
       return;
     }
-    await onChange(next);
+    await onChange(next, event.currentTarget);
   };
 
   return (

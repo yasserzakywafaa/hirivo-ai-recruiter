@@ -1,7 +1,8 @@
 "use client";
 
-import { Box, Button, Grid, TextField } from "@mui/material";
+import { Box, Grid, TextField } from "@mui/material";
 
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
 import { useBookDiscoveryCallContext } from "../store/Provider";
 import { useTranslations } from "next-intl";
 
@@ -20,15 +21,16 @@ const BookDiscoveryCallForm = () => {
     handleUpdateBookDiscoveryCallForm(name, value);
   };
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const handleSubmitClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    // Not valid yet: the browser points out the field.
+    if (!event.currentTarget.form?.checkValidity()) return false;
     event.preventDefault();
-    await handleSubmitBookDiscoveryCallForm(state.contactForm);
+    return handleSubmitBookDiscoveryCallForm(state.contactForm);
   };
 
   return (
     <Box
       component="form"
-      onSubmit={handleSubmit}
       sx={{ mt: { xs: 3, sm: 3, md: 0 }, position: "relative" }}
     >
       <Grid container spacing={2}>
@@ -108,9 +110,13 @@ const BookDiscoveryCallForm = () => {
           />
         </Grid>
         <Grid size={{ xs: 12 }}>
-          <Button type="submit" variant="contained" loading={state.isFetching}>
+          <ActionButton
+            type="submit"
+            variant="contained"
+            onClick={handleSubmitClick}
+          >
             {t("BOOK_DISCOVERY_CALL.FORM.SUBMIT")}
-          </Button>
+          </ActionButton>
         </Grid>
       </Grid>
     </Box>

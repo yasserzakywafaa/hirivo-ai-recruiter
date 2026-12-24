@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Link, Tab, Tabs, Typography } from "@mui/material";
+import { Box, Link, Skeleton, Tab, Tabs, Typography } from "@mui/material";
 
 import InterviewCandidateInfo from "./features/InterviewCandidateInfo";
 import InterviewEvaluation from "./features/InterviewEvaluation";
@@ -12,7 +12,8 @@ import LoaderLogo from "@/src/components/shared/Loader/LoaderLogo/LoaderLogo";
 import { getJobById } from "@/src/lib/api/(services)/jobs";
 import routes from "@/src/lib/application/routes";
 import { useDashboardInterviewContext } from "./store/Provider";
-import { useEffect } from "react";
+import { useLoadById } from "@/src/lib/hooks/useLoadById";
+import { useOpenedPage } from "@/src/lib/hooks/useOpenedPage";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -64,6 +65,8 @@ const DashboardInterviewPageContent = (
     },
     manager: { setUp },
   } = useDashboardInterviewContext();
+  const { morph, openedName } = useOpenedPage();
+  const status = useLoadById(interviewId, setUp);
 
   const handleOnTabChange = (event: React.SyntheticEvent, value: any) => {
     setPageTab(value);
@@ -88,11 +91,25 @@ const DashboardInterviewPageContent = (
     }
   };
 
-  useEffect(() => {
-    setUp(interviewId);
-  }, []);
+  if (status === "loading") {
+    return (
+      <Box position="relative" style={morph("card")}>
+        <Typography
+          variant="h4"
+          color="primary"
+          gutterBottom
+          sx={{ width: "fit-content" }}
+          style={morph("title")}
+        >
+          {openedName ?? <Skeleton width={320} />}
+        </Typography>
+        <Skeleton variant="rounded" height={48} sx={{ mt: 4 }} />
+        <Skeleton variant="rounded" height={300} sx={{ mt: 4 }} />
+      </Box>
+    );
+  }
 
-  if (!interview) {
+  if (status === "failed" || !interview) {
     return (
       <Box position="relative">
         <Typography variant="h3" component="h1" color="primary" gutterBottom>
@@ -103,8 +120,14 @@ const DashboardInterviewPageContent = (
   }
 
   return (
-    <Box position="relative">
-      <Typography variant="h4" color="primary" gutterBottom>
+    <Box position="relative" style={morph("card")}>
+      <Typography
+        variant="h4"
+        color="primary"
+        gutterBottom
+        sx={{ width: "fit-content" }}
+        style={morph("title")}
+      >
         {t("DASHBOARD.PAGES.INTERVIEW_DETAILS.INTERVIEW_WITH_JOB_TITLE", {
           firstName: interview?.candidateInfo.firstName,
         })}

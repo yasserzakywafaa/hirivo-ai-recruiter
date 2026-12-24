@@ -20,8 +20,9 @@ export interface ProfileManager {
   handleLoadUserProfile: () => Promise<void>;
   handleProfilePictureUpload: (file: File) => void;
   handleValidateForm: () => boolean;
-  handleSaveUserProfile: () => Promise<void>;
-  handleChangePassword: () => Promise<void>;
+  /** Both tell the user how it went, and return true when saved. */
+  handleSaveUserProfile: () => Promise<boolean>;
+  handleChangePassword: () => Promise<boolean>;
 }
 
 export const useProfileManager = (store: ProfileStore): ProfileManager => {
@@ -119,17 +120,17 @@ export const useProfileManager = (store: ProfileStore): ProfileManager => {
     return isValid;
   };
 
-  const handleSaveUserProfile = async (): Promise<void> => {
+  const handleSaveUserProfile = async (): Promise<boolean> => {
     if (!store.state.user?._id) {
       Notify({
         type: ToastTypes.Error,
         content: "No user data to save",
       });
-      return;
+      return false;
     }
 
     if (!handleValidateForm()) {
-      return;
+      return false;
     }
 
     try {
@@ -195,6 +196,7 @@ export const useProfileManager = (store: ProfileStore): ProfileManager => {
         type: ToastTypes.Success,
         content: t("PROFILE_UPDATED"),
       });
+      return true;
     } catch (error) {
       console.error("Failed to save user profile:", error);
       const errorMessage = getAxiosError(error);
@@ -202,18 +204,19 @@ export const useProfileManager = (store: ProfileStore): ProfileManager => {
         type: ToastTypes.Error,
         content: errorMessage || t("PROFILE_UPDATE_FAILED"),
       });
+      return false;
     } finally {
       store.setIsFetching(false);
     }
   };
 
-  const handleChangePassword = async (): Promise<void> => {
+  const handleChangePassword = async (): Promise<boolean> => {
     if (!store.state.user?._id) {
       Notify({
         type: ToastTypes.Error,
         content: "No user data to update password",
       });
-      return;
+      return false;
     }
 
     const { newPassword, confirmPassword } = store.state.passwordData;
@@ -221,17 +224,17 @@ export const useProfileManager = (store: ProfileStore): ProfileManager => {
     // Validate password fields
     if (!newPassword.trim()) {
       store.setError("newPassword", "New password is required");
-      return;
+      return false;
     }
 
     if (!confirmPassword.trim()) {
       store.setError("confirmPassword", "Confirm password is required");
-      return;
+      return false;
     }
 
     if (newPassword !== confirmPassword) {
       store.setError("confirmPassword", t("PASSWORD_MISMATCH"));
-      return;
+      return false;
     }
 
     try {
@@ -266,6 +269,7 @@ export const useProfileManager = (store: ProfileStore): ProfileManager => {
         type: ToastTypes.Success,
         content: t("PASSWORD_CHANGED_SUCCESS"),
       });
+      return true;
     } catch (error) {
       console.error("Failed to change password:", error);
       const errorMessage = getAxiosError(error);
@@ -273,6 +277,7 @@ export const useProfileManager = (store: ProfileStore): ProfileManager => {
         type: ToastTypes.Error,
         content: errorMessage || t("PASSWORD_CHANGE_FAILED"),
       });
+      return false;
     } finally {
       store.setIsChangingPassword(false);
     }

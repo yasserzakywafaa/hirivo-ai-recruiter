@@ -8,7 +8,9 @@ import { DashboardAdminUsersStore } from "./store";
 import END_POINTS from "@/src/lib/application/shared/endpoints";
 import { UserStatusEnum } from "@/src/lib/types/user";
 import { UserWithCompanyAndJobsCount } from "./state";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 import axiosInstance from "@/src/lib/api/axiosInstance";
+import { pageAfterDelete } from "@/src/lib/utils/pageAfterDelete";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useTranslations } from "next-intl";
 
@@ -167,9 +169,13 @@ export const useDashboardAdminUsersManager = (
         type: ToastTypes.Success,
       });
 
-      await handleFetchAllUsers(
-        store.state.paging.pageNumber,
-        store.state.paging.pageSize
+      store.setIsFetching(false);
+      const { users, paging } = store.state;
+      await collapseGridRow(userId, () =>
+        handleFetchAllUsers(
+          pageAfterDelete(paging, users.length),
+          paging.pageSize
+        )
       );
     } catch (error) {
       throw error;

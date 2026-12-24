@@ -7,7 +7,11 @@ import {
 
 import { DashboardJobApplicationsStore } from "./store";
 import END_POINTS from "@/src/lib/application/shared/endpoints";
+import { collapseGridRow } from "@yasserzakywafaa/client-core/web/motion";
 import axiosInstance from "@/src/lib/api/axiosInstance";
+import { getCandidateById } from "@/src/lib/api/(services)/candidates";
+import { getJobById } from "@/src/lib/api/(services)/jobs";
+import { pageAfterDelete } from "@/src/lib/utils/pageAfterDelete";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useTranslations } from "next-intl";
 
@@ -38,9 +42,11 @@ export interface DashboardJobApplicationsManager {
   ) => Promise<ApiResponseWithPaging<JobApplication[]>>;
   handlePaginationChange: (pageNumber: number, pageSize: number) => void;
   handleDeleteJobApplication: (jobApplicationId: string) => Promise<void>;
-  fetchJobApplicationById: (
-    jobApplicationId: string
-  ) => Promise<JobApplication>;
+  /** Loads an application's page. Nothing is stored once `isCurrent()` is false (the user has left it). */
+  fetchJobApplicationPage: (
+    jobApplicationId: string,
+    isCurrent: () => boolean
+  ) => Promise<void>;
   updateJobApplicationStatus: (
     jobApplicationId: string,
     newStatus: JobApplicationStatus
@@ -145,9 +151,10 @@ export const useDashboardJobApplicationsManager = (
     }
   };
 
-  const fetchJobApplicationById = async (
-    jobApplicationId: string
-  ): Promise<JobApplication> => {
+  const fetchJobApplicationPage = async (
+    jobApplicationId: string,
+    isCurrent: () => boolean
+  ): Promise<void> => {
     const jobApplicationResponse = await axiosInstance.get<
       ApiResponse<JobApplication>
     >(
@@ -155,9 +162,19 @@ export const useDashboardJobApplicationsManager = (
         jobApplicationId
       )
     );
-    store.setJobApplication(jobApplicationResponse.data.results);
+    const jobApplication = jobApplicationResponse.data.results;
+    if (!jobApplication) throw new Error("Job application not found");
 
-    return jobApplicationResponse.data.results;
+    // The application itself still shows when its job or candidate can't be loaded.
+    const [job, candidate] = await Promise.all([
+      getJobById(jobApplication.jobId).catch(() => null),
+      getCandidateById(jobApplication.candidateId).catch(() => null),
+    ]);
+
+    if (!isCurrent()) return;
+    store.setJobApplication(jobApplication);
+    store.setJob(job);
+    store.setCandidate(candidate);
   };
 
   const handlePaginationChange = async (
@@ -195,6 +212,7 @@ export const useDashboardJobApplicationsManager = (
     if (!store.state.job?._id) {
       throw new Error("❌ Job ID is required!");
     }
+    const jobId = store.state.job._id;
 
     try {
       store.setIsFetching(true);
@@ -207,12 +225,16 @@ export const useDashboardJobApplicationsManager = (
         type: ToastTypes.Success,
       });
 
-      await fetchAllJobApplicationsByJobId(
-        store.state.paging.pageNumber,
-        store.state.paging.pageSize,
-        store.state.job._id,
-        store.state.currentFilter
-      );
+      store.setIsFetching(false);
+      const { jobApplications, paging, currentFilter } = store.state;
+      await collapseGridRow(jobApplicationId, async () => {
+        await fetchAllJobApplicationsByJobId(
+          pageAfterDelete(paging, jobApplications.length),
+          paging.pageSize,
+          jobId,
+          currentFilter
+        );
+      });
     } catch (error) {
       throw error;
     } finally {
@@ -232,23 +254,7 @@ export const useDashboardJobApplicationsManager = (
         { status: newStatus }
       );
 
-      // Update the candidate in the store
-      const updatedJobApplication = response.data.results;
-      const currentJobApplications = store.state.jobApplications;
-      const updatedJobApplications = currentJobApplications.map(
-        (jobApplication) =>
-          jobApplication._id === jobApplicationId
-            ? updatedJobApplication
-            : jobApplication
-      );
-
-      store.setJobApplications(updatedJobApplications);
-
-      if (
-        store.state.jobApplicationPage.jobApplication._id === jobApplicationId
-      ) {
-        store.setJobApplication(updatedJobApplication);
-      }
+      store.replaceJobApplication(response.data.results);
 
       Notify({
         content: t("JOB_APPLICATION.NOTIFICATIONS.STATUS_UPDATED"),
@@ -347,7 +353,7 @@ export const useDashboardJobApplicationsManager = (
     fetchAllJobApplicationsByJobId,
     handlePaginationChange,
     handleDeleteJobApplication,
-    fetchJobApplicationById,
+    fetchJobApplicationPage,
     updateJobApplicationStatus,
     handleFilterChange,
     getFilters,

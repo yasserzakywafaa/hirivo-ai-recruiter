@@ -15,7 +15,7 @@ import { useState } from "react";
 export interface DashboardJobApplicationsStore {
   state: DashboardJobApplicationsInitialState;
   setIsFetching: (isFetching: boolean) => void;
-  setJob: (job: Job) => void;
+  setJob: (job: Job | null) => void;
   setJobApplications: (jobApplications: JobApplication[]) => void;
   setPaging: (paging: PagingInfo) => void;
   setJobApplicationsWithPaging: (
@@ -23,8 +23,10 @@ export interface DashboardJobApplicationsStore {
     paging: PagingInfo
   ) => void;
   setJobApplication: (jobApplication: JobApplication) => void;
+  /** Puts a changed application in place of the old one, wherever it is shown. */
+  replaceJobApplication: (jobApplication: JobApplication) => void;
   setJobApplicationPageTab: (tab: JobApplicationTabEnum) => void;
-  setCandidate: (candidate: Candidate) => void;
+  setCandidate: (candidate: Candidate | null) => void;
   setCurrentFilter: (filter: JobApplicationFilterType) => void;
 }
 
@@ -40,7 +42,7 @@ const useDashboardJobApplicationsStore = (): DashboardJobApplicationsStore => {
     }));
   };
 
-  const setJob = (job: Job) => {
+  const setJob = (job: Job | null) => {
     setState((prev) => ({
       ...prev,
       job,
@@ -82,7 +84,23 @@ const useDashboardJobApplicationsStore = (): DashboardJobApplicationsStore => {
     }));
   };
 
-  const setCandidate = (candidate: Candidate) => {
+  const replaceJobApplication = (jobApplication: JobApplication) => {
+    setState((prev) => ({
+      ...prev,
+      jobApplications: prev.jobApplications.map((item) =>
+        item._id === jobApplication._id ? jobApplication : item
+      ),
+      jobApplicationPage: {
+        ...prev.jobApplicationPage,
+        jobApplication:
+          prev.jobApplicationPage.jobApplication._id === jobApplication._id
+            ? jobApplication
+            : prev.jobApplicationPage.jobApplication,
+      },
+    }));
+  };
+
+  const setCandidate = (candidate: Candidate | null) => {
     setState((prev) => ({
       ...prev,
       jobApplicationPage: { ...prev.jobApplicationPage, candidate },
@@ -111,6 +129,7 @@ const useDashboardJobApplicationsStore = (): DashboardJobApplicationsStore => {
     setPaging,
     setJobApplicationsWithPaging,
     setJobApplication,
+    replaceJobApplication,
     setJobApplicationPageTab,
     setCandidate,
     setCurrentFilter,

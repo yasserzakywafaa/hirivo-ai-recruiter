@@ -9,7 +9,10 @@ import { GridColDef } from "@mui/x-data-grid";
 import Link from "next/link";
 import OverallScore from "@/src/components/shared/OverallScore";
 import routes from "@/src/lib/application/routes";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+
+import { MorphNameLink } from "@yasserzakywafaa/client-core/web/motion/grid/next";
+import { withLocale } from "@/src/lib/utils/url";
 
 export interface DashboardCandidatesGridResult {
   rows: DashboardCandidatesGridFields[];
@@ -18,6 +21,8 @@ export interface DashboardCandidatesGridResult {
 
 export interface DashboardCandidatesGridFields {
   id: string;
+  /** The candidate's page, with the locale. */
+  path: string;
   fullName: string;
   status: CandidateStatus;
   phone: string;
@@ -37,11 +42,18 @@ export const getCandidatesDataGridConfig = (
   candidatesWithJobDetails: CandidateWithJobDetails[]
 ): DashboardCandidatesGridResult => {
   const t = useTranslations();
+  const locale = useLocale();
 
   const rows: DashboardCandidatesGridFields[] = candidatesWithJobDetails.map(
     (candidateWithJobDetails, index) => {
       return {
         id: candidateWithJobDetails._id || `candidate-${index}`,
+        path: withLocale(
+          routes.dashboard.candidates.candidateById(
+            candidateWithJobDetails._id || ""
+          ),
+          locale
+        ),
         fullName: `${candidateWithJobDetails.firstName} ${candidateWithJobDetails.lastName}`,
         status: candidateWithJobDetails.status,
         phone: candidateWithJobDetails.phone || "",
@@ -72,6 +84,13 @@ export const getCandidatesDataGridConfig = (
       sortable: true,
       resizable: false,
       display: "text",
+      renderCell: (params) => (
+        <MorphNameLink
+          to={params.row.path}
+          name={params.row.fullName}
+          tabIndex={params.tabIndex}
+        />
+      ),
     },
     {
       field: "email",

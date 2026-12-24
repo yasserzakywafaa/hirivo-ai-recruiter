@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import React, { useEffect } from "react";
 
+import { CheckDraw } from "@yasserzakywafaa/client-core/web/motion";
 import JobApplicationFormContent from "./features/JobApplicationFormContent";
 import JobApplicationSummary from "./features/JobApplicationSummary";
 import { JobStatus } from "@/src/lib/types/job";
@@ -55,7 +56,11 @@ const JobApplicationForm = () => {
     <ThemeProvider theme={companyTheme}>
       <Container maxWidth="xl" sx={{ py: 4 }}>
         {isJobApplicationSubmitted && (
-          <Alert severity="success" sx={{ mb: 4, gap: 2, width: "100%" }}>
+          <Alert
+            severity="success"
+            icon={<CheckDraw />}
+            sx={{ mb: 4, gap: 2, width: "100%" }}
+          >
             {t("FORM.SUBMIT_SUCCESS_MESSAGE")}
           </Alert>
         )}

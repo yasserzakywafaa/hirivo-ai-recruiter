@@ -1,10 +1,11 @@
 "use client";
 
-import { Box, Container, Skeleton } from "@mui/material";
+import { Box, Container, Skeleton, Typography } from "@mui/material";
 
 import CandidateInfo from "./CandidateInfo";
 import { useDashboardCandidatesContext } from "../../store/Provider";
-import { useEffect } from "react";
+import { useLoadById } from "@/src/lib/hooks/useLoadById";
+import { useOpenedPage } from "@/src/lib/hooks/useOpenedPage";
 
 const DashboardCandidatePageContent = ({
   candidateId,
@@ -13,29 +14,35 @@ const DashboardCandidatePageContent = ({
 }) => {
   const {
     store: {
-      state: { candidate, isFetching, candidateJobApplications },
+      state: { candidate, candidateJobApplications },
     },
-    manager: { fetchCandidateInfo, fetchCandidateJobApplications },
+    manager: { fetchCandidatePage },
   } = useDashboardCandidatesContext();
-
-  const setUp = async () => {
-    await fetchCandidateInfo(candidateId);
-    await fetchCandidateJobApplications(candidateId);
-  };
-
-  useEffect(() => {
-    setUp();
-  }, [candidateId]);
+  const { morph, openedName } = useOpenedPage();
+  const status = useLoadById(candidateId, fetchCandidatePage);
 
   return (
     <Container maxWidth="xl" sx={{ py: 3 }}>
-      <Box>
-        {isFetching ? (
+      <Box style={morph("card")}>
+        {status === "loading" ? (
           <Box sx={{ p: 4 }}>
             <Box sx={{ display: "flex", gap: 3, mb: 4 }}>
               <Skeleton variant="circular" width={120} height={120} />
               <Box sx={{ flex: 1 }}>
-                <Skeleton variant="text" width={250} height={40} />
+                {openedName ? (
+                  <Typography
+                    variant="h4"
+                    component="h1"
+                    fontWeight="bold"
+                    color="primary.main"
+                    sx={{ width: "fit-content" }}
+                    style={morph("title")}
+                  >
+                    {openedName}
+                  </Typography>
+                ) : (
+                  <Skeleton variant="text" width={250} height={40} />
+                )}
                 <Skeleton
                   variant="text"
                   width={200}
@@ -54,8 +61,9 @@ const DashboardCandidatePageContent = ({
           </Box>
         ) : (
           <CandidateInfo
-            candidate={candidate}
+            candidate={status === "ready" ? candidate : null}
             candidateJobApplications={candidateJobApplications}
+            titleStyle={morph("title")}
           />
         )}
       </Box>

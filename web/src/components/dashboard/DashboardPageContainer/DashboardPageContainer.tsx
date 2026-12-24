@@ -9,7 +9,6 @@ import { darkBackground, white } from "@/src/lib/application/shared/themes";
 import CookiePolicy from "../../shared/CookiePolicy/CookiePolicy";
 import DashboardAppNavbar from "../DashboardAppNavbar";
 import Header from "../Header";
-import { Notification } from "../../shared/Notification/Notification";
 import { OverridableComponent } from "@mui/material/OverridableComponent";
 import ScrollToTopButton from "../../shared/BackToTopButton/BackToTopButton";
 import SideMenu from "../menu/SideMenu";
@@ -113,8 +112,6 @@ const DashboardPageContainer = (params: PageProps) => {
         maxWidth="xl"
         sx={{ position: "relative" }}
       >
-        <Notification />
-
         <ScrollToTopButton />
 
         <>

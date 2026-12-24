@@ -6,6 +6,7 @@ import { Box, Typography } from "@mui/material";
 import { DataGrid, GridPaginationModel } from "@mui/x-data-grid";
 
 import { CreateCompany } from "@/src/components/dashboard/CreateCompany/CreateCompany";
+import { MorphGridRow } from "@/src/components/dashboard/MorphGridRow";
 import { getInterviewsDataGridConfig } from "./dataGridConfig";
 import { useApplicationContext } from "@/src/lib/application/store/Provider";
 import { useDashboardCreateCompanyContext } from "@/src/components/dashboard/CreateCompany/store/Provider";
@@ -73,6 +74,7 @@ const DashboardInterviewsPageContent = () => {
           <DataGrid
             rows={config.rows}
             columns={config.columns}
+            slots={{ row: MorphGridRow }}
             paginationMode="server"
             rowCount={paging.totalCount || 0}
             paginationModel={{

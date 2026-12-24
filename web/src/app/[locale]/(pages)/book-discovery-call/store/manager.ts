@@ -11,9 +11,10 @@ import axiosInstance from "@/src/lib/api/axiosInstance";
 
 export interface BookDiscoveryCallManager {
   handleUpdateBookDiscoveryCallForm: (key: string, value: string) => void;
+  /** Tells the user how it went. True when the email was sent. */
   handleSubmitBookDiscoveryCallForm: (
     state: BookDiscoveryCallFormState
-  ) => Promise<void>;
+  ) => Promise<boolean>;
 }
 
 export const useBookDiscoveryCallManager = (
@@ -28,7 +29,7 @@ export const useBookDiscoveryCallManager = (
 
   const handleSubmitBookDiscoveryCallForm = async (
     formState: BookDiscoveryCallFormState
-  ) => {
+  ): Promise<boolean> => {
     store.handleIsFetching(true);
 
     try {
@@ -51,6 +52,7 @@ export const useBookDiscoveryCallManager = (
       });
 
       store.resetFormState();
+      return true;
     } catch (error) {
       if (axios.isAxiosError(error) && error.response) {
         Notify({
@@ -63,7 +65,8 @@ export const useBookDiscoveryCallManager = (
           type: ToastTypes.Error,
         });
       }
-      throw new Error(`❌  Failed to send email!  ${error}`);
+      console.error("❌ Failed to send email!", error);
+      return false;
     } finally {
       store.handleIsFetching(false);
     }

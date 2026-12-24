@@ -1,16 +1,15 @@
 "use client";
 
-import { Box, Grid, Tab, Tabs, Typography } from "@mui/material";
+import { Alert, Box, Grid, Skeleton, Tab, Tabs, Typography } from "@mui/material";
 
 import JobApplicationCandidateDetails from "./tabs/JobApplicationCandidateDetails";
 import JobApplicationDetails from "./tabs/JobApplicationDetails";
 import JobApplicationOverview from "./JobApplicationOverview";
 import { JobApplicationTabEnum } from "../../store/state";
 import JobDetails from "./tabs/JobDetails";
-import { getCandidateById } from "@/src/lib/api/(services)/candidates";
-import { getJobById } from "@/src/lib/api/(services)/jobs";
 import { useDashboardJobApplicationsContext } from "../../store/Provider";
-import { useEffect } from "react";
+import { useLoadById } from "@/src/lib/hooks/useLoadById";
+import { useOpenedPage } from "@/src/lib/hooks/useOpenedPage";
 import { useTranslations } from "next-intl";
 
 const JobApplicationPageContent = (params: { jobApplicationId: string }) => {
@@ -18,24 +17,18 @@ const JobApplicationPageContent = (params: { jobApplicationId: string }) => {
     "DASHBOARD.PAGES.JOBS.JOB_APPLICATIONS.JOB_APPLICATION"
   );
 
-  if (!params.jobApplicationId) {
-    return null;
-  }
-
   const {
     store: {
       state: {
         job,
         jobApplicationPage: { jobApplication, tab, candidate },
       },
-      setIsFetching,
-      setJob,
-      setCandidate,
-      setJobApplication,
       setJobApplicationPageTab,
     },
-    manager: { fetchJobApplicationById, updateJobApplicationStatus },
+    manager: { fetchJobApplicationPage, updateJobApplicationStatus },
   } = useDashboardJobApplicationsContext();
+  const { morph, openedName } = useOpenedPage();
+  const status = useLoadById(params.jobApplicationId, fetchJobApplicationPage);
 
   const tabConfig = [
     {
@@ -52,51 +45,35 @@ const JobApplicationPageContent = (params: { jobApplicationId: string }) => {
     },
   ];
 
-  const setUp = async (jobApplicationId: string) => {
-    try {
-      setIsFetching(true);
-      const jobApplication = await fetchJobApplicationById(jobApplicationId);
-
-      if (jobApplication) {
-        setJobApplication(jobApplication);
-
-        try {
-          const job = await getJobById(jobApplication.jobId);
-          if (job) {
-            setJob(job);
-          }
-        } catch (error) {
-          throw error;
-        }
-
-        try {
-          const candidate = await getCandidateById(jobApplication.candidateId);
-          if (candidate) {
-            setCandidate(candidate);
-          }
-        } catch (error) {
-          throw error;
-        }
-      }
-    } catch (error) {
-      throw error;
-    } finally {
-      setIsFetching(false);
-    }
-  };
-
-  useEffect(() => {
-    setUp(params.jobApplicationId);
-  }, [params.jobApplicationId]);
-
   const handleOnTabChange = (_: unknown, newValue: JobApplicationTabEnum) => {
     setJobApplicationPageTab(newValue);
   };
 
+  if (status === "failed") {
+    return <Alert severity="error">{t("NOT_FOUND")}</Alert>;
+  }
+
+  if (status === "loading") {
+    return (
+      <Box position="relative" style={morph("card")}>
+        <Typography variant="h4" color="primary" mb={4}>
+          {openedName ? `${t("TITLE")} - ${openedName}` : t("TITLE")}
+        </Typography>
+        <Grid container spacing={2}>
+          {[0, 1, 2].map((card) => (
+            <Grid key={card} size={{ xs: 12, sm: 6, md: 6, lg: 4 }}>
+              <Skeleton variant="rounded" height={350} />
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
+    );
+  }
+
   return (
-    <Box position="relative">
+    <Box position="relative" style={morph("card")}>
       <Typography variant="h4" color="primary" mb={4}>
-        {`${t("TITLE")} - ${job?.jobParams.title}`}
+        {job ? `${t("TITLE")} - ${job.jobParams.title}` : t("TITLE")}
       </Typography>
 
       <Grid container spacing={4}>

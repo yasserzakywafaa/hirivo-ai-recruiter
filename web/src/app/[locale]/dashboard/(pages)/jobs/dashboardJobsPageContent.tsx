@@ -6,6 +6,7 @@ import { DataGrid, GridPaginationModel } from "@mui/x-data-grid";
 import { Add } from "@mui/icons-material";
 import { AlertMinutesConsumed } from "@/src/components/dashboard/AlertMinutesConsumed";
 import { CreateCompany } from "@/src/components/dashboard/CreateCompany/CreateCompany";
+import { MorphGridRow } from "@/src/components/dashboard/MorphGridRow";
 import { checkMinutesConsumption } from "@/src/lib/utils/checkMinutesConsumption";
 import { getJobsDataGridConfig } from "./dataGridConfig";
 import routes from "@/src/lib/application/routes";
@@ -23,7 +24,7 @@ const DashboardJobsPageContent = () => {
     store: {
       state: { isFetching, jobs, paging },
     },
-    manager: { setUp, handlePaginationChange },
+    manager: { setUp, handlePaginationChange, handleDeleteJob },
   } = useDashboardJobsContext();
   const {
     store: {
@@ -34,7 +35,7 @@ const DashboardJobsPageContent = () => {
     store: { toggleCreateCompanyComponent },
   } = useDashboardCreateCompanyContext();
 
-  const config = getJobsDataGridConfig(jobs);
+  const config = getJobsDataGridConfig(jobs, handleDeleteJob);
   const userHasCompany = auth.user?.companyId;
 
   // Check minutes consumption status
@@ -104,6 +105,7 @@ const DashboardJobsPageContent = () => {
             <DataGrid
               rows={config.rows}
               columns={config.columns}
+              slots={{ row: MorphGridRow }}
               paginationMode="server"
               rowCount={paging.totalCount || 0}
               paginationModel={{

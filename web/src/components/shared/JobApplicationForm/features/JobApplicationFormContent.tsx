@@ -16,14 +16,14 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { ActionButton } from "@yasserzakywafaa/client-core/web/motion";
 import { Notify, ToastTypes } from "../../Notification/Notification";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 
 import APP_CONSTANTS from "@/src/lib/application/shared/app_constants";
-import { ChangeEvent } from "react";
+import { ChangeEvent, MouseEvent } from "react";
 import FileUpload from "../../FileUpload/FileUpload";
-import LoaderLogoDots from "../../Loader/LoaderLogo/LoaderLogoDots";
 import { checkMinutesConsumption } from "@/src/lib/utils/checkMinutesConsumption";
 import { getCompanyAdminUserByCompanyId } from "@/src/lib/api/(services)/company";
 import routes from "@/src/lib/application/routes";
@@ -76,11 +76,17 @@ const JobApplicationFormContent = ({
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const minutesConsumptionStatus = await getMinutesConsumptionStatus();
+  const handleSubmitClick = (event: MouseEvent<HTMLButtonElement>) => {
+    // Not valid yet: the browser points out the field.
+    if (!event.currentTarget.form?.checkValidity()) return false;
+    event.preventDefault();
+    return handleSubmit();
+  };
 
+  /** False (nothing sent): the button shows no check mark. */
+  const handleSubmit = async (): Promise<boolean> => {
     try {
+      const minutesConsumptionStatus = await getMinutesConsumptionStatus();
       const jobApplicationId = await handleSubmitApplication(jobId, companyId);
 
       if (jobApplicationId) {
@@ -101,11 +107,13 @@ const JobApplicationFormContent = ({
           );
         }
       }
+      return !!jobApplicationId;
     } catch (error) {
       Notify({
         type: ToastTypes.Error,
         content: error as string,
       });
+      return false;
     }
   };
 
@@ -127,7 +135,7 @@ const JobApplicationFormContent = ({
             {t("SUBTITLE")}
           </Typography>
 
-          <Box component="form" onSubmit={handleSubmit}>
+          <Box component="form">
             {/* General Information */}
             <Typography variant="h6" fontWeight="bold" sx={{ mb: 3 }}>
               {t("FORM.GENERAL_INFORMATION.TITLE")}
@@ -469,19 +477,16 @@ const JobApplicationFormContent = ({
                 {t("FORM.CANCEL")}
               </Button>
 
-              <Button
+              <ActionButton
                 type="submit"
                 size="large"
                 variant="contained"
-                loading={isSubmitting}
-                disabled={
-                  isSubmitting || jobApplicationState.job?.status === "paused"
-                }
+                disabled={jobApplicationState.job?.status === "paused"}
                 sx={{ marginX: 1 }}
-                loadingIndicator={<LoaderLogoDots />}
+                onClick={handleSubmitClick}
               >
                 {t("FORM.SUBMIT")}
-              </Button>
+              </ActionButton>
             </Stack>
           </Box>
         </CardContent>
